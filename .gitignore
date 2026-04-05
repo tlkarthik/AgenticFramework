@@ -1,0 +1,48 @@
+# Environment
+.env
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# Generated / runtime artifacts
+*.db
+*.log
+*.pkl
+*.sqlite3
+
+# Test cache
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data (may contain sensitive/large files — commit intentionally)
+# data/
+
+# Tooling / Claude Code (local dev tools, not part of the app)
+.agents/
+.claude/
+_bmad/
+_bmad-output/
+AgenticFramework/
+
+# VS Code workspace settings (personal)
+.vscode/

@@ -1,0 +1,3399 @@
+{
+  "Appliances Accessories": {
+    "category_name": "Appliances Accessories",
+    "summary": "A diverse range of accessories designed to enhance and maintain the functionality of home appliances.",
+    "attributes": [
+      {
+        "name": "color",
+        "type": "preference_soft",
+        "unit": null,
+        "observed_values": [
+          "Chrome",
+          "Smooth Black",
+          "White"
+        ],
+        "canonical_values": [
+          "chrome",
+          "smooth black",
+          "white"
+        ],
+        "semantic_expressions": {
+          "metallic": [
+            "chrome"
+          ],
+          "dark": [
+            "smooth black"
+          ],
+          "light": [
+            "white"
+          ]
+        }
+      },
+      {
+        "name": "size",
+        "type": "continuous_soft",
+        "unit": "inches",
+        "observed_values": [
+          "29\"",
+          "27\""
+        ],
+        "canonical_values": [
+          "29",
+          "27"
+        ],
+        "semantic_expressions": {
+          "large": ">=27",
+          "compact": "<27"
+        }
+      },
+      {
+        "name": "price",
+        "type": "continuous_soft",
+        "unit": "USD",
+        "observed_values": [
+          "55.00",
+          "379.00",
+          "54.99",
+          "91.99",
+          "99.00"
+        ],
+        "canonical_values": [
+          "55.00",
+          "379.00",
+          "54.99",
+          "91.99",
+          "99.00"
+        ],
+        "semantic_expressions": {
+          "budget": "<100",
+          "premium": ">=100"
+        }
+      },
+      {
+        "name": "product_type",
+        "type": "binary_hard",
+        "unit": null,
+        "observed_values": [
+          "Laundry Stacking Kit",
+          "Pedestal Storage Drawer",
+          "Refrigerator Water Filter",
+          "Air Purifier Replacement Filter",
+          "Pet Care Accessory Kit"
+        ],
+        "canonical_values": [
+          "laundry stacking kit",
+          "pedestal storage drawer",
+          "refrigerator water filter",
+          "air purifier replacement filter",
+          "pet care accessory kit"
+        ],
+        "semantic_expressions": {
+          "laundry": [
+            "laundry stacking kit",
+            "pedestal storage drawer",
+            "pet care accessory kit"
+          ],
+          "kitchen": [
+            "refrigerator water filter"
+          ],
+          "air care": [
+            "air purifier replacement filter"
+          ]
+        }
+      }
+    ],
+    "price_histogram": {
+      "min": 4.35,
+      "max": 1049.3,
+      "mean": 111.52,
+      "p10": 23.09,
+      "p25": 41.99,
+      "p50": 82.99,
+      "p75": 149.22,
+      "p90": 236.8,
+      "count": 375,
+      "relaxation_bands": {
+        "tight_10pct": [
+          41.99,
+          149.22
+        ],
+        "medium_20pct": [
+          23.09,
+          236.8
+        ],
+        "wide_full": [
+          4.35,
+          1049.3
+        ]
+      }
+    },
+    "product_count": 375
+  },
+  "Monitors": {
+    "category_name": "Monitors",
+    "summary": "A range of display screens designed for various uses including gaming, professional work, and general entertainment, featuring different sizes, resolutions, and technologies.",
+    "attributes": [
+      {
+        "name": "screen_size",
+        "type": "continuous_soft",
+        "unit": "inches",
+        "observed_values": [
+          "27\"",
+          "32\"",
+          "34\"",
+          "24\"",
+          "28\"",
+          "48\"",
+          "40\""
+        ],
+        "canonical_values": [
+          "27",
+          "32",
+          "34",
+          "24",
+          "28",
+          "48",
+          "40"
+        ],
+        "semantic_expressions": {
+          "small": "<=24",
+          "medium": "25-34",
+          "large": ">=35"
+        }
+      },
+      {
+        "name": "resolution",
+        "type": "binary_hard",
+        "unit": null,
+        "observed_values": [
+          "FHD (1920 x 1080)",
+          "WQHD (3440 x 1440)",
+          "SDQHD (2560 x 2880)",
+          "UHD 4K (3840 x 2160)",
+          "5K2K"
+        ],
+        "canonical_values": [
+          "1920x1080",
+          "3440x1440",
+          "2560x2880",
+          "3840x2160",
+          "5120x2160"
+        ],
+        "semantic_expressions": {
+          "full hd": "1920x1080",
+          "4k": "3840x2160",
+          "5k": "5120x2160"
+        }
+      },
+      {
+        "name": "refresh_rate",
+        "type": "continuous_soft",
+        "unit": "Hz",
+        "observed_values": [
+          "100Hz",
+          "144Hz",
+          "120Hz"
+        ],
+        "canonical_values": [
+          "100",
+          "144",
+          "120"
+        ],
+        "semantic_expressions": {
+          "high refresh rate": ">=120"
+        }
+      },
+      {
+        "name": "response_time",
+        "type": "continuous_soft",
+        "unit": "ms",
+        "observed_values": [
+          "1ms",
+          "0.1ms"
+        ],
+        "canonical_values": [
+          "1",
+          "0.1"
+        ],
+        "semantic_expressions": {
+          "fast response": "<=1"
+        }
+      },
+      {
+        "name": "screen_technology",
+        "type": "binary_hard",
+        "unit": null,
+        "observed_values": [
+          "IPS",
+          "TN",
+          "OLED",
+          "Nano IPS"
+        ],
+        "canonical_values": [
+          "IPS",
+          "TN",
+          "OLED",
+          "Nano IPS"
+        ],
+        "semantic_expressions": {
+          "vibrant colors": [
+            "IPS",
+            "OLED",
+            "Nano IPS"
+          ],
+          "fast gaming": "TN"
+        }
+      },
+      {
+        "name": "color",
+        "type": "preference_soft",
+        "unit": null,
+        "observed_values": [
+          "White",
+          "Mirror Black",
+          "Black"
+        ],
+        "canonical_values": [
+          "White",
+          "Black"
+        ],
+        "semantic_expressions": {
+          "light color": "White",
+          "dark color": "Black"
+        }
+      },
+      {
+        "name": "price",
+        "type": "continuous_soft",
+        "unit": "USD",
+        "observed_values": [
+          "219.99",
+          "179.99",
+          "349.99",
+          "189.99",
+          "699.99",
+          "1499.99",
+          "1799.99"
+        ],
+        "canonical_values": [
+          "219.99",
+          "179.99",
+          "349.99",
+          "189.99",
+          "699.99",
+          "1499.99",
+          "1799.99"
+        ],
+        "semantic_expressions": {
+          "budget": "<=200",
+          "mid-range": "201-700",
+          "premium": ">700"
+        }
+      },
+      {
+        "name": "aspect_ratio",
+        "type": "binary_hard",
+        "unit": null,
+        "observed_values": [
+          "16:9",
+          "16:18"
+        ],
+        "canonical_values": [
+          "16:9",
+          "16:18"
+        ],
+        "semantic_expressions": {
+          "standard": "16:9",
+          "unique": "16:18"
+        }
+      },
+      {
+        "name": "features",
+        "type": "preference_soft",
+        "unit": null,
+        "observed_values": [
+          "webOS",
+          "FreeSync",
+          "G-SYNC",
+          "HDR10",
+          "USB Type-C",
+          "Thunderbolt"
+        ],
+        "canonical_values": [
+          "webOS",
+          "FreeSync",
+          "G-SYNC",
+          "HDR10",
+          "USB Type-C",
+          "Thunderbolt"
+        ],
+        "semantic_expressions": {
+          "smart features": "webOS",
+          "gaming features": [
+            "FreeSync",
+            "G-SYNC"
+          ],
+          "high dynamic range": "HDR10"
+        }
+      }
+    ],
+    "price_histogram": {
+      "min": 79.99,
+      "max": 2999.99,
+      "mean": 535.47,
+      "p10": 149.99,
+      "p25": 199.99,
+      "p50": 349.99,
+      "p75": 649.99,
+      "p90": 1299.99,
+      "count": 239,
+      "relaxation_bands": {
+        "tight_10pct": [
+          199.99,
+          649.99
+        ],
+        "medium_20pct": [
+          149.99,
+          1299.99
+        ],
+        "wide_full": [
+          79.99,
+          2999.99
+        ]
+      }
+    },
+    "product_count": 255
+  },
+  "Washers & Dryers": {
+    "category_name": "Washers & Dryers",
+    "summary": "A range of appliances designed for washing and drying clothes, including washers, dryers, and combination units with various capacities and features.",
+    "attributes": [
+      {
+        "name": "load_type",
+        "type": "binary_hard",
+        "observed_values": [
+          "Front Load",
+          "Top Load",
+          "Pedestal",
+          "WashTower",
+          "Styler"
+        ],
+        "canonical_values": [
+          "front_load",
+          "top_load",
+          "pedestal",
+          "washtower",
+          "styler"
+        ],
+        "semantic_expressions": {
+          "front loading": "front_load",
+          "top loading": "top_load",
+          "pedestal washer": "pedestal",
+          "washer dryer combo": "washtower",
+          "steam closet": "styler"
+        }
+      },
+      {
+        "name": "capacity",
+        "type": "continuous_soft",
+        "unit": "cu_ft",
+        "observed_values": [
+          "5.2",
+          "7.4",
+          "9.0",
+          "5.5",
+          "5.0",
+          "4.5",
+          "1.0",
+          "4.1",
+          "7.3",
+          "5.3",
+          "4.8",
+          "5.8"
+        ],
+        "canonical_values": [
+          "5.2",
+          "7.4",
+          "9.0",
+          "5.5",
+          "5.0",
+          "4.5",
+          "1.0",
+          "4.1",
+          "7.3",
+          "5.3",
+          "4.8",
+          "5.8"
+        ],
+        "semantic_expressions": {
+          "large capacity": ">=5.0",
+          "mega capacity": ">=5.5",
+          "compact": "<=4.5"
+        }
+      },
+      {
+        "name": "price",
+        "type": "continuous_soft",
+        "unit": "USD",
+        "observed_values": [
+          "1949.00",
+          "1049.00",
+          "2399.00",
+          "1349.00",
+          "2799.00",
+          "2899.00",
+          "929.00",
+          "1499.00",
+          "949.00",
+          "1699.00",
+          "1199.00",
+          "2499.00"
+        ],
+        "canonical_values": [
+          "1949.00",
+          "1049.00",
+          "2399.00",
+          "1349.00",
+          "2799.00",
+          "2899.00",
+          "929.00",
+          "1499.00",
+          "949.00",
+          "1699.00",
+          "1199.00",
+          "2499.00"
+        ],
+        "semantic_expressions": {
+          "budget": "<=1000",
+          "mid-range": "1000-2000",
+          "premium": ">=2000"
+        }
+      },
+      {
+        "name": "color",
+        "type": "preference_soft",
+        "observed_values": [
+          "Graphite Steel",
+          "White",
+          "Black Stainless Steel",
+          "Smooth Black",
+          "Noble Steel",
+          "B2C Nature Green",
+          "Brushed Platinum Steel",
+          "Espresso",
+          "Monochrome Grey",
+          "Matte Black",
+          "Alpine White",
+          "Platinum Black",
+          "Brushed Black Steel"
+        ],
+        "canonical_values": [
+          "graphite_steel",
+          "white",
+          "black_stainless_steel",
+          "smooth_black",
+          "noble_steel",
+          "b2c_nature_green",
+          "brushed_platinum_steel",
+          "espresso",
+          "monochrome_grey",
+          "matte_black",
+          "alpine_white",
+          "platinum_black",
+          "brushed_black_steel"
+        ],
+        "semantic_expressions": {
+          "dark colors": [
+            "graphite_steel",
+            "black_stainless_steel",
+            "smooth_black",
+            "matte_black",
+            "platinum_black",
+            "brushed_black_steel"
+          ],
+          "light colors": [
+            "white",
+            "alpine_white"
+          ],
+          "metallic": [
+            "graphite_steel",
+            "black_stainless_steel",
+            "noble_steel",
+            "brushed_platinum_steel"
+          ]
+        }
+      },
+      {
+        "name": "form_factor",
+        "type": "binary_hard",
+        "observed_values": [
+          "Washer",
+          "Dryer",
+          "Washer Dryer Combo",
+          "Styler"
+        ],
+        "canonical_values": [
+          "washer",
+          "dryer",
+          "washer_dryer_combo",
+          "styler"
+        ],
+        "semantic_expressions": {
+          "washing machine": "washer",
+          "clothes dryer": "dryer",
+          "combo unit": "washer_dryer_combo",
+          "steam closet": "styler"
+        }
+      },
+      {
+        "name": "screen_technology",
+        "type": "binary_hard",
+        "observed_values": [
+          "TurboWash",
+          "TurboSteam",
+          "TurboWash3D",
+          "TurboWash 360",
+          "TurboDrum",
+          "EasyLoad"
+        ],
+        "canonical_values": [
+          "turbowash",
+          "turbosteam",
+          "turbowash3d",
+          "turbowash_360",
+          "turbodrum",
+          "easyload"
+        ],
+        "semantic_expressions": {
+          "quick wash": [
+            "turbowash",
+            "turbowash3d",
+            "turbowash_360"
+          ],
+          "steam technology": [
+            "turbosteam"
+          ],
+          "drum technology": [
+            "turbodrum"
+          ],
+          "easy load": [
+            "easyload"
+          ]
+        }
+      }
+    ],
+    "price_histogram": {
+      "min": 699.0,
+      "max": 3599.0,
+      "mean": 1587.14,
+      "p10": 969.0,
+      "p25": 1149.0,
+      "p50": 1349.0,
+      "p75": 1724.0,
+      "p90": 2699.0,
+      "count": 215,
+      "relaxation_bands": {
+        "tight_10pct": [
+          1149.0,
+          1724.0
+        ],
+        "medium_20pct": [
+          969.0,
+          2699.0
+        ],
+        "wide_full": [
+          699.0,
+          3599.0
+        ]
+      }
+    },
+    "product_count": 224
+  },
+  "TVs": {
+    "category_name": "TVs",
+    "summary": "Television sets with various screen technologies, sizes, and smart features.",
+    "attributes": [
+      {
+        "name": "screen_size",
+        "type": "continuous_soft",
+        "unit": "inches",
+        "observed_values": [
+          "65\"",
+          "98\"",
+          "77\"",
+          "42\"",
+          "55\""
+        ],
+        "canonical_values": [
+          "65",
+          "98",
+          "77",
+          "42",
+          "55"
+        ],
+        "semantic_expressions": {
+          "large screen": ">=65",
+          "small screen": "<50"
+        }
+      },
+      {
+        "name": "price",
+        "type": "continuous_soft",
+        "unit": "USD",
+        "observed_values": [
+          "899.99",
+          "3499.99",
+          "59999.99",
+          "2499.99",
+          "899.00"
+        ],
+        "canonical_values": [
+          "899.99",
+          "3499.99",
+          "59999.99",
+          "2499.99",
+          "899.00"
+        ],
+        "semantic_expressions": {
+          "budget": "<1000",
+          "premium": ">=5000"
+        }
+      },
+      {
+        "name": "screen_technology",
+        "type": "binary_hard",
+        "unit": null,
+        "observed_values": [
+          "QNED",
+          "UHD",
+          "OLED",
+          "OLED evo"
+        ],
+        "canonical_values": [
+          "QNED",
+          "UHD",
+          "OLED",
+          "OLED evo"
+        ],
+        "semantic_expressions": {
+          "latest technology": [
+            "OLED",
+            "OLED evo"
+          ],
+          "traditional": [
+            "UHD"
+          ]
+        }
+      },
+      {
+        "name": "smart_features",
+        "type": "preference_soft",
+        "unit": null,
+        "observed_values": [
+          "webOS 22",
+          "webOS Re:New",
+          "True Wireless Video & Audio Transfer",
+          "Bendable Screen",
+          "AI Processor"
+        ],
+        "canonical_values": [
+          "webOS 22",
+          "webOS Re:New",
+          "True Wireless Video & Audio Transfer",
+          "Bendable Screen",
+          "AI Processor"
+        ],
+        "semantic_expressions": {
+          "advanced smart features": [
+            "True Wireless Video & Audio Transfer",
+            "Bendable Screen"
+          ],
+          "basic smart features": [
+            "webOS 22",
+            "webOS Re:New"
+          ]
+        }
+      },
+      {
+        "name": "refresh_rate",
+        "type": "continuous_soft",
+        "unit": "Hz",
+        "observed_values": [
+          "120Hz"
+        ],
+        "canonical_values": [
+          "120"
+        ],
+        "semantic_expressions": {
+          "high refresh rate": ">=120"
+        }
+      },
+      {
+        "name": "gaming_features",
+        "type": "preference_soft",
+        "unit": null,
+        "observed_values": [
+          "AMD FreeSync Premium",
+          "LG Game Optimizer",
+          "Customizable gaming UX"
+        ],
+        "canonical_values": [
+          "AMD FreeSync Premium",
+          "LG Game Optimizer",
+          "Customizable gaming UX"
+        ],
+        "semantic_expressions": {
+          "gaming optimized": [
+            "AMD FreeSync Premium",
+            "LG Game Optimizer"
+          ]
+        }
+      }
+    ],
+    "price_histogram": {
+      "min": 169.99,
+      "max": 59999.99,
+      "mean": 3106.07,
+      "p10": 384.89,
+      "p25": 712.24,
+      "p50": 1549.99,
+      "p75": 3299.99,
+      "p90": 4999.89,
+      "count": 122,
+      "relaxation_bands": {
+        "tight_10pct": [
+          712.24,
+          3299.99
+        ],
+        "medium_20pct": [
+          384.89,
+          4999.89
+        ],
+        "wide_full": [
+          169.99,
+          59999.99
+        ]
+      }
+    },
+    "product_count": 192
+  },
+  "Refrigerators": {
+    "category_name": "Refrigerators",
+    "summary": "Refrigerators are appliances used for storing food and beverages at low temperatures to preserve freshness and prevent spoilage.",
+    "attributes": [
+      {
+        "name": "capacity",
+        "type": "continuous_soft",
+        "unit": "cu_ft",
+        "observed_values": [
+          "24 cu. ft.",
+          "22 cu. ft.",
+          "15 cu. ft.",
+          "20 cu. ft.",
+          "5.8 cu. ft.",
+          "27 cu. ft.",
+          "30 cu. ft.",
+          "26 cu. ft.",
+          "23 cu. ft.",
+          "18 cu. ft.",
+          "25 cu. ft.",
+          "9 cu. ft.",
+          "29 cu. ft."
+        ],
+        "canonical_values": [
+          "24",
+          "22",
+          "15",
+          "20",
+          "5.8",
+          "27",
+          "30",
+          "26",
+          "23",
+          "18",
+          "25",
+          "9",
+          "29"
+        ],
+        "semantic_expressions": {
+          "large capacity": ">=25",
+          "small capacity": "<=15"
+        }
+      },
+      {
+        "name": "price",
+        "type": "continuous_soft",
+        "unit": "USD",
+        "observed_values": [
+          "2077.00 USD",
+          "6999.00 USD",
+          "949.00 USD",
+          "515.00 USD",
+          "2543.00 USD",
+          "2199.00 USD",
+          "4499.00 USD",
+          "2699.00 USD",
+          "699.00 USD",
+          "3499.00 USD"
+        ],
+        "canonical_values": [
+          "2077",
+          "6999",
+          "949",
+          "515",
+          "2543",
+          "2199",
+          "4499",
+          "2699",
+          "699",
+          "3499"
+        ],
+        "semantic_expressions": {
+          "budget": "<=1000",
+          "premium": ">=3000"
+        }
+      },
+      {
+        "name": "color",
+        "type": "preference_soft",
+        "unit": null,
+        "observed_values": [
+          "Stainless Steel",
+          "Black Stainless Steel",
+          "Signature Textured Steel",
+          "Smooth White",
+          "Platinum Silver",
+          "Print Proof Stainless Steel",
+          "White",
+          "Print Proof Black Stainless Steel",
+          "Black",
+          "Noble Steel"
+        ],
+        "canonical_values": [
+          "stainless steel",
+          "black stainless steel",
+          "signature textured steel",
+          "smooth white",
+          "platinum silver",
+          "print proof stainless steel",
+          "white",
+          "print proof black stainless steel",
+          "black",
+          "noble steel"
+        ],
+        "semantic_expressions": {
+          "metallic": [
+            "stainless steel",
+            "black stainless steel",
+            "platinum silver",
+            "noble steel"
+          ],
+          "light color": [
+            "white",
+            "smooth white"
+          ],
+          "dark color": [
+            "black",
+            "black stainless steel"
+          ]
+        }
+      },
+      {
+        "name": "form_factor",
+        "type": "binary_hard",
+        "unit": null,
+        "observed_values": [
+          "Counter Depth",
+          "French Door",
+          "Wine Fridge",
+          "Top Freezer",
+          "Kimchi & Speciality Refrigerator",
+          "Side-by-Side",
+          "Door-in-Door",
+          "Bottom Freezer",
+          "Craft Ice"
+        ],
+        "canonical_values": [
+          "counter depth",
+          "french door",
+          "wine fridge",
+          "top freezer",
+          "kimchi & speciality refrigerator",
+          "side-by-side",
+          "door-in-door",
+          "bottom freezer",
+          "craft ice"
+        ],
+        "semantic_expressions": {
+          "compact": [
+            "counter depth",
+            "top freezer"
+          ],
+          "luxury": [
+            "french door",
+            "side-by-side",
+            "door-in-door"
+          ]
+        }
+      },
+      {
+        "name": "energy_efficiency",
+        "type": "binary_hard",
+        "unit": null,
+        "observed_values": [
+          "ENERGY STAR Qualified",
+          "ENERGY STAR Most Efficient 2020",
+          "ENERGY STAR Certified"
+        ],
+        "canonical_values": [
+          "energy star qualified",
+          "energy star most efficient 2020",
+          "energy star certified"
+        ],
+        "semantic_expressions": {
+          "energy efficient": [
+            "energy star qualified",
+            "energy star most efficient 2020",
+            "energy star certified"
+          ]
+        }
+      }
+    ],
+    "price_histogram": {
+      "min": 515.0,
+      "max": 9999.0,
+      "mean": 2963.78,
+      "p10": 1199.0,
+      "p25": 2121.0,
+      "p50": 2899.0,
+      "p75": 3699.0,
+      "p90": 4499.0,
+      "count": 167,
+      "relaxation_bands": {
+        "tight_10pct": [
+          2121.0,
+          3699.0
+        ],
+        "medium_20pct": [
+          1199.0,
+          4499.0
+        ],
+        "wide_full": [
+          515.0,
+          9999.0
+        ]
+      }
+    },
+    "product_count": 170
+  },
+  "Laptops": {
+    "category_name": "Laptops",
+    "summary": "Portable personal computers with varying specifications for performance, display, and design.",
+    "attributes": [
+      {
+        "name": "brand",
+        "type": "binary_hard",
+        "observed_values": [
+          "LG"
+        ],
+        "canonical_values": [
+          "LG"
+        ],
+        "semantic_expressions": {}
+      },
+      {
+        "name": "screen_size",
+        "type": "continuous_soft",
+        "unit": "inches",
+        "observed_values": [
+          "16\"",
+          "14\"",
+          "17\"",
+          "15.6\"",
+          "6\""
+        ],
+        "canonical_values": [
+          "16",
+          "14",
+          "17",
+          "15.6",
+          "6"
+        ],
+        "semantic_expressions": {
+          "large screen": ">=15",
+          "compact": "<=14"
+        }
+      },
+      {
+        "name": "processor",
+        "type": "binary_hard",
+        "observed_values": [
+          "Intel 13th Gen Core i7 Evo Platform",
+          "Intel Evo Edition- AI-enabled Intel Core Ultra 5",
+          "Intel Evo Edition- AI-enabled Intel Core Ultra 7",
+          "Intel Core i5-1334U"
+        ],
+        "canonical_values": [
+          "Intel Core i7",
+          "Intel Core Ultra 5",
+          "Intel Core Ultra 7",
+          "Intel Core i5"
+        ],
+        "semantic_expressions": {
+          "high performance": [
+            "Intel Core i7",
+            "Intel Core Ultra 7"
+          ],
+          "mid-range": [
+            "Intel Core Ultra 5",
+            "Intel Core i5"
+          ]
+        }
+      },
+      {
+        "name": "ram",
+        "type": "continuous_soft",
+        "unit": "GB",
+        "observed_values": [
+          "16GB",
+          "32GB",
+          "8GB"
+        ],
+        "canonical_values": [
+          "16",
+          "32",
+          "8"
+        ],
+        "semantic_expressions": {
+          "high memory": ">=16",
+          "standard memory": "8"
+        }
+      },
+      {
+        "name": "storage_capacity",
+        "type": "continuous_soft",
+        "unit": "GB",
+        "observed_values": [
+          "1TB",
+          "512GB",
+          "256GB"
+        ],
+        "canonical_values": [
+          "1024",
+          "512",
+          "256"
+        ],
+        "semantic_expressions": {
+          "large storage": ">=512",
+          "basic storage": "<=256"
+        }
+      },
+      {
+        "name": "color",
+        "type": "preference_soft",
+        "observed_values": [
+          "Gray",
+          "Black",
+          "Mirror Black",
+          "Neptune Blue",
+          "Titan Silver"
+        ],
+        "canonical_values": [
+          "Gray",
+          "Black",
+          "Mirror Black",
+          "Neptune Blue",
+          "Titan Silver"
+        ],
+        "semantic_expressions": {
+          "dark colors": [
+            "Black",
+            "Mirror Black"
+          ],
+          "light colors": [
+            "Gray",
+            "Titan Silver"
+          ]
+        }
+      },
+      {
+        "name": "price",
+        "type": "continuous_soft",
+        "unit": "USD",
+        "observed_values": [
+          "1299.99",
+          "1599.99",
+          "799.99"
+        ],
+        "canonical_values": [
+          "1299.99",
+          "1599.99",
+          "799.99"
+        ],
+        "semantic_expressions": {
+          "budget": "<=800",
+          "premium": ">=1500"
+        }
+      },
+      {
+        "name": "operating_system",
+        "type": "binary_hard",
+        "observed_values": [
+          "Windows 11 Home"
+        ],
+        "canonical_values": [
+          "Windows 11 Home"
+        ],
+        "semantic_expressions": {}
+      },
+      {
+        "name": "form_factor",
+        "type": "binary_hard",
+        "observed_values": [
+          "Touchscreen",
+          "2-in-1",
+          "Lightweight",
+          "SuperSlim",
+          "Thin and Lightweight"
+        ],
+        "canonical_values": [
+          "Touchscreen",
+          "2-in-1",
+          "Lightweight",
+          "SuperSlim",
+          "Thin and Lightweight"
+        ],
+        "semantic_expressions": {
+          "portable": [
+            "Lightweight",
+            "SuperSlim",
+            "Thin and Lightweight"
+          ],
+          "versatile": [
+            "2-in-1"
+          ]
+        }
+      }
+    ],
+    "price_histogram": {
+      "min": 349.99,
+      "max": 3249.99,
+      "mean": 1815.6,
+      "p10": 1289.99,
+      "p25": 1499.99,
+      "p50": 1799.99,
+      "p75": 2099.99,
+      "p90": 2399.99,
+      "count": 119,
+      "relaxation_bands": {
+        "tight_10pct": [
+          1499.99,
+          2099.99
+        ],
+        "medium_20pct": [
+          1289.99,
+          2399.99
+        ],
+        "wide_full": [
+          349.99,
+          3249.99
+        ]
+      }
+    },
+    "product_count": 140
+  },
+  "Ranges & Wall Ovens": {
+    "category_name": "Ranges & Wall Ovens",
+    "summary": "Appliances designed for cooking and baking, including both standalone ranges and built-in wall ovens, available in various configurations and finishes.",
+    "attributes": [
+      {
+        "name": "load_type",
+        "type": "binary_hard",
+        "observed_values": [
+          "Electric",
+          "Gas"
+        ],
+        "canonical_values": [
+          "electric",
+          "gas"
+        ],
+        "semantic_expressions": {
+          "electric": "Electric",
+          "gas": "Gas"
+        }
+      },
+      {
+        "name": "form_factor",
+        "type": "binary_hard",
+        "observed_values": [
+          "Range",
+          "Wall Oven"
+        ],
+        "canonical_values": [
+          "range",
+          "wall_oven"
+        ],
+        "semantic_expressions": {
+          "range": "Range",
+          "wall oven": "Wall Oven"
+        }
+      },
+      {
+        "name": "oven_type",
+        "type": "binary_hard",
+        "observed_values": [
+          "Single",
+          "Double",
+          "Combination"
+        ],
+        "canonical_values": [
+          "single",
+          "double",
+          "combination"
+        ],
+        "semantic_expressions": {
+          "single": "Single",
+          "double": "Double",
+          "combo": "Combination"
+        }
+      },
+      {
+        "name": "color",
+        "type": "preference_soft",
+        "observed_values": [
+          "Stainless Steel",
+          "Black Stainless Steel",
+          "Print Proof Stainless Steel",
+          "Matte Black",
+          "Essence White"
+        ],
+        "canonical_values": [
+          "stainless_steel",
+          "black_stainless_steel",
+          "print_proof_stainless_steel",
+          "matte_black",
+          "essence_white"
+        ],
+        "semantic_expressions": {
+          "silver": [
+            "Stainless Steel",
+            "Print Proof Stainless Steel"
+          ],
+          "black": [
+            "Black Stainless Steel",
+            "Matte Black"
+          ],
+          "white": [
+            "Essence White"
+          ]
+        }
+      },
+      {
+        "name": "capacity",
+        "type": "continuous_soft",
+        "unit": "cu_ft",
+        "observed_values": [
+          "7.3",
+          "1.7/4.7",
+          "6.3",
+          "3.0"
+        ],
+        "canonical_values": [
+          "7.3",
+          "1.7/4.7",
+          "6.3",
+          "3.0"
+        ],
+        "semantic_expressions": {
+          "large capacity": ">=6",
+          "small capacity": "<4"
+        }
+      },
+      {
+        "name": "price",
+        "type": "continuous_soft",
+        "unit": "USD",
+        "observed_values": [
+          "1899.00",
+          "4099.00",
+          "2999.00",
+          "2799.00",
+          "5199.00"
+        ],
+        "canonical_values": [
+          "1899",
+          "4099",
+          "2999",
+          "2799",
+          "5199"
+        ],
+        "semantic_expressions": {
+          "budget": "<2000",
+          "premium": ">=4000"
+        }
+      },
+      {
+        "name": "screen_technology",
+        "type": "binary_hard",
+        "observed_values": [
+          "InstaView",
+          "None"
+        ],
+        "canonical_values": [
+          "instaview",
+          "none"
+        ],
+        "semantic_expressions": {
+          "instaview": "InstaView",
+          "no screen": "None"
+        }
+      }
+    ],
+    "price_histogram": {
+      "min": 799.0,
+      "max": 5199.0,
+      "mean": 2495.85,
+      "p10": 1299.0,
+      "p25": 1774.0,
+      "p50": 2299.0,
+      "p75": 3199.0,
+      "p90": 3899.0,
+      "count": 111,
+      "relaxation_bands": {
+        "tight_10pct": [
+          1774.0,
+          3199.0
+        ],
+        "medium_20pct": [
+          1299.0,
+          3899.0
+        ],
+        "wide_full": [
+          799.0,
+          5199.0
+        ]
+      }
+    },
+    "product_count": 111
+  },
+  "Air Conditioners": {
+    "category_name": "Air Conditioners",
+    "summary": "Devices designed to cool indoor spaces by removing heat and humidity.",
+    "attributes": [
+      {
+        "name": "load_type",
+        "type": "binary_hard",
+        "observed_values": [
+          "Through-the-Wall",
+          "Window",
+          "Portable"
+        ],
+        "canonical_values": [
+          "through_the_wall",
+          "window",
+          "portable"
+        ],
+        "semantic_expressions": {
+          "in-wall": "through_the_wall",
+          "window-mounted": "window",
+          "portable": "portable"
+        }
+      },
+      {
+        "name": "cooling_capacity",
+        "type": "continuous_soft",
+        "unit": "BTU",
+        "observed_values": [
+          "11800 BTU",
+          "8000 BTU",
+          "10000 BTU",
+          "14000 BTU"
+        ],
+        "canonical_values": [
+          "11800",
+          "8000",
+          "10000",
+          "14000"
+        ],
+        "semantic_expressions": {
+          "small room": "<=8000",
+          "medium room": "8000-12000",
+          "large room": ">=12000"
+        }
+      },
+      {
+        "name": "price",
+        "type": "continuous_soft",
+        "unit": "USD",
+        "observed_values": [
+          "599.00 USD",
+          "299.00 USD",
+          "699.00 USD"
+        ],
+        "canonical_values": [
+          "599",
+          "299",
+          "699"
+        ],
+        "semantic_expressions": {
+          "budget": "<=300",
+          "mid-range": "300-600",
+          "premium": ">=600"
+        }
+      },
+      {
+        "name": "color",
+        "type": "preference_soft",
+        "observed_values": [
+          "White"
+        ],
+        "canonical_values": [
+          "white"
+        ],
+        "semantic_expressions": {
+          "light color": [
+            "white"
+          ]
+        }
+      },
+      {
+        "name": "coverage_area",
+        "type": "continuous_soft",
+        "unit": "sq_ft",
+        "observed_values": [
+          "530 sq. ft.",
+          "340 sq. ft.",
+          "500 sq. ft."
+        ],
+        "canonical_values": [
+          "530",
+          "340",
+          "500"
+        ],
+        "semantic_expressions": {
+          "small space": "<=350",
+          "medium space": "350-500",
+          "large space": ">=500"
+        }
+      },
+      {
+        "name": "energy_saver",
+        "type": "binary_hard",
+        "observed_values": [
+          "Energy Saver Function",
+          "Energy Saver mode"
+        ],
+        "canonical_values": [
+          "energy_saver"
+        ],
+        "semantic_expressions": {
+          "energy efficient": "energy_saver",
+          "eco mode": "energy_saver"
+        }
+      },
+      {
+        "name": "smart_features",
+        "type": "binary_hard",
+        "observed_values": [
+          "Smart Wi-Fi",
+          "LG ThinQ app"
+        ],
+        "canonical_values": [
+          "smart_wifi",
+          "lg_thinq_app"
+        ],
+        "semantic_expressions": {
+          "smart control": [
+            "smart_wifi",
+            "lg_thinq_app"
+          ],
+          "app control": "lg_thinq_app"
+        }
+      }
+    ],
+    "price_histogram": {
+      "min": 29.0,
+      "max": 809.0,
+      "mean": 469.37,
+      "p10": 245.0,
+      "p25": 339.0,
+      "p50": 469.0,
+      "p75": 599.0,
+      "p90": 699.0,
+      "count": 107,
+      "relaxation_bands": {
+        "tight_10pct": [
+          339.0,
+          599.0
+        ],
+        "medium_20pct": [
+          245.0,
+          699.0
+        ],
+        "wide_full": [
+          29.0,
+          809.0
+        ]
+      }
+    },
+    "product_count": 110
+  },
+  "Dishwashers": {
+    "category_name": "Dishwashers",
+    "summary": "Appliances designed to clean dishes automatically using water and detergent.",
+    "attributes": [
+      {
+        "name": "load_type",
+        "type": "binary_hard",
+        "observed_values": [
+          "Front Control",
+          "Top Control"
+        ],
+        "canonical_values": [
+          "front_control",
+          "top_control"
+        ],
+        "semantic_expressions": {
+          "front panel controls": "front_control",
+          "controls on top": "top_control"
+        }
+      },
+      {
+        "name": "color",
+        "type": "preference_soft",
+        "observed_values": [
+          "Print Proof Stainless Steel",
+          "Stainless Steel"
+        ],
+        "canonical_values": [
+          "stainless_steel"
+        ],
+        "semantic_expressions": {
+          "silver": "stainless_steel",
+          "metallic": "stainless_steel"
+        }
+      },
+      {
+        "name": "size",
+        "type": "continuous_soft",
+        "unit": "inches",
+        "observed_values": [
+          "24\""
+        ],
+        "canonical_values": [
+          "24"
+        ],
+        "semantic_expressions": {
+          "standard size": "24",
+          "full size": "24"
+        }
+      },
+      {
+        "name": "price",
+        "type": "continuous_soft",
+        "unit": "USD",
+        "observed_values": [
+          "1049.00",
+          "899.00"
+        ],
+        "canonical_values": [
+          "1049",
+          "899"
+        ],
+        "semantic_expressions": {
+          "budget": "<=900",
+          "premium": ">=1000"
+        }
+      },
+      {
+        "name": "noise_level",
+        "type": "continuous_soft",
+        "unit": "dB",
+        "observed_values": [
+          "48dB",
+          "44dB"
+        ],
+        "canonical_values": [
+          "48",
+          "44"
+        ],
+        "semantic_expressions": {
+          "quiet": "<=45",
+          "silent": "<=40"
+        }
+      },
+      {
+        "name": "technology",
+        "type": "binary_hard",
+        "observed_values": [
+          "QuadWash"
+        ],
+        "canonical_values": [
+          "quadwash"
+        ],
+        "semantic_expressions": {
+          "multi-angle cleaning": "quadwash",
+          "advanced spray": "quadwash"
+        }
+      },
+      {
+        "name": "smart_features",
+        "type": "binary_hard",
+        "observed_values": [
+          "Wi-Fi Enabled"
+        ],
+        "canonical_values": [
+          "wifi_enabled"
+        ],
+        "semantic_expressions": {
+          "smart control": "wifi_enabled",
+          "app control": "wifi_enabled"
+        }
+      }
+    ],
+    "price_histogram": {
+      "min": 499.0,
+      "max": 2299.0,
+      "mean": 1159.87,
+      "p10": 799.0,
+      "p25": 949.0,
+      "p50": 1154.0,
+      "p75": 1324.0,
+      "p90": 1499.0,
+      "count": 63,
+      "relaxation_bands": {
+        "tight_10pct": [
+          949.0,
+          1324.0
+        ],
+        "medium_20pct": [
+          799.0,
+          1499.0
+        ],
+        "wide_full": [
+          499.0,
+          2299.0
+        ]
+      }
+    },
+    "product_count": 64
+  },
+  "TV & Home Theater Accessories": {
+    "category_name": "TV & Home Theater Accessories",
+    "summary": "Accessories designed to enhance the functionality and installation of TVs and home theater systems.",
+    "attributes": [
+      {
+        "name": "product_type",
+        "type": "binary_hard",
+        "observed_values": [
+          "Wall Mount",
+          "Remote Control"
+        ],
+        "canonical_values": [
+          "wall_mount",
+          "remote_control"
+        ],
+        "semantic_expressions": {
+          "mount": "wall_mount",
+          "remote": "remote_control"
+        }
+      },
+      {
+        "name": "compatible_tv_size",
+        "type": "continuous_soft",
+        "unit": "inches",
+        "observed_values": [
+          "42",
+          "52",
+          "60"
+        ],
+        "canonical_values": [
+          "42",
+          "52",
+          "60"
+        ],
+        "semantic_expressions": {
+          "for large TVs": ">=52",
+          "for small TVs": "<=42"
+        }
+      },
+      {
+        "name": "price",
+        "type": "continuous_soft",
+        "unit": "USD",
+        "observed_values": [
+          "149.99",
+          "64.99"
+        ],
+        "canonical_values": [
+          "149.99",
+          "64.99"
+        ],
+        "semantic_expressions": {
+          "budget": "<=100",
+          "premium": ">=100"
+        }
+      },
+      {
+        "name": "compatibility_year",
+        "type": "binary_hard",
+        "observed_values": [
+          "2017"
+        ],
+        "canonical_values": [
+          "2017"
+        ],
+        "semantic_expressions": {
+          "latest models": "2017"
+        }
+      },
+      {
+        "name": "voice_control",
+        "type": "binary_hard",
+        "observed_values": [
+          "Yes"
+        ],
+        "canonical_values": [
+          "yes"
+        ],
+        "semantic_expressions": {
+          "voice activated": "yes"
+        }
+      },
+      {
+        "name": "vesa_compatibility",
+        "type": "binary_hard",
+        "observed_values": [
+          "400 x 400"
+        ],
+        "canonical_values": [
+          "400x400"
+        ],
+        "semantic_expressions": {
+          "standard VESA": "400x400"
+        }
+      }
+    ],
+    "price_histogram": {
+      "min": 18.89,
+      "max": 1499.99,
+      "mean": 131.35,
+      "p10": 30.44,
+      "p25": 52.99,
+      "p50": 84.99,
+      "p75": 120.18,
+      "p90": 199.99,
+      "count": 52,
+      "relaxation_bands": {
+        "tight_10pct": [
+          52.99,
+          120.18
+        ],
+        "medium_20pct": [
+          30.44,
+          199.99
+        ],
+        "wide_full": [
+          18.89,
+          1499.99
+        ]
+      }
+    },
+    "product_count": 52
+  },
+  "Kitchen Appliance Packages": {
+    "category_name": "Kitchen Appliance Packages",
+    "summary": "Comprehensive sets of coordinated kitchen appliances designed to provide a cohesive look and functionality.",
+    "attributes": [
+      {
+        "name": "total_capacity",
+        "type": "continuous_soft",
+        "unit": "cu_ft",
+        "observed_values": [
+          "26 cu. ft."
+        ],
+        "canonical_values": [
+          "26"
+        ],
+        "semantic_expressions": {
+          "large capacity": ">=25",
+          "small capacity": "<20"
+        }
+      },
+      {
+        "name": "price",
+        "type": "continuous_soft",
+        "unit": "USD",
+        "observed_values": [
+          "7546.00 USD"
+        ],
+        "canonical_values": [
+          "7546.00"
+        ],
+        "semantic_expressions": {
+          "budget": "<3000",
+          "premium": ">=7000"
+        }
+      },
+      {
+        "name": "refrigerator_type",
+        "type": "binary_hard",
+        "unit": null,
+        "observed_values": [
+          "Counter-Depth Instaview French Door"
+        ],
+        "canonical_values": [
+          "counter_depth_french_door"
+        ],
+        "semantic_expressions": {
+          "french door": [
+            "counter_depth_french_door"
+          ],
+          "counter depth": [
+            "counter_depth_french_door"
+          ]
+        }
+      },
+      {
+        "name": "range_type",
+        "type": "binary_hard",
+        "unit": null,
+        "observed_values": [
+          "Freestanding Electric Range"
+        ],
+        "canonical_values": [
+          "freestanding_electric"
+        ],
+        "semantic_expressions": {
+          "electric range": [
+            "freestanding_electric"
+          ],
+          "freestanding": [
+            "freestanding_electric"
+          ]
+        }
+      },
+      {
+        "name": "dishwasher_type",
+        "type": "binary_hard",
+        "unit": null,
+        "observed_values": [
+          "Front Control Dishwasher"
+        ],
+        "canonical_values": [
+          "front_control"
+        ],
+        "semantic_expressions": {
+          "front control": [
+            "front_control"
+          ]
+        }
+      },
+      {
+        "name": "microwave_type",
+        "type": "binary_hard",
+        "unit": null,
+        "observed_values": [
+          "Smart Over-the-Range Microwave"
+        ],
+        "canonical_values": [
+          "smart_over_the_range"
+        ],
+        "semantic_expressions": {
+          "over the range": [
+            "smart_over_the_range"
+          ],
+          "smart microwave": [
+            "smart_over_the_range"
+          ]
+        }
+      },
+      {
+        "name": "finish",
+        "type": "preference_soft",
+        "unit": null,
+        "observed_values": [
+          "Stainless Steel"
+        ],
+        "canonical_values": [
+          "stainless_steel"
+        ],
+        "semantic_expressions": {
+          "stainless": [
+            "stainless_steel"
+          ],
+          "steel finish": [
+            "stainless_steel"
+          ]
+        }
+      }
+    ],
+    "price_histogram": {
+      "min": 3813.0,
+      "max": 9496.0,
+      "mean": 6725.09,
+      "p10": 4402.5,
+      "p25": 5297.0,
+      "p50": 7197.0,
+      "p75": 7846.25,
+      "p90": 8486.0,
+      "count": 44,
+      "relaxation_bands": {
+        "tight_10pct": [
+          5297.0,
+          7846.25
+        ],
+        "medium_20pct": [
+          4402.5,
+          8486.0
+        ],
+        "wide_full": [
+          3813.0,
+          9496.0
+        ]
+      }
+    },
+    "product_count": 44
+  },
+  "Microwaves": {
+    "category_name": "Microwaves",
+    "summary": "Microwaves are kitchen appliances used for heating and cooking food using microwave radiation.",
+    "attributes": [
+      {
+        "name": "load_type",
+        "type": "binary_hard",
+        "observed_values": [
+          "Over-the-Range",
+          "Built-In",
+          "Countertop"
+        ],
+        "canonical_values": [
+          "over_the_range",
+          "built_in",
+          "countertop"
+        ],
+        "semantic_expressions": {
+          "above the stove": "over_the_range",
+          "built into cabinetry": "built_in",
+          "portable": "countertop"
+        }
+      },
+      {
+        "name": "color",
+        "type": "preference_soft",
+        "observed_values": [
+          "Stainless Steel",
+          "Print Proof Stainless Steel",
+          "Black Stainless Steel",
+          "Mirror Black",
+          "Stainless"
+        ],
+        "canonical_values": [
+          "stainless_steel",
+          "print_proof_stainless_steel",
+          "black_stainless_steel",
+          "mirror_black",
+          "stainless"
+        ],
+        "semantic_expressions": {
+          "silver": [
+            "stainless_steel",
+            "stainless"
+          ],
+          "fingerprint resistant": "print_proof_stainless_steel",
+          "black": [
+            "black_stainless_steel",
+            "mirror_black"
+          ]
+        }
+      },
+      {
+        "name": "capacity",
+        "type": "continuous_soft",
+        "unit": "cu_ft",
+        "observed_values": [
+          "1.8",
+          "1.7",
+          "1.5",
+          "1.1",
+          "1.6"
+        ],
+        "canonical_values": [
+          "1.8",
+          "1.7",
+          "1.5",
+          "1.1",
+          "1.6"
+        ],
+        "semantic_expressions": {
+          "large": ">=1.8",
+          "medium": "1.5-1.7",
+          "compact": "<=1.1"
+        }
+      },
+      {
+        "name": "price",
+        "type": "continuous_soft",
+        "unit": "USD",
+        "observed_values": [
+          "369.00",
+          "3699.00",
+          "259.00",
+          "199.00",
+          "299.00"
+        ],
+        "canonical_values": [
+          "369.00",
+          "3699.00",
+          "259.00",
+          "199.00",
+          "299.00"
+        ],
+        "semantic_expressions": {
+          "budget": "<=300",
+          "mid-range": "300-1000",
+          "premium": ">1000"
+        }
+      },
+      {
+        "name": "special_features",
+        "type": "preference_soft",
+        "observed_values": [
+          "EasyClean",
+          "Smart Inverter",
+          "Sensor Cook",
+          "TurboCook",
+          "Convection",
+          "Air Fry"
+        ],
+        "canonical_values": [
+          "easy_clean",
+          "smart_inverter",
+          "sensor_cook",
+          "turbo_cook",
+          "convection",
+          "air_fry"
+        ],
+        "semantic_expressions": {
+          "easy to clean": "easy_clean",
+          "even heating": "smart_inverter",
+          "automatic cooking": "sensor_cook",
+          "fast cooking": "turbo_cook",
+          "bake": "convection",
+          "healthy frying": "air_fry"
+        }
+      }
+    ],
+    "price_histogram": {
+      "min": 179.0,
+      "max": 3699.0,
+      "mean": 595.98,
+      "p10": 231.0,
+      "p25": 314.0,
+      "p50": 499.0,
+      "p75": 649.0,
+      "p90": 889.0,
+      "count": 43,
+      "relaxation_bands": {
+        "tight_10pct": [
+          314.0,
+          649.0
+        ],
+        "medium_20pct": [
+          231.0,
+          889.0
+        ],
+        "wide_full": [
+          179.0,
+          3699.0
+        ]
+      }
+    },
+    "product_count": 44
+  },
+  "Cooktops & Hoods": {
+    "category_name": "Cooktops & Hoods",
+    "summary": "Appliances designed for cooking and ventilation, including cooktops and range hoods.",
+    "attributes": [
+      {
+        "name": "load_type",
+        "type": "binary_hard",
+        "observed_values": [
+          "Electric",
+          "Induction",
+          "Gas"
+        ],
+        "canonical_values": [
+          "electric",
+          "induction",
+          "gas"
+        ],
+        "semantic_expressions": {
+          "electric cooktop": "electric",
+          "induction range": "induction",
+          "gas cooktop": "gas"
+        }
+      },
+      {
+        "name": "form_factor",
+        "type": "binary_hard",
+        "observed_values": [
+          "Cooktop",
+          "Hood",
+          "Range"
+        ],
+        "canonical_values": [
+          "cooktop",
+          "hood",
+          "range"
+        ],
+        "semantic_expressions": {
+          "cooktop": "cooktop",
+          "chimney hood": "hood",
+          "slide-in range": "range"
+        }
+      },
+      {
+        "name": "color",
+        "type": "preference_soft",
+        "observed_values": [
+          "Black Ceramic",
+          "Black Stainless Steel",
+          "Print Proof Stainless Steel",
+          "Stainless Steel"
+        ],
+        "canonical_values": [
+          "black ceramic",
+          "black stainless steel",
+          "print proof stainless steel",
+          "stainless steel"
+        ],
+        "semantic_expressions": {
+          "black": [
+            "black ceramic",
+            "black stainless steel"
+          ],
+          "stainless": [
+            "stainless steel",
+            "print proof stainless steel"
+          ]
+        }
+      },
+      {
+        "name": "size",
+        "type": "continuous_soft",
+        "unit": "inches",
+        "observed_values": [
+          "30\"",
+          "36\"",
+          "6.3 cu. ft.",
+          "24\""
+        ],
+        "canonical_values": [
+          "30",
+          "36",
+          "6.3",
+          "24"
+        ],
+        "semantic_expressions": {
+          "compact": "<=24",
+          "standard": ">=30"
+        }
+      },
+      {
+        "name": "price",
+        "type": "continuous_soft",
+        "unit": "USD",
+        "observed_values": [
+          "1299.00",
+          "1499.00",
+          "3899.00"
+        ],
+        "canonical_values": [
+          "1299",
+          "1499",
+          "3899"
+        ],
+        "semantic_expressions": {
+          "budget": "<=1500",
+          "premium": ">=3000"
+        }
+      },
+      {
+        "name": "screen_technology",
+        "type": "binary_hard",
+        "observed_values": [
+          "SmoothTouch Glass Controls",
+          "LED Lighting"
+        ],
+        "canonical_values": [
+          "smooth touch glass controls",
+          "led lighting"
+        ],
+        "semantic_expressions": {
+          "touch controls": "smooth touch glass controls",
+          "led lights": "led lighting"
+        }
+      }
+    ],
+    "price_histogram": {
+      "min": 799.0,
+      "max": 3899.0,
+      "mean": 1732.72,
+      "p10": 1249.0,
+      "p25": 1324.0,
+      "p50": 1499.0,
+      "p75": 1824.0,
+      "p90": 2839.0,
+      "count": 43,
+      "relaxation_bands": {
+        "tight_10pct": [
+          1324.0,
+          1824.0
+        ],
+        "medium_20pct": [
+          1249.0,
+          2839.0
+        ],
+        "wide_full": [
+          799.0,
+          3899.0
+        ]
+      }
+    },
+    "product_count": 43
+  },
+  "Speakers": {
+    "category_name": "Speakers",
+    "summary": "Portable and party speakers with Bluetooth connectivity, offering various features like woofers, battery life, and water resistance.",
+    "attributes": [
+      {
+        "name": "color",
+        "type": "preference_soft",
+        "unit": null,
+        "observed_values": [
+          "Beige",
+          "Black",
+          "Mirror Black"
+        ],
+        "canonical_values": [
+          "Beige",
+          "Black",
+          "Mirror Black"
+        ],
+        "semantic_expressions": {}
+      },
+      {
+        "name": "woofer_size",
+        "type": "continuous_soft",
+        "unit": "inches",
+        "observed_values": [
+          "8\"",
+          "6.5\"",
+          "5\""
+        ],
+        "canonical_values": [
+          "8",
+          "6.5",
+          "5"
+        ],
+        "semantic_expressions": {
+          "large woofer": ">=8",
+          "medium woofer": "6.5",
+          "small woofer": "<6.5"
+        }
+      },
+      {
+        "name": "price",
+        "type": "continuous_soft",
+        "unit": "USD",
+        "observed_values": [
+          "599.99 USD",
+          "189.99 USD",
+          "249.99 USD"
+        ],
+        "canonical_values": [
+          "599.99",
+          "189.99",
+          "249.99"
+        ],
+        "semantic_expressions": {
+          "budget": "<200",
+          "mid-range": "200-400",
+          "premium": ">400"
+        }
+      },
+      {
+        "name": "battery_life",
+        "type": "continuous_soft",
+        "unit": "hours",
+        "observed_values": [
+          "20 hours",
+          "29 hours"
+        ],
+        "canonical_values": [
+          "20",
+          "29"
+        ],
+        "semantic_expressions": {
+          "long battery life": ">=20",
+          "extended playtime": ">=25"
+        }
+      },
+      {
+        "name": "water_resistance",
+        "type": "binary_hard",
+        "unit": null,
+        "observed_values": [
+          "IPX4",
+          "IP67"
+        ],
+        "canonical_values": [
+          "IPX4",
+          "IP67"
+        ],
+        "semantic_expressions": {
+          "water resistant": [
+            "IPX4",
+            "IP67"
+          ],
+          "highly water resistant": "IP67"
+        }
+      },
+      {
+        "name": "connectivity",
+        "type": "binary_hard",
+        "unit": null,
+        "observed_values": [
+          "Bluetooth",
+          "USB",
+          "MIC",
+          "Guitar"
+        ],
+        "canonical_values": [
+          "Bluetooth",
+          "USB",
+          "MIC",
+          "Guitar"
+        ],
+        "semantic_expressions": {
+          "wireless": "Bluetooth",
+          "wired": [
+            "USB",
+            "MIC",
+            "Guitar"
+          ]
+        }
+      },
+      {
+        "name": "party_features",
+        "type": "binary_hard",
+        "unit": null,
+        "observed_values": [
+          "Karaoke Creator",
+          "Party Lighting"
+        ],
+        "canonical_values": [
+          "Karaoke Creator",
+          "Party Lighting"
+        ],
+        "semantic_expressions": {
+          "karaoke": "Karaoke Creator",
+          "light show": "Party Lighting"
+        }
+      }
+    ],
+    "price_histogram": {
+      "min": 49.99,
+      "max": 1299.99,
+      "mean": 295.44,
+      "p10": 123.99,
+      "p25": 179.99,
+      "p50": 199.99,
+      "p75": 349.99,
+      "p90": 499.99,
+      "count": 33,
+      "relaxation_bands": {
+        "tight_10pct": [
+          179.99,
+          349.99
+        ],
+        "medium_20pct": [
+          123.99,
+          499.99
+        ],
+        "wide_full": [
+          49.99,
+          1299.99
+        ]
+      }
+    },
+    "product_count": 34
+  },
+  "Soundbars": {
+    "category_name": "Soundbars",
+    "summary": "Audio devices designed to enhance TV sound with multiple channels and optional surround sound features.",
+    "attributes": [
+      {
+        "name": "color",
+        "type": "preference_soft",
+        "unit": null,
+        "observed_values": [
+          "Mirror Black",
+          "Black"
+        ],
+        "canonical_values": [
+          "black"
+        ],
+        "semantic_expressions": {
+          "dark": [
+            "black",
+            "mirror black"
+          ]
+        }
+      },
+      {
+        "name": "price",
+        "type": "continuous_soft",
+        "unit": "USD",
+        "observed_values": [
+          "399.00",
+          "399.99"
+        ],
+        "canonical_values": [
+          "399.00",
+          "399.99"
+        ],
+        "semantic_expressions": {
+          "budget": "<=300",
+          "premium": ">=500"
+        }
+      },
+      {
+        "name": "channel_configuration",
+        "type": "binary_hard",
+        "unit": null,
+        "observed_values": [
+          "4.1",
+          "3.1.1"
+        ],
+        "canonical_values": [
+          "4.1",
+          "3.1.1"
+        ],
+        "semantic_expressions": {
+          "surround sound": [
+            "4.1",
+            "3.1.1"
+          ],
+          "immersive": [
+            "3.1.1"
+          ]
+        }
+      },
+      {
+        "name": "rear_speaker_kit",
+        "type": "binary_hard",
+        "unit": null,
+        "observed_values": [
+          "included",
+          "optional"
+        ],
+        "canonical_values": [
+          "included",
+          "optional"
+        ],
+        "semantic_expressions": {
+          "with rear speakers": "included",
+          "expandable": "optional"
+        }
+      },
+      {
+        "name": "bluetooth_compatibility",
+        "type": "binary_hard",
+        "unit": null,
+        "observed_values": [
+          "yes"
+        ],
+        "canonical_values": [
+          "yes"
+        ],
+        "semantic_expressions": {
+          "wireless": "yes",
+          "bluetooth": "yes"
+        }
+      },
+      {
+        "name": "dolby_atmos",
+        "type": "binary_hard",
+        "unit": null,
+        "observed_values": [
+          "yes",
+          "no"
+        ],
+        "canonical_values": [
+          "yes",
+          "no"
+        ],
+        "semantic_expressions": {
+          "3d sound": "yes",
+          "immersive audio": "yes"
+        }
+      }
+    ],
+    "price_histogram": {
+      "min": 89.99,
+      "max": 1699.99,
+      "mean": 514.76,
+      "p10": 117.99,
+      "p25": 199.99,
+      "p50": 349.0,
+      "p75": 774.99,
+      "p90": 1019.99,
+      "count": 30,
+      "relaxation_bands": {
+        "tight_10pct": [
+          199.99,
+          774.99
+        ],
+        "medium_20pct": [
+          117.99,
+          1019.99
+        ],
+        "wide_full": [
+          89.99,
+          1699.99
+        ]
+      }
+    },
+    "product_count": 30
+  },
+  "Burners & Drives": {
+    "category_name": "Burners & Drives",
+    "summary": "Devices for reading and writing optical discs such as Blu-ray, DVD, and CD.",
+    "attributes": [
+      {
+        "name": "max_bd_r_writing_speed",
+        "type": "continuous_soft",
+        "unit": "x",
+        "observed_values": [
+          14
+        ],
+        "canonical_values": [
+          14
+        ],
+        "semantic_expressions": {
+          "high speed": ">=12",
+          "fast writing": ">=10"
+        }
+      },
+      {
+        "name": "supported_disc_types",
+        "type": "binary_hard",
+        "unit": null,
+        "observed_values": [
+          "BDXL",
+          "M-Disc"
+        ],
+        "canonical_values": [
+          "BDXL",
+          "M-Disc"
+        ],
+        "semantic_expressions": {
+          "large capacity discs": [
+            "BDXL"
+          ],
+          "archival quality": [
+            "M-Disc"
+          ]
+        }
+      },
+      {
+        "name": "interface",
+        "type": "binary_hard",
+        "unit": null,
+        "observed_values": [
+          "SATA"
+        ],
+        "canonical_values": [
+          "SATA"
+        ],
+        "semantic_expressions": {
+          "internal connection": [
+            "SATA"
+          ]
+        }
+      }
+    ],
+    "price_histogram": {},
+    "product_count": 27
+  },
+  "Computing Accessories": {
+    "category_name": "Computing Accessories",
+    "summary": "Devices and peripherals that complement and enhance the functionality of computers.",
+    "attributes": [
+      {
+        "name": "price",
+        "type": "continuous_soft",
+        "unit": "USD",
+        "observed_values": [
+          "34.64 USD"
+        ],
+        "canonical_values": [
+          "34.64"
+        ],
+        "semantic_expressions": {
+          "budget": "<=20",
+          "mid-range": "20-50",
+          "premium": ">50"
+        }
+      },
+      {
+        "name": "compatibility",
+        "type": "binary_hard",
+        "unit": null,
+        "observed_values": [
+          "LG gram Ultra-Slim Laptops (14Z950-AAA3GU1 & 14Z950-A. AA4GU1)"
+        ],
+        "canonical_values": [
+          "LG gram Ultra-Slim Laptops"
+        ],
+        "semantic_expressions": {
+          "for LG gram": "LG gram Ultra-Slim Laptops"
+        }
+      },
+      {
+        "name": "power_output",
+        "type": "continuous_soft",
+        "unit": "W",
+        "observed_values": [
+          "40W"
+        ],
+        "canonical_values": [
+          "40"
+        ],
+        "semantic_expressions": {
+          "low power": "<=30",
+          "standard power": "30-60",
+          "high power": ">60"
+        }
+      },
+      {
+        "name": "color",
+        "type": "preference_soft",
+        "unit": null,
+        "observed_values": [
+          "Black"
+        ],
+        "canonical_values": [
+          "Black"
+        ],
+        "semantic_expressions": {
+          "dark": [
+            "Black",
+            "Dark Grey"
+          ],
+          "light": [
+            "White",
+            "Silver"
+          ]
+        }
+      }
+    ],
+    "price_histogram": {
+      "min": 12.99,
+      "max": 204.74,
+      "mean": 67.66,
+      "p10": 18.89,
+      "p25": 30.44,
+      "p50": 56.69,
+      "p75": 68.24,
+      "p90": 162.05,
+      "count": 25,
+      "relaxation_bands": {
+        "tight_10pct": [
+          30.44,
+          68.24
+        ],
+        "medium_20pct": [
+          18.89,
+          162.05
+        ],
+        "wide_full": [
+          12.99,
+          204.74
+        ]
+      }
+    },
+    "product_count": 25
+  },
+  "Laundry Appliance Sets": {
+    "category_name": "Laundry Appliance Sets",
+    "summary": "Sets of washers and dryers, often with additional pedestal washers or storage drawers, designed for home laundry needs.",
+    "attributes": [
+      {
+        "name": "color",
+        "type": "preference_soft",
+        "unit": null,
+        "observed_values": [
+          "Smooth Black",
+          "Graphite Steel"
+        ],
+        "canonical_values": [
+          "black",
+          "graphite"
+        ],
+        "semantic_expressions": {
+          "dark": [
+            "black",
+            "graphite"
+          ],
+          "steel": [
+            "graphite"
+          ]
+        }
+      },
+      {
+        "name": "washer_capacity",
+        "type": "continuous_soft",
+        "unit": "cu_ft",
+        "observed_values": [
+          "4.5 cu. ft.",
+          "5.0 cu. ft."
+        ],
+        "canonical_values": [
+          "4.5",
+          "5.0"
+        ],
+        "semantic_expressions": {
+          "large capacity": ">=4.5",
+          "mega capacity": ">=5.0"
+        }
+      },
+      {
+        "name": "dryer_capacity",
+        "type": "continuous_soft",
+        "unit": "cu_ft",
+        "observed_values": [
+          "7.4 cu. ft."
+        ],
+        "canonical_values": [
+          "7.4"
+        ],
+        "semantic_expressions": {
+          "large capacity": ">=7.4"
+        }
+      },
+      {
+        "name": "price",
+        "type": "continuous_soft",
+        "unit": "USD",
+        "observed_values": [
+          "3826.00 USD",
+          "4126.00 USD"
+        ],
+        "canonical_values": [
+          "3826",
+          "4126"
+        ],
+        "semantic_expressions": {
+          "premium": ">=4000",
+          "affordable": "<4000"
+        }
+      },
+      {
+        "name": "form_factor",
+        "type": "binary_hard",
+        "unit": null,
+        "observed_values": [
+          "Front Load"
+        ],
+        "canonical_values": [
+          "front_load"
+        ],
+        "semantic_expressions": {
+          "front loading": "front_load"
+        }
+      },
+      {
+        "name": "additional_features",
+        "type": "preference_soft",
+        "unit": null,
+        "observed_values": [
+          "pedestal washer",
+          "storage drawer",
+          "TurboWash 360",
+          "AI Sensing",
+          "Hybrid Electronic Controls",
+          "LCD Display",
+          "TurboSteam"
+        ],
+        "canonical_values": [
+          "pedestal_washer",
+          "storage_drawer",
+          "turbowash_360",
+          "ai_sensing",
+          "hybrid_controls",
+          "lcd_display",
+          "turbosteam"
+        ],
+        "semantic_expressions": {
+          "smart features": [
+            "ai_sensing",
+            "hybrid_controls",
+            "lcd_display"
+          ],
+          "extra cleaning": [
+            "turbowash_360",
+            "turbosteam"
+          ],
+          "extra storage": [
+            "storage_drawer"
+          ]
+        }
+      }
+    ],
+    "price_histogram": {
+      "min": 3556.0,
+      "max": 4826.0,
+      "mean": 4211.45,
+      "p10": 3829.0,
+      "p25": 3981.0,
+      "p50": 4191.0,
+      "p75": 4448.5,
+      "p90": 4716.0,
+      "count": 22,
+      "relaxation_bands": {
+        "tight_10pct": [
+          3981.0,
+          4448.5
+        ],
+        "medium_20pct": [
+          3829.0,
+          4716.0
+        ],
+        "wide_full": [
+          3556.0,
+          4826.0
+        ]
+      }
+    },
+    "product_count": 22
+  },
+  "Projectors": {
+    "category_name": "Projectors",
+    "summary": "Devices that project images or videos onto a surface, typically used for presentations or home cinema.",
+    "attributes": [
+      {
+        "name": "resolution",
+        "type": "binary_hard",
+        "unit": null,
+        "observed_values": [
+          "4K UHD"
+        ],
+        "canonical_values": [
+          "4K UHD"
+        ],
+        "semantic_expressions": {
+          "ultra high definition": "4K UHD",
+          "4k": "4K UHD"
+        }
+      },
+      {
+        "name": "projection_technology",
+        "type": "binary_hard",
+        "unit": null,
+        "observed_values": [
+          "Triple Laser"
+        ],
+        "canonical_values": [
+          "Triple Laser"
+        ],
+        "semantic_expressions": {
+          "laser": "Triple Laser",
+          "laser-driven": "Triple Laser"
+        }
+      },
+      {
+        "name": "smart_features",
+        "type": "binary_hard",
+        "unit": null,
+        "observed_values": [
+          "webOS"
+        ],
+        "canonical_values": [
+          "webOS"
+        ],
+        "semantic_expressions": {
+          "streaming": "webOS",
+          "smart": "webOS"
+        }
+      },
+      {
+        "name": "screen_size",
+        "type": "continuous_soft",
+        "unit": "inches",
+        "observed_values": [
+          "100"
+        ],
+        "canonical_values": [
+          "100"
+        ],
+        "semantic_expressions": {
+          "big screen": ">=100",
+          "cinema size": ">=100"
+        }
+      },
+      {
+        "name": "price",
+        "type": "continuous_soft",
+        "unit": "USD",
+        "observed_values": [
+          "1299.99"
+        ],
+        "canonical_values": [
+          "1299.99"
+        ],
+        "semantic_expressions": {
+          "affordable": "<=1500",
+          "premium": ">=1000"
+        }
+      },
+      {
+        "name": "form_factor",
+        "type": "binary_hard",
+        "unit": null,
+        "observed_values": [
+          "UST"
+        ],
+        "canonical_values": [
+          "Ultra Short Throw"
+        ],
+        "semantic_expressions": {
+          "short throw": "UST",
+          "ultra short throw": "UST"
+        }
+      }
+    ],
+    "price_histogram": {
+      "min": 349.99,
+      "max": 6499.99,
+      "mean": 2273.8,
+      "p10": 599.99,
+      "p25": 949.99,
+      "p50": 1499.99,
+      "p75": 2999.99,
+      "p90": 4999.99,
+      "count": 21,
+      "relaxation_bands": {
+        "tight_10pct": [
+          949.99,
+          2999.99
+        ],
+        "medium_20pct": [
+          599.99,
+          4999.99
+        ],
+        "wide_full": [
+          349.99,
+          6499.99
+        ]
+      }
+    },
+    "product_count": 21
+  },
+  "Vacuums": {
+    "category_name": "Vacuums",
+    "summary": "Devices designed for cleaning floors and surfaces by suction.",
+    "attributes": [
+      {
+        "name": "load_type",
+        "type": "binary_hard",
+        "observed_values": [
+          "Cordless"
+        ],
+        "canonical_values": [
+          "Cordless"
+        ],
+        "semantic_expressions": {
+          "cordless": "Cordless",
+          "battery operated": "Cordless"
+        }
+      },
+      {
+        "name": "form_factor",
+        "type": "binary_hard",
+        "observed_values": [
+          "Stick"
+        ],
+        "canonical_values": [
+          "Stick"
+        ],
+        "semantic_expressions": {
+          "stick vacuum": "Stick",
+          "upright stick": "Stick"
+        }
+      },
+      {
+        "name": "color",
+        "type": "preference_soft",
+        "observed_values": [
+          "Beige",
+          "Graphite"
+        ],
+        "canonical_values": [
+          "Beige",
+          "Graphite"
+        ],
+        "semantic_expressions": {
+          "light color": [
+            "Beige"
+          ],
+          "dark color": [
+            "Graphite"
+          ]
+        }
+      },
+      {
+        "name": "price",
+        "type": "continuous_soft",
+        "unit": "USD",
+        "observed_values": [
+          329.99
+        ],
+        "canonical_values": [
+          329.99
+        ],
+        "semantic_expressions": {
+          "affordable": "<=400",
+          "premium": ">=500"
+        }
+      },
+      {
+        "name": "surface_detection",
+        "type": "binary_hard",
+        "observed_values": [
+          "Auto Multi-Surface Detect"
+        ],
+        "canonical_values": [
+          "Auto Multi-Surface Detect"
+        ],
+        "semantic_expressions": {
+          "automatic surface detection": "Auto Multi-Surface Detect",
+          "smart surface detection": "Auto Multi-Surface Detect"
+        }
+      },
+      {
+        "name": "nozzle_type",
+        "type": "binary_hard",
+        "observed_values": [
+          "Dual Floor Max Lite Nozzle"
+        ],
+        "canonical_values": [
+          "Dual Floor Max Lite Nozzle"
+        ],
+        "semantic_expressions": {
+          "dual floor nozzle": "Dual Floor Max Lite Nozzle",
+          "multi-surface nozzle": "Dual Floor Max Lite Nozzle"
+        }
+      },
+      {
+        "name": "led_light",
+        "type": "binary_hard",
+        "observed_values": [
+          "LED Light"
+        ],
+        "canonical_values": [
+          "LED Light"
+        ],
+        "semantic_expressions": {
+          "with LED light": "LED Light",
+          "lighted nozzle": "LED Light"
+        }
+      },
+      {
+        "name": "filtration_system",
+        "type": "binary_hard",
+        "observed_values": [
+          "5-step filtration system"
+        ],
+        "canonical_values": [
+          "5-step filtration system"
+        ],
+        "semantic_expressions": {
+          "advanced filtration": "5-step filtration system",
+          "multi-step filtration": "5-step filtration system"
+        }
+      }
+    ],
+    "price_histogram": {
+      "min": 329.99,
+      "max": 999.99,
+      "mean": 563.08,
+      "p10": 336.89,
+      "p25": 399.74,
+      "p50": 599.5,
+      "p75": 599.99,
+      "p90": 779.1,
+      "count": 12,
+      "relaxation_bands": {
+        "tight_10pct": [
+          399.74,
+          599.99
+        ],
+        "medium_20pct": [
+          336.89,
+          779.1
+        ],
+        "wide_full": [
+          329.99,
+          999.99
+        ]
+      }
+    },
+    "product_count": 12
+  },
+  "Wireless Headphones": {
+    "category_name": "Wireless Headphones",
+    "summary": "Portable audio devices that connect wirelessly to other devices for listening to music, calls, and more.",
+    "attributes": [
+      {
+        "name": "form_factor",
+        "type": "binary_hard",
+        "observed_values": [
+          "Earbuds"
+        ],
+        "canonical_values": [
+          "Earbuds"
+        ],
+        "semantic_expressions": {
+          "in-ear": "Earbuds",
+          "earbuds": "Earbuds"
+        }
+      },
+      {
+        "name": "color",
+        "type": "preference_soft",
+        "observed_values": [
+          "Mirror Black",
+          "Black"
+        ],
+        "canonical_values": [
+          "Black"
+        ],
+        "semantic_expressions": {
+          "dark": [
+            "Black"
+          ],
+          "black": [
+            "Black"
+          ]
+        }
+      },
+      {
+        "name": "price",
+        "type": "continuous_soft",
+        "unit": "USD",
+        "observed_values": [
+          "199.99",
+          "69.99"
+        ],
+        "canonical_values": [
+          "199.99",
+          "69.99"
+        ],
+        "semantic_expressions": {
+          "budget": "<100",
+          "premium": ">=100"
+        }
+      },
+      {
+        "name": "battery_life",
+        "type": "continuous_soft",
+        "unit": "hours",
+        "observed_values": [
+          "35"
+        ],
+        "canonical_values": [
+          "35"
+        ],
+        "semantic_expressions": {
+          "long battery life": ">=30",
+          "extended playtime": ">=30"
+        }
+      },
+      {
+        "name": "driver_material",
+        "type": "binary_hard",
+        "observed_values": [
+          "Graphene"
+        ],
+        "canonical_values": [
+          "Graphene"
+        ],
+        "semantic_expressions": {
+          "high quality sound": "Graphene",
+          "graphene drivers": "Graphene"
+        }
+      },
+      {
+        "name": "water_resistance",
+        "type": "binary_hard",
+        "observed_values": [
+          "IPX4"
+        ],
+        "canonical_values": [
+          "IPX4"
+        ],
+        "semantic_expressions": {
+          "sweat resistant": "IPX4",
+          "water resistant": "IPX4"
+        }
+      },
+      {
+        "name": "audio_technology",
+        "type": "binary_hard",
+        "observed_values": [
+          "Dolby Atmos"
+        ],
+        "canonical_values": [
+          "Dolby Atmos"
+        ],
+        "semantic_expressions": {
+          "immersive sound": "Dolby Atmos",
+          "dolby sound": "Dolby Atmos"
+        }
+      },
+      {
+        "name": "adaptive_noise_cancellation",
+        "type": "binary_hard",
+        "observed_values": [
+          "Adaptive ANC"
+        ],
+        "canonical_values": [
+          "Adaptive ANC"
+        ],
+        "semantic_expressions": {
+          "noise cancelling": "Adaptive ANC",
+          "anc": "Adaptive ANC"
+        }
+      }
+    ],
+    "price_histogram": {
+      "min": 69.99,
+      "max": 229.99,
+      "mean": 169.99,
+      "p10": 101.99,
+      "p25": 109.99,
+      "p50": 199.99,
+      "p75": 199.99,
+      "p90": 229.99,
+      "count": 9,
+      "relaxation_bands": {
+        "tight_10pct": [
+          109.99,
+          199.99
+        ],
+        "medium_20pct": [
+          101.99,
+          229.99
+        ],
+        "wide_full": [
+          69.99,
+          229.99
+        ]
+      }
+    },
+    "product_count": 9
+  },
+  "Air Purifiers": {
+    "category_name": "Air Purifiers",
+    "summary": "Devices designed to remove contaminants from the air in a room to improve indoor air quality.",
+    "attributes": [
+      {
+        "name": "color",
+        "type": "preference_soft",
+        "unit": null,
+        "observed_values": [
+          "White"
+        ],
+        "canonical_values": [
+          "White"
+        ],
+        "semantic_expressions": {}
+      },
+      {
+        "name": "price",
+        "type": "continuous_soft",
+        "unit": "USD",
+        "observed_values": [
+          "699.00"
+        ],
+        "canonical_values": [
+          "699.00"
+        ],
+        "semantic_expressions": {
+          "affordable": "<=300",
+          "premium": ">=700"
+        }
+      },
+      {
+        "name": "filter_type",
+        "type": "binary_hard",
+        "unit": null,
+        "observed_values": [
+          "True HEPA"
+        ],
+        "canonical_values": [
+          "True HEPA"
+        ],
+        "semantic_expressions": {
+          "high efficiency": [
+            "True HEPA"
+          ]
+        }
+      },
+      {
+        "name": "coverage_area",
+        "type": "continuous_soft",
+        "unit": "sq_ft",
+        "observed_values": [
+          "24 feet"
+        ],
+        "canonical_values": [
+          "24 feet"
+        ],
+        "semantic_expressions": {
+          "large room": ">=500",
+          "small room": "<=200"
+        }
+      }
+    ],
+    "price_histogram": {
+      "min": 299.99,
+      "max": 1299.0,
+      "mean": 632.83,
+      "p10": 374.99,
+      "p25": 462.49,
+      "p50": 524.5,
+      "p75": 661.5,
+      "p90": 999.0,
+      "count": 6,
+      "relaxation_bands": {
+        "tight_10pct": [
+          462.49,
+          661.5
+        ],
+        "medium_20pct": [
+          374.99,
+          999.0
+        ],
+        "wide_full": [
+          299.99,
+          1299.0
+        ]
+      }
+    },
+    "product_count": 6
+  }
+}

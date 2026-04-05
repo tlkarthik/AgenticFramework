@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nexora.ai — LG Product Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --red:#A50034; --red2:#c0003d;
+      --dark:#1a1a1a; --nav-bg:#fff;
+      --g1:#f7f7f7; --g2:#e8e8e8; --g3:#999;
+      --text:#1a1a1a; --sub:#555;
+      --gold:#e6a817; --green:#1a8a3c;
+      --r:8px; --sh:0 2px 12px rgba(0,0,0,.07); --sh2:0 8px 28px rgba(0,0,0,.11);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',sans-serif;background:#fff;color:var(--text);font-size:14px}
+
+    /* TOP BAR */
+    .topbar{background:var(--dark);color:#999;font-size:11.5px;text-align:center;padding:7px;letter-spacing:.02em}
+    .topbar b{color:#fff}
+
+    /* NAV */
+    nav{background:#fff;border-bottom:1px solid var(--g2);position:sticky;top:0;z-index:200;box-shadow:0 1px 8px rgba(0,0,0,.06)}
+    .nav-inner{max-width:1400px;margin:0 auto;padding:0 32px;display:flex;align-items:center;height:62px;gap:32px}
+    .logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
+    .logo-mark{width:36px;height:36px;background:var(--red);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:800;letter-spacing:-.5px;flex-direction:column;line-height:1}
+    .logo-mark span{font-size:7px;font-weight:600;letter-spacing:.05em;opacity:.85}
+    .logo-text strong{font-size:17px;font-weight:800;color:var(--dark);letter-spacing:-.5px}
+    .logo-text em{font-size:10px;font-weight:500;color:var(--g3);font-style:normal;margin-left:2px;letter-spacing:.02em}
+    .nav-links{display:flex;list-style:none;gap:0}
+    .nav-links a{display:block;padding:0 13px;height:62px;line-height:62px;font-size:13px;font-weight:600;color:var(--sub);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .2s,border-color .2s;cursor:pointer}
+    .nav-links a:hover{color:var(--red);border-bottom-color:var(--red)}
+    .nav-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+    .icon-btn{width:34px;height:34px;border-radius:50%;border:none;background:transparent;display:flex;align-items:center;justify-content:center;color:var(--sub);cursor:pointer;transition:background .2s,color .2s}
+    .icon-btn:hover{background:var(--g1);color:var(--red)}
+    .nav-powered{font-size:10.5px;color:var(--g3);font-weight:500;border-left:1px solid var(--g2);padding-left:12px;white-space:nowrap}
+    .nav-powered b{color:var(--red)}
+
+    /* HERO — light LG style */
+    .hero{background:#fff;border-bottom:1px solid var(--g2);padding:48px 32px 44px}
+    .hero-inner{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+    .hero-left{}
+    .hero-eyebrow{display:inline-flex;align-items:center;gap:7px;padding:4px 12px;background:rgba(165,0,52,.08);border:1px solid rgba(165,0,52,.18);border-radius:100px;font-size:11px;font-weight:700;color:var(--red);letter-spacing:.07em;text-transform:uppercase;margin-bottom:18px}
+    .pulse{width:6px;height:6px;border-radius:50%;background:var(--red);animation:pulse 2s ease-in-out infinite}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.8)}}
+    .hero-title{font-size:clamp(30px,3.5vw,48px);font-weight:800;line-height:1.1;letter-spacing:-.03em;color:var(--dark);margin-bottom:12px}
+    .hero-title span{color:var(--red)}
+    .hero-desc{font-size:15px;color:var(--sub);line-height:1.6;margin-bottom:28px;max-width:480px}
+    .hero-stats{display:flex;gap:24px;margin-bottom:0}
+    .hstat{text-align:center}
+    .hstat-n{font-size:24px;font-weight:800;color:var(--red)}
+    .hstat-l{font-size:11px;color:var(--g3);font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+
+    /* hero right — search area */
+    .hero-right{background:var(--g1);border-radius:16px;padding:28px;border:1px solid var(--g2)}
+    .search-label{font-size:13px;font-weight:700;color:var(--text);margin-bottom:10px}
+    .search-bar{display:flex;background:#fff;border-radius:100px;border:1.5px solid var(--g2);overflow:hidden;transition:border-color .2s,box-shadow .2s}
+    .search-bar:focus-within{border-color:var(--red);box-shadow:0 0 0 3px rgba(165,0,52,.1)}
+    .search-bar input{flex:1;border:none;outline:none;font-size:14px;color:var(--text);font-family:inherit;padding:13px 16px;background:transparent;caret-color:var(--red)}
+    .search-bar input::placeholder{color:#bbb}
+    .search-bar button{padding:10px 22px;margin:5px;background:var(--red);color:#fff;border:none;border-radius:100px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;display:flex;align-items:center;gap:6px;transition:background .2s,transform .15s;white-space:nowrap}
+    .search-bar button:hover{background:var(--red2)}
+    .search-bar button:active{transform:scale(.97)}
+    .qt-label{font-size:11.5px;font-weight:600;color:var(--g3);margin:14px 0 8px;text-transform:uppercase;letter-spacing:.05em}
+    .qtags{display:flex;flex-wrap:wrap;gap:6px}
+    .qt{padding:5px 12px;background:#fff;border:1px solid var(--g2);border-radius:100px;font-size:12px;font-weight:500;color:var(--sub);cursor:pointer;transition:all .2s}
+    .qt:hover{border-color:var(--red);color:var(--red);background:#fff}
+
+    /* PROMOTIONAL BANNERS */
+    .banners{background:var(--g1);border-top:1px solid var(--g2);border-bottom:1px solid var(--g2);padding:28px 32px}
+    .banners-inner{max-width:1400px;margin:0 auto}
+    .banner-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .banner-card{border-radius:12px;overflow:hidden;position:relative;cursor:pointer;transition:transform .2s,box-shadow .2s}
+    .banner-card:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
+    .banner-card img{width:100%;height:140px;object-fit:cover;display:block}
+    .banner-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.2) 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
+    .banner-tag{display:inline-block;padding:3px 8px;background:var(--red);color:#fff;border-radius:4px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;width:fit-content}
+    .banner-title{font-size:15px;font-weight:700;color:#fff;line-height:1.3;margin-bottom:3px}
+    .banner-sub{font-size:11.5px;color:rgba(255,255,255,.75)}
+    /* fallback gradient banners when no img */
+    .b1{background:linear-gradient(135deg,#0d0d1a,#1a0034)}
+    .b2{background:linear-gradient(135deg,#0d1a0d,#003419)}
+    .b3{background:linear-gradient(135deg,#1a0d00,#341900)}
+
+    /* PAGE WRAP */
+    .page-wrap{max-width:1400px;margin:0 auto;padding:0 32px}
+
+    /* DEBUG BAR */
+    .debug-bar{background:#1a1a1a;color:#aaa;font-size:11px;padding:7px 32px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-family:'Courier New',monospace;border-bottom:1px solid #2a2a2a}
+    .debug-bar .dtag{padding:1px 6px;border-radius:3px;font-size:10px;font-weight:700;text-transform:uppercase;background:rgba(255,255,255,.1);color:#ccc}
+    .dg{color:#4ade80}.dy{color:#fbbf24}.dr{color:#f87171}
+
+    /* STATS ROW */
+    .stats-row{padding:16px 0 13px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--g2);margin-bottom:22px;flex-wrap:wrap;gap:8px}
+    .chip{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;background:var(--g1);border-radius:100px;font-size:12px;font-weight:600;color:var(--sub)}
+    .chip .dot{width:7px;height:7px;border-radius:50%}
+    .dot-g{background:var(--green)}.dot-r{background:var(--red)}
+    .ai-note{font-size:12px;color:var(--sub);font-style:italic}
+    .ai-note b{font-style:normal;color:var(--text)}
+
+    /* PRODUCT GRID */
+    .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin-bottom:48px}
+
+    /* PRODUCT CARD */
+    .pcard{background:#fff;border:1px solid var(--g2);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .22s,transform .22s,border-color .22s;animation:fadeUp .4s ease both}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    .pcard:hover{box-shadow:var(--sh2);border-color:var(--red);transform:translateY(-3px)}
+    .pcard-img{position:relative;width:100%;aspect-ratio:1;background:var(--g1);overflow:hidden;display:flex;align-items:center;justify-content:center}
+    .pcard-img img{width:100%;height:100%;object-fit:contain;padding:14px;transition:transform .4s}
+    .pcard:hover .pcard-img img{transform:scale(1.06)}
+    .no-img{display:flex;flex-direction:column;align-items:center;gap:6px;color:#ccc;font-size:11px}
+    .badges{position:absolute;top:9px;left:9px;display:flex;flex-direction:column;gap:3px}
+    .bdg{display:inline-block;padding:3px 7px;border-radius:4px;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+    .bdg-sale{background:var(--red);color:#fff}
+    .bdg-top{background:var(--dark);color:#fff}
+    .wish{position:absolute;top:9px;right:9px;width:30px;height:30px;background:#fff;border:1px solid var(--g2);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;color:#ccc;box-shadow:0 1px 4px rgba(0,0,0,.08);transition:all .2s}
+    .wish:hover{color:var(--red);border-color:var(--red)}
+    .score-wrap{padding:7px 13px 3px}
+    .score-hd{display:flex;justify-content:space-between;font-size:10px;color:#bbb;margin-bottom:3px}
+    .score-track{height:3px;background:var(--g2);border-radius:2px}
+    .score-fill{height:100%;background:linear-gradient(90deg,var(--red),#ff6b8a);border-radius:2px}
+    .pcard-body{padding:11px 13px 8px;flex:1;display:flex;flex-direction:column}
+    .pcat{font-size:10.5px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
+    .ptitle{font-size:13.5px;font-weight:600;line-height:1.45;margin-bottom:7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .prating{display:flex;align-items:center;gap:4px;margin-bottom:8px}
+    .stars{display:flex;gap:1px}
+    .star{font-size:11px;color:#ddd}.star.on{color:var(--gold)}
+    .rscore{font-size:11px;font-weight:600;color:var(--gold)}
+    .rcount{font-size:11px;color:var(--g3)}
+    .pprice{margin-top:auto}
+    .price-row{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+    .p-now{font-size:20px;font-weight:800}
+    .p-was{font-size:13px;color:#bbb;text-decoration:line-through}
+    .p-save{font-size:11px;font-weight:600;color:var(--green)}
+    .p-na{font-size:12px;color:var(--g3)}
+    .pfoot{padding:10px 13px;border-top:1px solid var(--g2);display:flex;gap:7px}
+    .btn-red{flex:1;padding:9px;background:var(--red);color:#fff;border:none;border-radius:var(--r);font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:5px;transition:background .2s,transform .15s}
+    .btn-red:hover{background:var(--red2)}.btn-red:active{transform:scale(.97)}
+    .btn-ghost{padding:9px 10px;background:#fff;color:var(--text);border:1px solid var(--g2);border-radius:var(--r);font-size:12.5px;font-weight:600;font-family:inherit;cursor:pointer;transition:all .2s;white-space:nowrap}
+    .btn-ghost:hover{border-color:var(--red);color:var(--red)}
+
+    /* SKELETON */
+    .skels{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+    .skel-card{background:#fff;border:1px solid var(--g2);border-radius:var(--r);overflow:hidden}
+    .skel{background:var(--g1);animation:shimmer 1.6s ease-in-out infinite;border-radius:4px}
+    @keyframes shimmer{0%,100%{opacity:.5}50%{opacity:1}}
+    .skel-img{width:100%;aspect-ratio:1;border-radius:0}
+    .skel-body{padding:13px;display:flex;flex-direction:column;gap:9px}
+    .skel-line{height:11px}
+
+    /* EMPTY/ERROR */
+    .empty{text-align:center;padding:68px 24px}
+    .empty-ico{font-size:48px;margin-bottom:13px}
+    .empty-h{font-size:18px;font-weight:700;margin-bottom:6px}
+    .empty-s{font-size:13px;color:var(--g3);max-width:320px;margin:0 auto}
+    .err-box{background:#fff5f7;border:1px solid #ffc0cb;border-radius:var(--r);padding:13px 16px;font-size:13px;color:#b00030;display:flex;align-items:flex-start;gap:8px;margin-bottom:18px}
+    .err-box code{font-size:11px;background:rgba(0,0,0,.05);padding:1px 5px;border-radius:3px}
+
+    /* RECOMMENDATIONS */
+    .recs-section{background:var(--g1);padding:36px 0 44px;border-top:1px solid var(--g2)}
+    .recs-inner{max-width:1400px;margin:0 auto;padding:0 32px}
+    .recs-hd{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:12px}
+    .recs-title{font-size:19px;font-weight:800}
+    .recs-subtitle{font-size:12.5px;color:var(--sub);margin-top:2px}
+    .recs-tabs{display:flex;gap:6px;flex-shrink:0}
+    .rtab{padding:6px 15px;border-radius:100px;font-size:12.5px;font-weight:600;font-family:inherit;cursor:pointer;border:1.5px solid var(--g2);background:#fff;color:var(--sub);transition:all .2s}
+    .rtab.on{background:var(--red);border-color:var(--red);color:#fff}
+    .rec-scroll{display:flex;gap:13px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;scrollbar-color:#ddd transparent}
+    .rec-scroll::-webkit-scrollbar{height:3px}
+    .rec-scroll::-webkit-scrollbar-thumb{background:#ccc;border-radius:2px}
+    .rcard{min-width:185px;max-width:185px;background:#fff;border:1px solid var(--g2);border-radius:var(--r);overflow:hidden;flex-shrink:0;transition:box-shadow .2s,transform .2s,border-color .2s;animation:fadeUp .4s ease both}
+    .rcard:hover{box-shadow:var(--sh);border-color:var(--red);transform:translateY(-2px)}
+    .rcard-img{width:100%;aspect-ratio:1;background:var(--g1);overflow:hidden}
+    .rcard-img img{width:100%;height:100%;object-fit:contain;padding:10px;transition:transform .3s}
+    .rcard:hover .rcard-img img{transform:scale(1.06)}
+    .rcard-body{padding:10px}
+    .rec-intent{font-size:10px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
+    .rec-title{font-size:12px;font-weight:600;line-height:1.4;margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .rec-price{font-size:14px;font-weight:800}
+    .rec-was{font-size:11px;color:#bbb;text-decoration:line-through;margin-left:4px}
+    .view-btn{display:block;margin-top:8px;padding:6px;background:var(--red);color:#fff;border-radius:5px;text-align:center;text-decoration:none;font-size:11.5px;font-weight:700;transition:background .2s}
+    .view-btn:hover{background:var(--red2)}
+    .no-recs{color:var(--g3);font-size:13px;padding:16px 0}
+
+    /* FOOTER */
+    footer{background:var(--dark);padding:28px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+    .footer-logo{display:flex;align-items:center;gap:8px}
+    .footer-logo .fm{width:30px;height:30px;background:var(--red);border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:800}
+    .footer-logo span{color:#fff;font-size:15px;font-weight:800}
+    footer p{color:#555;font-size:11.5px}
+
+    /* AI ASSIST PANEL */
+    .ai-panel{background:linear-gradient(135deg,#fff8fa 0%,#fff 100%);border:1.5px solid rgba(165,0,52,.18);border-radius:var(--r);padding:16px 20px;margin-bottom:22px;position:relative;overflow:hidden;min-height:52px}
+    .ai-panel::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red);border-radius:3px 0 0 3px}
+    .ai-panel-hd{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+    .ai-avatar{width:26px;height:26px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:800;flex-shrink:0}
+    .ai-name{font-size:12px;font-weight:700;color:var(--red)}
+    .ai-typing{display:inline-flex;gap:3px;align-items:center;margin-left:6px}
+    .ai-typing span{width:4px;height:4px;background:var(--red);border-radius:50%;animation:bounce .9s ease-in-out infinite}
+    .ai-typing span:nth-child(2){animation-delay:.15s}
+    .ai-typing span:nth-child(3){animation-delay:.3s}
+    @keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-5px)}}
+    .ai-text{font-size:14px;line-height:1.6;color:var(--text);font-weight:400}
+    .ai-cursor{display:inline-block;width:2px;height:15px;background:var(--red);margin-left:1px;vertical-align:middle;animation:blink-cursor .7s ease-in-out infinite}
+    @keyframes blink-cursor{0%,100%{opacity:1}50%{opacity:0}}
+
+    /* ANALYTICS DASHBOARD */
+    .analytics-wrap{background:#fff;padding:36px 0 60px;border-top:1px solid var(--g2)}
+    .analytics-inner{max-width:1400px;margin:0 auto;padding:0 32px}
+    .an-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:12px}
+    .an-title{font-size:22px;font-weight:800}
+    .an-period{display:flex;gap:6px}
+    .period-btn{padding:6px 14px;border-radius:100px;font-size:12.5px;font-weight:600;font-family:inherit;cursor:pointer;border:1.5px solid var(--g2);background:#fff;color:var(--sub);transition:all .2s}
+    .period-btn.on{background:var(--red);border-color:var(--red);color:#fff}
+
+    /* KPI cards */
+    .kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-bottom:32px}
+    .kpi{background:var(--g1);border:1px solid var(--g2);border-radius:var(--r);padding:18px 16px;transition:box-shadow .2s}
+    .kpi:hover{box-shadow:var(--sh)}
+    .kpi-label{font-size:11px;font-weight:600;color:var(--g3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+    .kpi-value{font-size:28px;font-weight:800;color:var(--text);line-height:1}
+    .kpi-sub{font-size:11.5px;color:var(--sub);margin-top:4px}
+    .kpi.accent{background:var(--red);border-color:var(--red)}
+    .kpi.accent .kpi-label{color:rgba(255,255,255,.7)}
+    .kpi.accent .kpi-value{color:#fff}
+    .kpi.accent .kpi-sub{color:rgba(255,255,255,.65)}
+
+    /* tables section */
+    .an-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+    .an-card{background:#fff;border:1px solid var(--g2);border-radius:var(--r);overflow:hidden}
+    .an-card-hd{padding:14px 16px;border-bottom:1px solid var(--g2);display:flex;align-items:center;justify-content:space-between}
+    .an-card-title{font-size:14px;font-weight:700}
+    .an-card-sub{font-size:11.5px;color:var(--g3)}
+    .an-table{width:100%;border-collapse:collapse}
+    .an-table th{font-size:11px;font-weight:700;color:var(--g3);text-transform:uppercase;letter-spacing:.05em;padding:9px 16px;text-align:left;border-bottom:1px solid var(--g2);background:var(--g1)}
+    .an-table td{padding:9px 16px;font-size:13px;border-bottom:1px solid #f0f0f0;vertical-align:middle}
+    .an-table tr:last-child td{border-bottom:none}
+    .an-table tr:hover td{background:#fafafa}
+    .an-table .qtext{font-weight:600;color:var(--text)}
+    .an-table .cnt{font-weight:700;color:var(--red)}
+    .an-table .muted{color:var(--g3);font-size:12px}
+    .bar-cell{display:flex;align-items:center;gap:8px}
+    .mini-bar{height:6px;background:var(--g2);border-radius:3px;flex:1;max-width:80px;overflow:hidden}
+    .mini-bar-fill{height:100%;background:var(--red);border-radius:3px;transition:width .6s ease}
+    .gap-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;background:#fff5f7;border:1px solid #ffc0cb;border-radius:100px;font-size:10.5px;font-weight:600;color:#b00030}
+    .trend-up{color:var(--green);font-weight:700;font-size:12px}
+    .sku-tag{font-family:'Courier New',monospace;font-size:11.5px;background:var(--g1);padding:2px 6px;border-radius:4px;color:var(--sub)}
+    .an-empty{padding:32px;text-align:center;color:var(--g3);font-size:13px}
+    .an-loading{padding:32px;text-align:center;color:var(--g3);font-size:13px;animation:pulse 1.5s ease-in-out infinite}
+
+    /* TOAST */
+    #toast{position:fixed;bottom:20px;right:20px;z-index:999;display:flex;flex-direction:column;gap:6px}
+    .ti{padding:10px 15px;background:var(--dark);color:#fff;border-radius:var(--r);font-size:12.5px;font-weight:500;display:flex;align-items:center;gap:7px;box-shadow:0 4px 14px rgba(0,0,0,.25);animation:slideUp .25s ease;max-width:290px}
+    @keyframes slideUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+    @media(max-width:960px){
+      .hero-inner{grid-template-columns:1fr}
+      .hero-right{display:none}
+      .hero{padding:36px 20px 32px}
+      /* show inline search in hero-left on mobile */
+      .mobile-search{display:block!important}
+    }
+    @media(max-width:768px){
+      .nav-links{display:none}
+      .banner-grid{grid-template-columns:1fr}
+      .page-wrap,.recs-inner,.debug-bar,.banners{padding-left:16px;padding-right:16px}
+      .pgrid,.skels{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:13px}
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar">Free shipping on orders over <b>$499</b> &nbsp;·&nbsp; 921 in-stock products available &nbsp;·&nbsp; <b>Nexora.ai</b> — AI Product Intelligence</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#">
+      <div class="logo-mark">NX<span>ai</span></div>
+      <div class="logo-text"><strong>Nexora</strong><em>.ai</em></div>
+    </a>
+    <ul class="nav-links">
+      <li><a onclick="sq('OLED TV')">TVs</a></li>
+      <li><a onclick="sq('French door refrigerator')">Refrigerators</a></li>
+      <li><a onclick="sq('front load washing machine')">Washers</a></li>
+      <li><a onclick="sq('LG gram laptop')">Laptops</a></li>
+      <li><a onclick="sq('ultrawide gaming monitor')">Monitors</a></li>
+      <li><a onclick="sq('portable air conditioner')">Air Care</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="icon-btn" title="Wishlist">
+        <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </button>
+      <button class="icon-btn" title="Cart">
+        <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      </button>
+      <button class="icon-btn" id="analyticsBtn" title="Analytics Dashboard" onclick="toggleAnalytics()" style="gap:4px;width:auto;padding:0 12px;border-radius:100px;font-size:12px;font-weight:700;color:var(--sub)">
+        📊 Analytics
+      </button>
+      <div class="nav-powered">Powered by <b>AI</b></div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow"><span class="pulse"></span>AI-Powered Search</div>
+      <h1 class="hero-title">Smarter Shopping<br>Starts with <span>Nexora</span></h1>
+      <p class="hero-desc">Describe exactly what you need in plain English — size, price, features. Our AI searches 921 in-stock LG products instantly.</p>
+      <div class="hero-stats">
+        <div class="hstat"><div class="hstat-n">921</div><div class="hstat-l">In-Stock Products</div></div>
+        <div class="hstat"><div class="hstat-n">&lt;500ms</div><div class="hstat-l">Search Latency</div></div>
+        <div class="hstat"><div class="hstat-n">96%</div><div class="hstat-l">Category Accuracy</div></div>
+      </div>
+      <!-- mobile search fallback -->
+      <div class="mobile-search" style="display:none;margin-top:24px">
+        <div class="search-bar">
+          <input id="si2" type="text" placeholder="Search LG products…" autocomplete="off"/>
+          <button onclick="sqm()">Search</button>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="search-label">🔍 Search LG Products</div>
+      <div class="search-bar">
+        <input id="si" type="text" placeholder='e.g. "65 inch OLED TV under $2000"' autocomplete="off" spellcheck="false"/>
+        <button onclick="doSearch()">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          Search
+        </button>
+      </div>
+      <div class="qt-label">Popular Searches</div>
+      <div class="qtags">
+        <span class="qt" onclick="sq('OLED 65 inch TV under 2000')">OLED 65" TV</span>
+        <span class="qt" onclick="sq('French door refrigerator')">French Door Fridge</span>
+        <span class="qt" onclick="sq('front load washer')">Front Load Washer</span>
+        <span class="qt" onclick="sq('gaming monitor 144hz')">Gaming Monitor</span>
+        <span class="qt" onclick="sq('portable air conditioner')">Portable AC</span>
+        <span class="qt" onclick="sq('LG gram laptop')">Gram Laptop</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMOTIONAL BANNERS -->
+<section class="banners">
+  <div class="banners-inner">
+    <div class="banner-grid">
+      <div class="banner-card b1" onclick="sq('OLED evo C5 TV')">
+        <div style="height:140px;background:linear-gradient(135deg,#0d0018 0%,#2a0040 50%,#0d0018 100%);display:flex;align-items:center;justify-content:center;padding:20px">
+          <div style="text-align:center">
+            <div style="font-size:32px;font-weight:900;color:#fff;letter-spacing:-1px">OLED <span style="color:#A50034">evo</span></div>
+            <div style="font-size:12px;color:rgba(255,255,255,.5);margin-top:4px">AI-Powered Picture Quality</div>
+          </div>
+        </div>
+        <div class="banner-overlay" style="background:linear-gradient(to top,rgba(0,0,0,.8),transparent 60%)">
+          <span class="banner-tag">New 2025</span>
+          <div class="banner-title">LG OLED evo AI Series</div>
+          <div class="banner-sub">Starting from $999 · Free delivery</div>
+        </div>
+      </div>
+      <div class="banner-card b2" onclick="sq('smart refrigerator InstaView')">
+        <div style="height:140px;background:linear-gradient(135deg,#001a0a 0%,#003420 50%,#001a0a 100%);display:flex;align-items:center;justify-content:center;padding:20px">
+          <div style="text-align:center">
+            <div style="font-size:26px;font-weight:900;color:#fff;letter-spacing:-.5px">InstaView™</div>
+            <div style="font-size:11px;color:rgba(255,255,255,.5);margin-top:4px">Knock Twice. See Inside.</div>
+          </div>
+        </div>
+        <div class="banner-overlay" style="background:linear-gradient(to top,rgba(0,0,0,.8),transparent 60%)">
+          <span class="banner-tag">Save up to $600</span>
+          <div class="banner-title">Smart French Door Refrigerators</div>
+          <div class="banner-sub">Wi-Fi enabled · Door-in-Door design</div>
+        </div>
+      </div>
+      <div class="banner-card b3" onclick="sq('LG gram laptop Intel Evo')">
+        <div style="height:140px;background:linear-gradient(135deg,#1a0d00 0%,#341a00 50%,#1a0d00 100%);display:flex;align-items:center;justify-content:center;padding:20px">
+          <div style="text-align:center">
+            <div style="font-size:30px;font-weight:900;color:#fff;letter-spacing:-1px">gram <span style="color:#fbbf24">Pro</span></div>
+            <div style="font-size:11px;color:rgba(255,255,255,.5);margin-top:4px">Ultra-Light · All-Day Battery</div>
+          </div>
+        </div>
+        <div class="banner-overlay" style="background:linear-gradient(to top,rgba(0,0,0,.8),transparent 60%)">
+          <span class="banner-tag">Intel Evo Platform</span>
+          <div class="banner-title">LG gram Laptops</div>
+          <div class="banner-sub">Under 1kg · Up to 22hr battery</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEBUG BAR -->
+<div class="debug-bar" id="debugBar" style="display:none"></div>
+
+<!-- RESULTS -->
+<div id="resultsWrap" style="display:none;padding-top:26px">
+  <div class="page-wrap">
+    <div id="aiPanel" style="display:none" class="ai-panel">
+      <div class="ai-panel-hd">
+        <div class="ai-avatar">NX</div>
+        <span class="ai-name">Nexora AI</span>
+        <div class="ai-typing" id="aiTyping"><span></span><span></span><span></span></div>
+      </div>
+      <div class="ai-text" id="aiText"></div>
+    </div>
+    <div class="stats-row" id="statsRow"></div>
+    <div id="resultsGrid"></div>
+  </div>
+</div>
+
+<!-- RECOMMENDATIONS -->
+<div id="recsSection" style="display:none" class="recs-section">
+  <div class="recs-inner">
+    <div class="recs-hd">
+      <div>
+        <div class="recs-title">You Might Also Like</div>
+        <div class="recs-subtitle" id="recsSubtitle"></div>
+      </div>
+      <div class="recs-tabs">
+        <button class="rtab on" id="tabUp" onclick="switchTab('upsell',this)">⬆ Upgrade Options</button>
+        <button class="rtab" id="tabCs" onclick="switchTab('cross_sell',this)">✦ Complete the Setup</button>
+      </div>
+    </div>
+    <div class="rec-scroll" id="recsGrid"></div>
+  </div>
+</div>
+
+<!-- ANALYTICS DASHBOARD -->
+<div id="analyticsWrap" style="display:none" class="analytics-wrap">
+  <div class="analytics-inner">
+    <div class="an-hd">
+      <div>
+        <div class="an-title">📊 Search Analytics Dashboard</div>
+      </div>
+      <div class="an-period">
+        <button class="period-btn" onclick="loadAnalytics(1,this)">Today</button>
+        <button class="period-btn on" onclick="loadAnalytics(7,this)">7 Days</button>
+        <button class="period-btn" onclick="loadAnalytics(30,this)">30 Days</button>
+      </div>
+    </div>
+    <div class="kpi-grid" id="kpiGrid"><div class="an-loading">Loading…</div></div>
+    <div class="an-grid" id="anGrid"><div class="an-loading" style="grid-column:1/-1">Loading…</div></div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">
+    <div class="fm">NX</div>
+    <span>Nexora.ai</span>
+  </div>
+  <p>Powered by LG Electronics catalog · AI search by Nexora</p>
+  <p style="color:#333">Internal POC · © 2025</p>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+  const API_KEY='lg-demo-key-poc';
+  let _recs={upsell:[],cross_sell:[]}, _tab='upsell';
+  const $=id=>document.getElementById(id);
+  const fmt=n=>n!=null?new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n):null;
+  const pct=(o,s)=>(o&&s&&s<o)?Math.round((1-s/o)*100):null;
+
+  function toast(msg,icon='✓'){
+    const t=$('toast'),el=document.createElement('div');
+    el.className='ti';el.innerHTML=`<span>${icon}</span><span>${msg}</span>`;
+    t.appendChild(el);
+    setTimeout(()=>{el.style.transition='opacity .3s';el.style.opacity='0';setTimeout(()=>el.remove(),300)},3500);
+  }
+  function sq(q){$('si').value=q;doSearch()}
+  function sqm(){$('si').value=$('si2').value;doSearch()}
+
+  function stars(r,sz=11){
+    if(!r)return'';
+    return[1,2,3,4,5].map(i=>`<span class="star${i<=Math.round(r)?' on':''}" style="font-size:${sz}px">★</span>`).join('');
+  }
+  function imgFail(el){
+    el.style.display='none';
+    const w=el.closest('.pcard-img,.rcard-img');
+    if(w)w.innerHTML='<div class="no-img"><svg width="32" height="32" fill="none" stroke="#ccc" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>No image</span></div>';
+  }
+
+  function skels(n=9){
+    return '<div class="skels">'+Array(n).fill(0).map(()=>`
+      <div class="skel-card">
+        <div class="skel skel-img"></div>
+        <div class="skel-body">
+          <div class="skel skel-line" style="width:50%"></div>
+          <div class="skel skel-line" style="width:82%"></div>
+          <div class="skel skel-line" style="width:82%"></div>
+          <div class="skel skel-line" style="width:40%;height:16px"></div>
+        </div>
+      </div>`).join('')+'</div>';
+  }
+
+  function pcard(p,i){
+    const sp=pct(p.price,p.sale_price), score=Math.round(p.score*100), delay=i*50;
+    const imgHtml=p.image_url?`<img src="${p.image_url}" alt="" loading="lazy" onerror="imgFail(this)"/>`:'<div class="no-img"><svg width="32" height="32" fill="none" stroke="#ccc" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>No image</span></div>';
+    const priceHtml=p.sale_price
+      ?`<div class="price-row"><span class="p-now">${fmt(p.sale_price)}</span>${p.price?`<span class="p-was">${fmt(p.price)}</span>`:''} ${sp?`<span class="p-save">Save ${sp}%</span>`:''}</div>`
+      :p.price?`<div class="price-row"><span class="p-now">${fmt(p.price)}</span></div>`:`<span class="p-na">See price in cart</span>`;
+    const viewBtn=p.pdp_url
+      ?`<a class="btn-red" href="${p.pdp_url}" target="_blank" rel="noopener">View Product <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>`
+      :`<button class="btn-red" disabled style="opacity:.5;cursor:not-allowed">View Product</button>`;
+    return `
+    <div class="pcard" style="animation-delay:${delay}ms">
+      <div class="pcard-img">${imgHtml}
+        <div class="badges">${sp?`<span class="bdg bdg-sale">-${sp}%</span>`:''}${i===0?`<span class="bdg bdg-top">#1 Match</span>`:''}</div>
+        <div class="wish" title="Save">♡</div>
+      </div>
+      <div class="score-wrap">
+        <div class="score-hd"><span>Relevance</span><span>${score}%</span></div>
+        <div class="score-track"><div class="score-fill" style="width:${score}%"></div></div>
+      </div>
+      <div class="pcard-body">
+        ${p.category?`<div class="pcat">${p.category}</div>`:''}
+        <div class="ptitle">${p.short_title||p.title}</div>
+        ${p.rating?`<div class="prating"><div class="stars">${stars(p.rating)}</div><span class="rscore">${p.rating.toFixed(1)}</span>${p.rating_count?`<span class="rcount">(${p.rating_count.toLocaleString()})</span>`:''}</div>`:''}
+        <div class="pprice">${priceHtml}</div>
+      </div>
+      <div class="pfoot">${viewBtn}<button class="btn-ghost">Compare</button></div>
+    </div>`;
+  }
+
+  function rcard(item,i){
+    const sp=pct(item.price,item.sale_price);
+    const imgHtml=item.image_url?`<img src="${item.image_url}" alt="" loading="lazy" onerror="imgFail(this)"/>`:'';
+    const viewBtn=item.pdp_url?`<a class="view-btn" href="${item.pdp_url}" target="_blank" rel="noopener">View Product</a>`:'';
+    return `
+    <div class="rcard" style="animation-delay:${i*45}ms">
+      <div class="rcard-img">${imgHtml}</div>
+      <div class="rcard-body">
+        ${item.intent?`<div class="rec-intent">${item.intent}</div>`:''}
+        <div class="rec-title">${item.title}</div>
+        ${item.rating?`<div style="display:flex;gap:1px;margin-bottom:5px">${stars(item.rating,10)}</div>`:''}
+        <div>${item.sale_price?`<span class="rec-price">${fmt(item.sale_price)}</span>${item.price?`<span class="rec-was">${fmt(item.price)}</span>`:''}`
+          :item.price?`<span class="rec-price">${fmt(item.price)}</span>`:''}
+          ${sp?`<span class="p-save" style="font-size:10px;margin-left:4px">-${sp}%</span>`:''}</div>
+        ${viewBtn}
+      </div>
+    </div>`;
+  }
+
+  function switchTab(tab,btn){
+    _tab=tab;
+    document.querySelectorAll('.rtab').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');renderRecs();
+  }
+  function renderRecs(){
+    const items=_recs[_tab]||[];
+    $('recsSubtitle').textContent=_tab==='upsell'
+      ?`${items.length} upgrade option${items.length!==1?'s':''} based on your search`
+      :`${items.length} complementary product${items.length!==1?'s':''} to complete your setup`;
+    $('recsGrid').innerHTML=items.length?items.map((it,i)=>rcard(it,i)).join(''):'<div class="no-recs">No recommendations for this tab.</div>';
+  }
+
+  async function doSearch(){
+    const q=$('si').value.trim();
+    if(!q)return;
+    const t0=performance.now();
+    $('resultsWrap').style.display='block';
+    $('debugBar').style.display='none';
+    $('recsSection').style.display='none';
+    $('aiPanel').style.display='none';
+    $('statsRow').innerHTML=`<div class="chip"><div class="dot dot-r" style="animation:pulse 1s infinite"></div>Searching…</div>`;
+    $('resultsGrid').innerHTML=skels(9);
+    $('resultsWrap').scrollIntoView({behavior:'smooth',block:'start'});
+    try{
+      const res=await fetch('/v1/search',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':API_KEY},body:JSON.stringify({query:q,top_k:9})});
+      if(!res.ok)throw new Error(`${res.status}`);
+      const d=await res.json();
+      const ms=Math.round(performance.now()-t0);
+
+      /* debug bar */
+      $('debugBar').style.display='flex';
+      $('debugBar').innerHTML=`
+        <span class="dtag">debug</span>
+        <span>⏱ total: <span class="dg">${ms}ms</span></span>
+        <span>server: <span class="dg">${d.latency_ms}ms</span></span>
+        <span>network: <span class="dg">${ms-d.latency_ms}ms</span></span>
+        <span>🔤 tokens: <span class="${d.tokens_used>0?'dy':'dg'}">${d.tokens_used>0?d.tokens_used:'0 (cached)'}</span></span>
+        <span>📦 results: <span class="dg">${d.result_count}</span></span>
+        <span>🆔 <span style="color:#555">${d.session_id.slice(0,8)}…</span></span>
+        ${d.tokens_used===0?'<span class="dtag" style="background:rgba(74,222,128,.12);color:#4ade80">embed cached</span>':''}
+        ${d.filters_applied.category_keyword?`<span class="dtag">cat:${d.filters_applied.category_keyword}</span>`:''}
+        ${d.filters_applied.price_max?`<span class="dtag">max:$${d.filters_applied.price_max}</span>`:''}
+        ${d.filters_applied.color?`<span class="dtag">color:${d.filters_applied.color}</span>`:''}
+      `;
+
+      /* stats row */
+      $('statsRow').innerHTML=`
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <div class="chip"><div class="dot ${d.result_count>0?'dot-g':'dot-r'}"></div>${d.result_count} result${d.result_count!==1?'s':''}</div>
+          <div class="chip">⚡ ${d.latency_ms}ms</div>
+          ${d.filters_applied.price_max?`<div class="chip">💰 Under $${d.filters_applied.price_max}</div>`:''}
+          ${d.filters_applied.price_min?`<div class="chip">💰 Over $${d.filters_applied.price_min}</div>`:''}
+          ${d.filters_applied.color?`<div class="chip">🎨 ${d.filters_applied.color}</div>`:''}
+        </div>
+        ${d.query_clean!==d.query?`<div class="ai-note">AI understood: <b>${d.query_clean}</b></div>`:''}
+      `;
+
+      /* results */
+      $('resultsGrid').innerHTML=d.result_count===0
+        ?`<div class="empty"><div class="empty-ico">🔍</div><div class="empty-h">No products found</div><div class="empty-s">Try a different search — no match for "<em>${q}</em>".</div></div>`
+        :`<div class="pgrid">${d.results.map((p,i)=>pcard(p,i)).join('')}</div>`;
+
+      /* stream AI commentary (non-blocking) */
+      streamAssist(q, d.results, d.zero_result);
+
+      /* recs */
+      _recs=d.recommendations||{};
+      const up=_recs.upsell?.length||0, cs=_recs.cross_sell?.length||0;
+      if(up+cs>0){
+        $('recsSection').style.display='block';
+        if(up===0&&cs>0){_tab='cross_sell';$('tabUp').classList.remove('on');$('tabCs').classList.add('on');}
+        else{_tab='upsell';$('tabUp').classList.add('on');$('tabCs').classList.remove('on');}
+        renderRecs();
+      }
+    }catch(err){
+      $('statsRow').innerHTML='';$('debugBar').style.display='none';
+      $('resultsGrid').innerHTML=`
+        <div class="err-box">⚠️ Cannot reach API. Run: <code>uvicorn api:app --port 8000</code></div>
+        <div class="empty"><div class="empty-ico">⚡</div><div class="empty-h">Server offline</div><div class="empty-s">Start the backend then try again.</div></div>`;
+      toast('API offline','⚠');
+    }
+  }
+
+  $('si').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch()});
+
+  /* ── AI ASSIST STREAMING ── */
+  async function streamAssist(query, results, zeroResult) {
+    const panel    = $('aiPanel');
+    const textEl   = $('aiText');
+    const typingEl = $('aiTyping');
+
+    // show panel with typing indicator
+    textEl.innerHTML = '';
+    typingEl.style.display = 'inline-flex';
+    panel.style.display = 'block';
+
+    try {
+      const res = await fetch('/v1/assist', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json','x-api-key':API_KEY},
+        body: JSON.stringify({
+          query,
+          results: results.slice(0,3).map(r=>({
+            title: r.title, price: r.price, sale_price: r.sale_price,
+            category: r.category, rating: r.rating, sku: r.sku
+          })),
+          zero_result: zeroResult
+        })
+      });
+
+      if (!res.ok) { panel.style.display='none'; return; }
+
+      typingEl.style.display = 'none';
+      // add blinking cursor
+      const cursor = document.createElement('span');
+      cursor.className = 'ai-cursor';
+      textEl.appendChild(cursor);
+
+      const reader  = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buf = '';
+
+      while (true) {
+        const {done, value} = await reader.read();
+        if (done) break;
+        buf += decoder.decode(value, {stream: true});
+        const lines = buf.split('\n');
+        buf = lines.pop(); // keep incomplete line in buffer
+        for (const line of lines) {
+          if (!line.startsWith('data: ')) continue;
+          const token = line.slice(6);
+          if (token === '[DONE]') { cursor.remove(); return; }
+          if (token.startsWith('[ERROR]')) { panel.style.display='none'; return; }
+          // insert token before cursor
+          cursor.insertAdjacentText('beforebegin', token);
+        }
+      }
+      cursor.remove();
+    } catch {
+      panel.style.display = 'none';
+    }
+  }
+
+  /* ── ANALYTICS ── */
+  let _analyticsOpen = false;
+
+  function toggleAnalytics() {
+    _analyticsOpen = !_analyticsOpen;
+    const wrap = $('analyticsWrap');
+    const btn  = $('analyticsBtn');
+    if (_analyticsOpen) {
+      wrap.style.display = 'block';
+      btn.style.color = 'var(--red)';
+      wrap.scrollIntoView({behavior:'smooth', block:'start'});
+      loadAnalytics(7, document.querySelector('.period-btn.on'));
+    } else {
+      wrap.style.display = 'none';
+      btn.style.color = 'var(--sub)';
+    }
+  }
+
+  async function loadAnalytics(days, btn) {
+    // update active period button
+    document.querySelectorAll('.period-btn').forEach(b=>b.classList.remove('on'));
+    if (btn) btn.classList.add('on');
+
+    $('kpiGrid').innerHTML = '<div class="an-loading">Loading…</div>';
+    $('anGrid').innerHTML  = '<div class="an-loading" style="grid-column:1/-1">Loading…</div>';
+
+    try {
+      const res = await fetch(`/v1/analytics?days=${days}`, {headers:{'x-api-key':API_KEY}});
+      if (!res.ok) throw new Error(res.status);
+      const d = await res.json();
+
+      // KPI cards
+      const zrr  = d.zero_result_rate != null ? d.zero_result_rate.toFixed(1)+'%' : '—';
+      const ctr  = d.ctr_pct         != null ? d.ctr_pct.toFixed(1)+'%'         : '—';
+      const avr  = d.avg_results     != null ? d.avg_results.toFixed(1)          : '—';
+      const depth= d.session_depth   != null ? d.session_depth.toFixed(1)        : '—';
+
+      $('kpiGrid').innerHTML = `
+        <div class="kpi accent">
+          <div class="kpi-label">Total Searches</div>
+          <div class="kpi-value">${d.total_searches.toLocaleString()}</div>
+          <div class="kpi-sub">Last ${days} day${days>1?'s':''}</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Sessions</div>
+          <div class="kpi-value">${d.sessions.toLocaleString()}</div>
+          <div class="kpi-sub">Unique sessions</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Unique Queries</div>
+          <div class="kpi-value">${d.unique_queries.toLocaleString()}</div>
+          <div class="kpi-sub">Distinct searches</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Avg Results</div>
+          <div class="kpi-value">${avr}</div>
+          <div class="kpi-sub">Per search</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Zero Result Rate</div>
+          <div class="kpi-value" style="color:${d.zero_result_rate>5?'var(--red)':'var(--green)'}">${zrr}</div>
+          <div class="kpi-sub">${d.zero_result_rate>5?'⚠ Needs attention':'✓ Healthy'}</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Click-Through Rate</div>
+          <div class="kpi-value">${ctr}</div>
+          <div class="kpi-sub">Searches → clicks</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Session Depth</div>
+          <div class="kpi-value">${depth}</div>
+          <div class="kpi-sub">Searches per session</div>
+        </div>`;
+
+      // Top queries table
+      const maxSearches = Math.max(...(d.top_queries||[]).map(q=>q.searches), 1);
+      const topQHtml = (d.top_queries||[]).length === 0
+        ? '<div class="an-empty">No data yet</div>'
+        : `<table class="an-table">
+            <thead><tr><th>#</th><th>Query</th><th>Searches</th><th>Avg Results</th></tr></thead>
+            <tbody>${(d.top_queries||[]).slice(0,10).map((q,i)=>`
+              <tr>
+                <td class="muted">${i+1}</td>
+                <td><span class="qtext">${q.query}</span></td>
+                <td>
+                  <div class="bar-cell">
+                    <span class="cnt">${q.searches}</span>
+                    <div class="mini-bar"><div class="mini-bar-fill" style="width:${Math.round(q.searches/maxSearches*100)}%"></div></div>
+                  </div>
+                </td>
+                <td class="muted">${q.avg_results?.toFixed(1)||'—'}</td>
+              </tr>`).join('')}
+            </tbody>
+          </table>`;
+
+      // Zero result gaps
+      const gapsHtml = (d.zero_result_gaps||[]).length === 0
+        ? '<div class="an-empty">No zero-result queries 🎉</div>'
+        : `<table class="an-table">
+            <thead><tr><th>Query</th><th>Occurrences</th><th>Status</th></tr></thead>
+            <tbody>${(d.zero_result_gaps||[]).slice(0,10).map(q=>`
+              <tr>
+                <td><span class="qtext">${q.query}</span></td>
+                <td><span class="cnt">${q.occurrences}</span></td>
+                <td><span class="gap-badge">⚠ No results</span></td>
+              </tr>`).join('')}
+            </tbody>
+          </table>`;
+
+      // Trending queries
+      const trendHtml = (d.trending||[]).length === 0
+        ? '<div class="an-empty">No trending data yet</div>'
+        : `<table class="an-table">
+            <thead><tr><th>Query</th><th>Recent</th><th>Trend</th></tr></thead>
+            <tbody>${(d.trending||[]).slice(0,8).map(q=>`
+              <tr>
+                <td><span class="qtext">${q.query}</span></td>
+                <td class="cnt">${q.recent}</td>
+                <td><span class="trend-up">↑ ${q.ratio?.toFixed(0)||''}x</span></td>
+              </tr>`).join('')}
+            </tbody>
+          </table>`;
+
+      // Top products
+      const maxSurf = Math.max(...(d.top_products||[]).map(p=>p.surfaces), 1);
+      const prodsHtml = (d.top_products||[]).length === 0
+        ? '<div class="an-empty">No product data yet</div>'
+        : `<table class="an-table">
+            <thead><tr><th>SKU</th><th>Impressions</th><th>Clicks</th><th>CTR</th></tr></thead>
+            <tbody>${(d.top_products||[]).slice(0,8).map(p=>`
+              <tr>
+                <td><span class="sku-tag">${p.sku}</span></td>
+                <td>
+                  <div class="bar-cell">
+                    <span class="cnt">${p.surfaces}</span>
+                    <div class="mini-bar"><div class="mini-bar-fill" style="width:${Math.round(p.surfaces/maxSurf*100)}%"></div></div>
+                  </div>
+                </td>
+                <td>${p.clicks}</td>
+                <td class="muted">${p.ctr_pct?.toFixed(1)||0}%</td>
+              </tr>`).join('')}
+            </tbody>
+          </table>`;
+
+      $('anGrid').innerHTML = `
+        <div class="an-card">
+          <div class="an-card-hd"><div class="an-card-title">🔥 Top Queries</div><div class="an-card-sub">Most searched</div></div>
+          ${topQHtml}
+        </div>
+        <div class="an-card">
+          <div class="an-card-hd"><div class="an-card-title">⚠ Zero Result Gaps</div><div class="an-card-sub">Catalog gaps to fill</div></div>
+          ${gapsHtml}
+        </div>
+        <div class="an-card">
+          <div class="an-card-hd"><div class="an-card-title">📈 Trending Searches</div><div class="an-card-sub">Rising queries</div></div>
+          ${trendHtml}
+        </div>
+        <div class="an-card">
+          <div class="an-card-hd"><div class="an-card-title">📦 Top Products</div><div class="an-card-sub">Most surfaced in results</div></div>
+          ${prodsHtml}
+        </div>`;
+
+    } catch(err) {
+      $('kpiGrid').innerHTML = '<div class="an-empty">Failed to load analytics — is the server running?</div>';
+      $('anGrid').innerHTML  = '';
+    }
+  }
+
+  (async()=>{
+    try{
+      const r=await fetch('/v1/health');
+      if(r.ok){const d=await r.json();toast(`Nexora ready · ${d.products_indexed.toLocaleString()} products`,'✓')}
+    }catch{toast('API offline — start uvicorn','⚠')}
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Nexora — Retail AI Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ── RESET & TOKENS ─────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --t:#1D9E75;--tl:#E1F5EE;--td:#0F6E56;--t2:#9FE1CB;
+  --a:#EF9F27;--al:#FAEEDA;--ad:#854F0B;
+  --b:#378ADD;--bl:#E6F1FB;--bd:#185FA5;
+  --r:#E05454;--rl:#FDEAEA;
+  --bg:#F8F8F6;--card:#ffffff;--border:rgba(0,0,0,0.08);
+  --text:#1a1a1a;--muted:#6b7280;--hint:#9ca3af;
+  --sidebar:#F2F1EE;
+  --radius:10px;--radius-lg:14px;
+  --font:'DM Sans',system-ui,sans-serif;
+  --display:'Syne',system-ui,sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;}
+
+/* ── UTILITY ────────────────────────────────────────────── */
+.screen{display:none!important;}
+.screen.active{display:block!important;}
+.flex{display:flex;}
+.flex-col{flex-direction:column;}
+.items-center{align-items:center;}
+.justify-between{justify-content:space-between;}
+.gap-4{gap:4px;}.gap-6{gap:6px;}.gap-8{gap:8px;}.gap-10{gap:10px;}.gap-12{gap:12px;}.gap-14{gap:14px;}
+.mb-4{margin-bottom:4px;}.mb-6{margin-bottom:6px;}.mb-8{margin-bottom:8px;}.mb-10{margin-bottom:10px;}.mb-12{margin-bottom:12px;}.mb-14{margin-bottom:14px;}.mb-16{margin-bottom:16px;}.mb-20{margin-bottom:20px;}
+.mt-4{margin-top:4px;}.mt-8{margin-top:8px;}.mt-12{margin-top:12px;}.mt-16{margin-top:16px;}.mt-20{margin-top:20px;}
+.w-full{width:100%;}
+.hidden{display:none!important;}
+
+/* ── PILLS & BADGES ─────────────────────────────────────── */
+.pill{font-size:11px;padding:3px 9px;border-radius:999px;display:inline-block;font-weight:500;}
+.pill-t{background:var(--tl);color:var(--td);}
+.pill-a{background:var(--al);color:var(--ad);}
+.pill-b{background:var(--bl);color:var(--bd);}
+.pill-r{background:var(--rl);color:var(--r);}
+.pill-g{background:#f0f0ee;color:var(--muted);}
+
+/* ── BARS ───────────────────────────────────────────────── */
+.bar-wrap{height:4px;background:#F0EFEB;border-radius:2px;}
+.bar-fill{height:4px;background:var(--t);border-radius:2px;}
+.bar-fill-a{background:var(--a);}
+.bar-fill-b{background:var(--b);}
+.bar-fill-r{background:var(--r);}
+
+/* ── CARDS ──────────────────────────────────────────────── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;}
+.card-sm{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:13px;}
+.metric-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;}
+.metric-label{font-size:11px;color:var(--muted);margin-bottom:5px;letter-spacing:.2px;}
+.metric-val{font-size:22px;font-weight:500;font-family:var(--display);margin-bottom:3px;}
+.metric-delta{font-size:11px;color:var(--td);}
+.metric-delta-neg{color:#c04040;}
+.section-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:12px;}
+
+/* ── GRIDS ──────────────────────────────────────────────── */
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+.grid-2{display:grid;grid-template-columns:1fr 260px;gap:13px;}
+.grid-2-eq{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+.grid-cp{display:grid;grid-template-columns:1fr 228px;gap:13px;}
+
+/* ── BUTTONS ────────────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;font-size:13px;font-family:var(--font);font-weight:500;cursor:pointer;border:none;transition:opacity .15s;}
+.btn:hover{opacity:.88;}
+.btn-primary{background:var(--t);color:white;}
+.btn-secondary{background:transparent;color:var(--muted);border:1px solid var(--border);}
+.btn-ghost{background:transparent;color:var(--t);border:1px solid var(--t2);}
+.btn-danger{background:transparent;color:var(--r);border:1px solid #f5c6c6;}
+.btn-sm{padding:5px 12px;font-size:12px;}
+.btn-xs{padding:3px 8px;font-size:11px;border-radius:6px;}
+
+/* ── FORM ELEMENTS ──────────────────────────────────────── */
+.input-label{font-size:11px;color:var(--muted);letter-spacing:.4px;margin-bottom:5px;display:block;}
+.form-input{width:100%;padding:9px 13px;border:1px solid var(--border);border-radius:8px;font-size:13px;font-family:var(--font);color:var(--text);outline:none;transition:border-color .15s;background:white;}
+.form-input:focus{border-color:var(--t);}
+.form-select{width:100%;padding:9px 13px;border:1px solid var(--border);border-radius:8px;font-size:13px;font-family:var(--font);color:var(--text);outline:none;background:white;cursor:pointer;}
+.input-group{margin-bottom:12px;}
+
+/* ── TOGGLE ─────────────────────────────────────────────── */
+.toggle-wrap{position:relative;width:36px;height:20px;flex-shrink:0;}
+.toggle-wrap input{opacity:0;width:0;height:0;position:absolute;}
+.toggle-track{position:absolute;inset:0;background:#D1D0CC;border-radius:10px;cursor:pointer;transition:background .2s;}
+.toggle-track::after{content:'';position:absolute;width:16px;height:16px;border-radius:50%;background:white;top:2px;left:2px;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
+.toggle-wrap input:checked + .toggle-track{background:var(--t);}
+.toggle-wrap input:checked + .toggle-track::after{transform:translateX(16px);}
+
+/* ── TOPBAR TABLE STYLES ────────────────────────────────── */
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{font-size:11px;color:var(--muted);font-weight:500;text-align:left;padding:8px 0;border-bottom:1px solid var(--border);}
+.tbl td{font-size:12px;padding:9px 0;border-bottom:1px solid var(--border);color:var(--text);}
+.tbl tr:last-child td{border-bottom:none;}
+
+/* ── DIVIDER ────────────────────────────────────────────── */
+.divider{border:none;border-top:1px solid var(--border);margin:16px 0;}
+
+/* ══════════════════════════════════════════════════════════
+   LOGIN
+══════════════════════════════════════════════════════════ */
+#screen-login{min-height:100vh;display:flex;background:var(--bg);}
+.login-left{flex:1;padding:52px 48px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--border);}
+.login-right{width:380px;flex-shrink:0;padding:52px 40px;display:flex;flex-direction:column;justify-content:center;background:var(--card);}
+.feature-row{display:flex;gap:12px;align-items:flex-start;}
+.feature-icon{width:30px;height:30px;border-radius:8px;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.trust-row{display:flex;gap:14px;margin-top:20px;flex-wrap:wrap;justify-content:center;}
+.trust-item{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--muted);}
+.sso-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;font-size:13px;background:white;cursor:pointer;font-family:var(--font);color:var(--text);margin-bottom:12px;}
+.divider-or{display:flex;align-items:center;gap:10px;margin:14px 0;font-size:12px;color:var(--hint);}
+.divider-or::before,.divider-or::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* ══════════════════════════════════════════════════════════
+   ONBOARDING WIZARD
+══════════════════════════════════════════════════════════ */
+#screen-onboard{min-height:100vh;background:var(--bg);display:flex;flex-direction:column;}
+.ob-header{padding:18px 40px;border-bottom:1px solid var(--border);background:var(--card);display:flex;align-items:center;justify-content:space-between;}
+.ob-logo{display:flex;align-items:center;gap:8px;}
+.ob-logo-icon{width:28px;height:28px;background:var(--t);border-radius:8px;display:flex;align-items:center;justify-content:center;}
+.ob-logo-name{font-family:var(--display);font-size:17px;font-weight:600;color:var(--t);letter-spacing:-.4px;}
+.ob-steps{display:flex;align-items:center;gap:6px;}
+.ob-step{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--hint);}
+.ob-step-num{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;}
+.ob-step.active .ob-step-num{background:var(--t);color:white;border-color:var(--t);}
+.ob-step.active{color:var(--text);}
+.ob-step.done .ob-step-num{background:var(--tl);color:var(--t);border-color:var(--t2);}
+.ob-step-connector{width:28px;height:1px;background:var(--border);}
+.ob-body{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:48px 24px;}
+.ob-pane{width:100%;max-width:560px;}
+.ob-title{font-family:var(--display);font-size:22px;font-weight:600;margin-bottom:6px;color:var(--text);}
+.ob-sub{font-size:13px;color:var(--muted);margin-bottom:28px;line-height:1.6;}
+.ob-step-panel{display:none;}
+.ob-step-panel.active{display:block;}
+.source-option{display:flex;align-items:center;gap:12px;padding:13px 15px;border:1.5px solid var(--border);border-radius:var(--radius);cursor:pointer;margin-bottom:10px;background:var(--card);transition:border-color .15s;}
+.source-option.selected{border-color:var(--t);background:var(--tl);}
+.source-option-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ob-footer{padding:20px 40px;border-top:1px solid var(--border);background:var(--card);display:flex;justify-content:space-between;align-items:center;}
+.log-line{font-family:var(--mono);font-size:11px;color:var(--muted);padding:2px 0;display:flex;gap:12px;}
+.log-ts{color:var(--b);flex-shrink:0;}
+.log-ok{color:var(--t);}
+.log-warn{color:var(--a);}
+.feat-toggle-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:13px 15px;display:flex;align-items:flex-start;gap:12px;margin-bottom:10px;}
+.feat-toggle-card.enabled{border-color:var(--t2);}
+.feat-info{flex:1;}
+.feat-name{font-size:13px;font-weight:500;margin-bottom:2px;}
+.feat-desc{font-size:11px;color:var(--muted);line-height:1.5;}
+/* ceremony */
+.ceremony-wrap{text-align:center;padding:48px 24px;}
+.ceremony-score{width:88px;height:88px;border-radius:50%;background:var(--tl);border:2px solid var(--t2);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 28px;}
+.ceremony-score-num{font-family:var(--display);font-size:26px;font-weight:600;color:var(--t);}
+.ceremony-score-lbl{font-size:10px;color:var(--td);}
+.live-search-wrap{position:relative;max-width:420px;margin:0 auto 12px;}
+.live-search-input{width:100%;padding:12px 44px 12px 44px;font-size:14px;border:1.5px solid var(--t);border-radius:10px;font-family:var(--font);outline:none;}
+.live-search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);}
+.live-results{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:10px;max-width:420px;margin:0 auto 20px;text-align:left;}
+.live-result-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);}
+.live-result-row:last-child{border-bottom:none;}
+
+/* ══════════════════════════════════════════════════════════
+   APP SHELL
+══════════════════════════════════════════════════════════ */
+#screen-app{display:none!important;}
+#screen-app.active{display:flex!important;height:100vh;}
+.sidebar{width:188px;flex-shrink:0;background:var(--sidebar);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:14px 10px;}
+.logo{display:flex;align-items:center;gap:8px;padding:4px 8px;margin-bottom:22px;}
+.logo-icon{width:28px;height:28px;background:var(--t);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.logo-name{font-family:var(--display);font-size:17px;font-weight:600;color:var(--t);letter-spacing:-.4px;}
+nav{display:flex;flex-direction:column;gap:2px;flex:1;}
+.nav-section{font-size:10px;color:var(--hint);letter-spacing:.6px;padding:10px 10px 4px;margin-top:4px;}
+.nav-btn{display:flex;align-items:center;gap:9px;padding:8px 10px;border:none;border-radius:8px;cursor:pointer;font-size:12.5px;font-family:var(--font);text-align:left;width:100%;background:transparent;color:var(--muted);font-weight:400;transition:background .15s,color .15s;}
+.nav-btn:hover{background:rgba(0,0,0,.04);color:var(--text);}
+.nav-btn.active{background:var(--tl);color:var(--td);font-weight:500;}
+.nav-btn svg{flex-shrink:0;}
+.sidebar-user{border-top:1px solid var(--border);padding-top:11px;display:flex;align-items:center;gap:8px;padding-left:8px;margin-top:auto;}
+.avatar{width:28px;height:28px;border-radius:50%;background:var(--tl);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--t);flex-shrink:0;}
+.main{flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden;}
+.topbar{padding:10px 22px;border-bottom:1px solid var(--border);background:var(--card);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.topbar-left{display:flex;align-items:center;gap:10px;}
+.topbar-title{font-family:var(--display);font-size:14px;font-weight:600;}
+.badge-eval{font-size:11px;padding:3px 10px;background:var(--al);color:var(--ad);border-radius:999px;font-weight:500;}
+.content{flex:1;overflow-y:auto;padding:20px 22px;background:var(--bg);}
+.content::-webkit-scrollbar{width:4px;}
+.content::-webkit-scrollbar-thumb{background:#D1D0CC;border-radius:2px;}
+
+/* ── VIEW containers ─────────────────────────────────────── */
+.view{display:none;}
+.view.active{display:block;}
+
+/* ── FEED ─────────────────────────────────────────────────── */
+.feed-item{display:flex;gap:10px;padding:9px;background:var(--bg);border-radius:8px;}
+.feed-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:4px;}
+
+/* ── SEARCH VIEW ─────────────────────────────────────────── */
+.search-wrap{position:relative;margin-bottom:10px;}
+.search-wrap svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);}
+.search-input{width:100%;padding:12px 14px 12px 44px;font-size:15px;border:1.5px solid var(--t);border-radius:10px;font-family:var(--font);background:white;color:var(--text);outline:none;}
+.typeahead-drop{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:10;box-shadow:0 4px 16px rgba(0,0,0,.08);}
+.typeahead-item{padding:9px 14px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);}
+.typeahead-item:last-child{border-bottom:none;}
+.typeahead-item:hover{background:var(--bg);}
+.facet-label{font-size:10px;color:var(--muted);letter-spacing:.5px;margin-bottom:6px;display:block;}
+.product-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:12px;cursor:pointer;transition:border-color .15s;}
+.product-card:hover{border-color:var(--t2);}
+.product-img{height:66px;background:var(--bg);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:9px;font-size:24px;}
+.product-name{font-size:12px;font-weight:500;line-height:1.3;margin-bottom:3px;}
+.product-price{font-size:13px;font-weight:500;color:var(--t);margin-bottom:3px;}
+.product-match{font-size:10px;color:var(--muted);}
+
+/* ── CHARTS ─────────────────────────────────────────────── */
+.bar-chart{display:flex;align-items:flex-end;gap:6px;height:120px;}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;}
+.bar-col-fill{width:100%;background:var(--t);border-radius:3px 3px 0 0;}
+
+/* ── COPILOT ─────────────────────────────────────────────── */
+.cp-panel{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);min-height:420px;max-height:580px;}
+.cp-header{padding:13px 15px;border-bottom:1px solid var(--border);}
+.cp-body{flex:1;padding:14px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;}
+.cp-footer{padding:11px 14px;border-top:1px solid var(--border);display:flex;gap:8px;flex-direction:column;}
+.cp-suggestions{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px;}
+.cp-sug{font-size:11px;padding:4px 10px;background:var(--bg);border:1px solid var(--border);border-radius:6px;cursor:pointer;color:var(--muted);}
+.cp-sug:hover{border-color:var(--t2);color:var(--t);}
+.cp-input-row{display:flex;gap:8px;}
+.cp-input{flex:1;padding:9px 12px;font-size:13px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);color:var(--text);outline:none;}
+.cp-input:focus{border-color:var(--t);}
+.cp-send{padding:8px 14px;background:var(--t);color:white;border:none;border-radius:8px;cursor:pointer;font-size:13px;font-family:var(--font);}
+.chat-msg{display:flex;gap:8px;align-items:flex-start;}
+.chat-msg.user{flex-direction:row-reverse;}
+.chat-avatar{width:26px;height:26px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;}
+.chat-bubble{max-width:84%;padding:10px 12px;border-radius:10px;font-size:13px;line-height:1.55;}
+.chat-bubble.ai{background:var(--bg);color:var(--text);}
+.chat-bubble.user{background:var(--tl);color:#085041;}
+.impact-card{background:var(--al);border:1px solid #FAC775;border-radius:var(--radius);padding:12px;margin-top:10px;}
+.impact-row{display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-bottom:1px solid rgba(0,0,0,.06);}
+.impact-row:last-child{border-bottom:none;}
+.adj-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px;}
+.suggest-row{padding:7px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-start;gap:6px;font-size:12px;}
+
+/* ── DATA SOURCES ─────────────────────────────────────────── */
+.source-card{background:var(--card);border-radius:var(--radius-lg);padding:14px;cursor:pointer;transition:border-color .15s;}
+.source-card.connected{border:1px solid var(--t2);}
+.source-card.pending{border:1px solid #FAC775;}
+.source-card.idle{border:1px solid var(--border);}
+.health-card{background:var(--bg);border-radius:var(--radius);padding:12px;}
+
+/* ── FEATURES VIEW ─────────────────────────────────────────── */
+.feat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:15px 16px;display:flex;align-items:flex-start;gap:14px;}
+.feat-card.feat-on{border-color:var(--t2);}
+.feat-card-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.feat-config{background:var(--bg);border-radius:8px;padding:12px;margin-top:10px;display:none;}
+.feat-config.open{display:block;}
+.feat-config-row{display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:5px 0;border-bottom:1px solid var(--border);}
+.feat-config-row:last-child{border-bottom:none;}
+.feat-config-val{font-size:12px;font-weight:500;color:var(--text);background:white;border:1px solid var(--border);border-radius:5px;padding:2px 8px;}
+
+/* ── DEBUG & TRACE ─────────────────────────────────────────── */
+.trace-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:16px;}
+.trace-tab{padding:9px 18px;font-size:13px;cursor:pointer;border-bottom:2px solid transparent;color:var(--muted);font-family:var(--font);}
+.trace-tab.active{border-bottom-color:var(--t);color:var(--t);font-weight:500;}
+.trace-stage{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:8px;overflow:hidden;}
+.trace-stage-header{display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:pointer;background:var(--card);}
+.trace-stage-header:hover{background:var(--bg);}
+.trace-stage-body{padding:12px 14px;border-top:1px solid var(--border);display:none;font-family:var(--mono);font-size:11px;color:var(--muted);line-height:1.8;}
+.trace-stage-body.open{display:block;}
+.trace-stage-num{width:22px;height:22px;border-radius:50%;background:var(--tl);color:var(--t);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0;}
+.trace-stage-name{font-size:13px;font-weight:500;flex:1;}
+.trace-latency{font-size:11px;color:var(--muted);font-family:var(--mono);}
+.trace-status{width:8px;height:8px;border-radius:50%;}
+.trace-status-ok{background:var(--t);}
+.trace-status-warn{background:var(--a);}
+.trace-status-err{background:var(--r);}
+.kv-row{display:grid;grid-template-columns:140px 1fr;gap:8px;padding:2px 0;}
+.kv-key{color:var(--b);}.kv-val{color:var(--text);}
+.rt-log-row{display:grid;grid-template-columns:110px 1fr 70px 60px 70px 90px;gap:8px;font-size:11px;padding:7px 0;border-bottom:1px solid var(--border);cursor:pointer;align-items:center;}
+.rt-log-row:hover{background:var(--bg);}
+.rt-log-header{font-size:10px;color:var(--muted);font-weight:500;}
+.rt-expanded{background:var(--bg);border-radius:8px;padding:12px;margin-top:8px;display:none;font-family:var(--mono);font-size:11px;}
+
+/* ── API & EMBED ─────────────────────────────────────────── */
+.code-block{background:#1a1a2e;color:#e2e8f0;border-radius:var(--radius);padding:16px;font-family:var(--mono);font-size:12px;line-height:1.7;overflow-x:auto;position:relative;}
+.code-block .kw{color:#68D9A4;}.code-block .str{color:#FAC775;}.code-block .cm{color:#6b7280;}
+.copy-btn{position:absolute;top:10px;right:10px;padding:4px 10px;background:rgba(255,255,255,.1);color:white;border:none;border-radius:6px;font-size:11px;cursor:pointer;font-family:var(--font);}
+.copy-btn:hover{background:rgba(255,255,255,.2);}
+.lang-tabs{display:flex;gap:4px;margin-bottom:10px;}
+.lang-tab{padding:5px 13px;border-radius:6px;font-size:12px;cursor:pointer;border:1px solid var(--border);background:transparent;font-family:var(--font);color:var(--muted);}
+.lang-tab.active{background:var(--tl);color:var(--td);border-color:var(--t2);}
+.api-key-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:12px;}
+.api-key-val{font-family:var(--mono);font-size:11px;color:var(--muted);background:var(--bg);padding:3px 8px;border-radius:4px;flex:1;}
+
+/* ── TEAM & ROLES ─────────────────────────────────────────── */
+.member-row{display:grid;grid-template-columns:200px 1fr 100px 90px 80px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);font-size:12px;}
+.member-header{font-size:10px;color:var(--muted);font-weight:500;}
+.invite-form{background:var(--bg);border-radius:var(--radius);padding:14px;margin-top:12px;display:none;}
+.invite-form.open{display:block;}
+.role-desc-card{background:var(--bg);border-radius:var(--radius);padding:11px 13px;margin-bottom:8px;}
+
+/* ── SETTINGS ─────────────────────────────────────────────── */
+.setting-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);}
+.setting-row:last-child{border-bottom:none;}
+.setting-label{font-size:13px;font-weight:500;}
+.setting-desc{font-size:11px;color:var(--muted);margin-top:2px;}
+.changelog-row{display:grid;grid-template-columns:100px 60px 1fr 120px 80px 80px;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);font-size:12px;}
+.changelog-header{font-size:10px;color:var(--muted);font-weight:500;}
+.danger-zone{border:1px solid #f5c6c6;border-radius:var(--radius);padding:16px;margin-top:4px;}
+.notif-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--border);}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCREEN 1: LOGIN
+══════════════════════════════════════════════════════════════ -->
+<div id="screen-login" class="screen active">
+  <div style="min-height:100vh;display:flex;background:var(--bg);">
+    <!-- Left -->
+    <div class="login-left">
+      <div class="logo" style="margin-bottom:36px;">
+        <div class="logo-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </div>
+        <span class="logo-name">nexora</span>
+      </div>
+      <div style="font-family:var(--display);font-size:28px;font-weight:600;line-height:1.25;margin-bottom:12px;">
+        Retail AI that works<br>before you go live.
+      </div>
+      <div style="font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:36px;max-width:380px;">
+        One-click data ingestion. Semantic search, personalised recommendations, and a Copilot — without a single line of code or an implementation team.
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="feature-row">
+          <div class="feature-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--t)" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
+          <div><div style="font-size:13px;font-weight:500;">Semantic search & intent understanding</div><div style="font-size:12px;color:var(--muted);line-height:1.5;margin-top:2px;">Understands what customers mean, not just what they type.</div></div>
+        </div>
+        <div class="feature-row">
+          <div class="feature-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--a)" stroke-width="1.8" stroke-linecap="round"><path d="M12 3 14 9 20 12 14 15 12 21 10 15 4 12 10 9z"/></svg></div>
+          <div><div style="font-size:13px;font-weight:500;">Copilot-driven configuration</div><div style="font-size:12px;color:var(--muted);line-height:1.5;margin-top:2px;">Tune search behavior in plain English. No developer needed.</div></div>
+        </div>
+        <div class="feature-row">
+          <div class="feature-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--b)" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <div><div style="font-size:13px;font-weight:500;">Live analytics from day one</div><div style="font-size:12px;color:var(--muted);line-height:1.5;margin-top:2px;">Trending queries, zero-result gaps, revenue attribution.</div></div>
+        </div>
+        <div class="feature-row">
+          <div class="feature-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#D4537E" stroke-width="2" stroke-linecap="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8H6a2 2 0 0 0-2 2v3a6 6 0 0 0 6 6h4a6 6 0 0 0 6-6v-3a2 2 0 0 0-2-2z"/></svg></div>
+          <div><div style="font-size:13px;font-weight:500;">Free to start — pay when you go live</div><div style="font-size:12px;color:var(--muted);line-height:1.5;margin-top:2px;">Evaluate fully. No credit card. No setup team.</div></div>
+        </div>
+      </div>
+    </div>
+    <!-- Right: form -->
+    <div class="login-right">
+      <div style="font-family:var(--display);font-size:18px;font-weight:600;margin-bottom:6px;">Start free evaluation</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:22px;">No credit card. No setup team. Just connect your data.</div>
+      <button class="sso-btn" onclick="goOnboard()">
+        <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+        Continue with Google
+      </button>
+      <div class="divider-or">or</div>
+      <div class="input-group">
+        <label class="input-label">WORK EMAIL</label>
+        <input type="email" class="form-input" placeholder="you@company.com"/>
+      </div>
+      <div class="input-group" style="margin-bottom:20px;">
+        <label class="input-label">PASSWORD</label>
+        <input type="password" class="form-input" placeholder="Create a password"/>
+      </div>
+      <button class="btn btn-primary w-full" style="justify-content:center;margin-bottom:10px;padding:11px;" onclick="goOnboard()">Get started free →</button>
+      <button class="btn btn-secondary w-full" style="justify-content:center;padding:11px;" onclick="goApp()">Sign in to existing account</button>
+      <div class="trust-row">
+        <div class="trust-item"><svg width="10" height="10" viewBox="0 0 16 16" fill="var(--t)"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg> No credit card</div>
+        <div class="trust-item"><svg width="10" height="10" viewBox="0 0 16 16" fill="var(--t)"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg> Go live when ready</div>
+        <div class="trust-item"><svg width="10" height="10" viewBox="0 0 16 16" fill="var(--t)"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg> DPDP compliant</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCREEN 2: ONBOARDING WIZARD
+══════════════════════════════════════════════════════════════ -->
+<div id="screen-onboard" class="screen">
+  <!-- Header -->
+  <div class="ob-header">
+    <div class="ob-logo">
+      <div class="ob-logo-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
+      <span class="ob-logo-name">nexora</span>
+    </div>
+    <div class="ob-steps">
+      <div class="ob-step active" id="ob-step-ind-1"><div class="ob-step-num">1</div><span>Workspace</span></div>
+      <div class="ob-step-connector"></div>
+      <div class="ob-step" id="ob-step-ind-2"><div class="ob-step-num">2</div><span>Connect data</span></div>
+      <div class="ob-step-connector"></div>
+      <div class="ob-step" id="ob-step-ind-3"><div class="ob-step-num">3</div><span>Features</span></div>
+      <div class="ob-step-connector"></div>
+      <div class="ob-step" id="ob-step-ind-4"><div class="ob-step-num">4</div><span>Preview</span></div>
+    </div>
+    <div style="font-size:12px;color:var(--muted);">Step <span id="ob-step-cur">1</span> of 4</div>
+  </div>
+
+  <!-- Body -->
+  <div class="ob-body">
+    <div class="ob-pane">
+
+      <!-- STEP 1: WORKSPACE -->
+      <div class="ob-step-panel active" id="ob-panel-1">
+        <div class="ob-title">Create your workspace</div>
+        <div class="ob-sub">Tell us about your store. We'll pre-configure search intelligence for your catalog type.</div>
+        <div class="input-group">
+          <label class="input-label">STORE NAME</label>
+          <input type="text" class="form-input" placeholder="e.g. Sunita's Ethnic Wear" value="LG Electronics India"/>
+        </div>
+        <div class="input-group">
+          <label class="input-label">INDUSTRY</label>
+          <select class="form-select">
+            <option>Electronics & Appliances</option>
+            <option>Fashion & Apparel</option>
+            <option>Grocery & Fresh</option>
+            <option>Health & Beauty</option>
+            <option>Home & Furniture</option>
+            <option>General / Multi-category</option>
+          </select>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="input-group">
+            <label class="input-label">PRIMARY REGION</label>
+            <select class="form-select">
+              <option>India</option>
+              <option>Middle East</option>
+              <option>India + Middle East</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label class="input-label">LANGUAGE</label>
+            <select class="form-select">
+              <option>English</option>
+              <option>English + Hindi</option>
+              <option>English + Arabic</option>
+              <option>Arabic only</option>
+            </select>
+          </div>
+        </div>
+        <div class="input-group" style="margin-top:4px;">
+          <label class="input-label">WEBSITE URL (optional)</label>
+          <input type="url" class="form-input" placeholder="https://your-store.com"/>
+        </div>
+      </div>
+
+      <!-- STEP 2: DATA -->
+      <div class="ob-step-panel" id="ob-panel-2">
+        <div class="ob-title">Connect your catalog</div>
+        <div class="ob-sub">Choose how to bring in your product data. Nexora auto-discovers schemas — no manual mapping needed.</div>
+        <div id="source-shopify" class="source-option selected" onclick="selectSource('shopify')">
+          <div class="source-option-icon" style="background:var(--tl);">🛍</div>
+          <div style="flex:1;">
+            <div style="font-size:13px;font-weight:500;">Shopify</div>
+            <div style="font-size:11px;color:var(--muted);">One-click OAuth. Syncs automatically on inventory changes.</div>
+          </div>
+          <div class="pim-radio checked" id="src-radio-shopify"></div>
+        </div>
+        <div id="source-csv" class="source-option" onclick="selectSource('csv')">
+          <div class="source-option-icon" style="background:#f0f8ff;">📄</div>
+          <div style="flex:1;">
+            <div style="font-size:13px;font-weight:500;">CSV / Excel upload</div>
+            <div style="font-size:11px;color:var(--muted);">Upload your product catalog file. We handle the rest.</div>
+          </div>
+          <div class="pim-radio" id="src-radio-csv"></div>
+        </div>
+        <div id="source-crawl" class="source-option" onclick="selectSource('crawl')">
+          <div class="source-option-icon" style="background:#fff8f0;">🌐</div>
+          <div style="flex:1;">
+            <div style="font-size:13px;font-weight:500;">Website / URL crawl</div>
+            <div style="font-size:11px;color:var(--muted);">Provide your store URL. We crawl and extract products.</div>
+          </div>
+          <div class="pim-radio" id="src-radio-crawl"></div>
+        </div>
+        <div id="source-api" class="source-option" onclick="selectSource('api')">
+          <div class="source-option-icon" style="background:#f5f0ff;">⚙️</div>
+          <div style="flex:1;">
+            <div style="font-size:13px;font-weight:500;">REST API / Custom</div>
+            <div style="font-size:11px;color:var(--muted);">Push products via our Catalog API or webhook.</div>
+          </div>
+          <div class="pim-radio" id="src-radio-api"></div>
+        </div>
+
+        <!-- Dynamic sub-panels -->
+        <div id="src-panel-shopify" style="margin-top:14px;">
+          <button class="btn btn-primary btn-sm" onclick="simulateIngestion()">Connect Shopify →</button>
+        </div>
+        <div id="src-panel-csv" class="hidden" style="margin-top:14px;">
+          <div style="border:2px dashed var(--border);border-radius:var(--radius);padding:20px;text-align:center;color:var(--muted);font-size:13px;cursor:pointer;" onclick="simulateIngestion()">
+            <div style="font-size:22px;margin-bottom:6px;">📁</div>
+            Drop your CSV here or click to upload<br>
+            <span style="font-size:11px;">Supports .csv, .xlsx — up to 100MB</span>
+          </div>
+        </div>
+        <div id="src-panel-crawl" class="hidden" style="margin-top:14px;">
+          <div class="input-group mb-8">
+            <label class="input-label">STORE URL</label>
+            <input type="url" class="form-input" placeholder="https://your-store.com/products"/>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="simulateIngestion()">Start crawl →</button>
+        </div>
+        <div id="src-panel-api" class="hidden" style="margin-top:14px;">
+          <div class="input-group mb-8">
+            <label class="input-label">API ENDPOINT</label>
+            <input class="form-input" placeholder="https://api.your-store.com/products"/>
+          </div>
+          <div class="input-group mb-8">
+            <label class="input-label">API KEY</label>
+            <input class="form-input" placeholder="sk_live_..." type="password"/>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="simulateIngestion()">Connect API →</button>
+        </div>
+
+        <!-- Ingestion progress (hidden initially) -->
+        <div id="ingestion-progress" class="hidden" style="margin-top:16px;">
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;">
+            <span style="font-weight:500;">Indexing catalog…</span>
+            <span id="ingest-pct" style="color:var(--t);font-weight:500;">0%</span>
+          </div>
+          <div class="bar-wrap" style="height:6px;margin-bottom:14px;"><div class="bar-fill" id="ingest-bar" style="width:0%;height:6px;transition:width .4s;"></div></div>
+          <div id="ingest-log" style="background:var(--bg);border-radius:8px;padding:10px;max-height:140px;overflow-y:auto;"></div>
+          <div id="ingest-done" class="hidden" style="margin-top:14px;background:var(--tl);border:1px solid var(--t2);border-radius:var(--radius);padding:13px;">
+            <div style="font-size:13px;font-weight:500;color:var(--td);margin-bottom:8px;">✓ Catalog indexed successfully</div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+              <div style="background:white;border-radius:8px;padding:10px;text-align:center;"><div style="font-size:18px;font-weight:500;font-family:var(--display);">4,200</div><div style="font-size:10px;color:var(--muted);">Products</div></div>
+              <div style="background:white;border-radius:8px;padding:10px;text-align:center;"><div style="font-size:18px;font-weight:500;font-family:var(--display);">18</div><div style="font-size:10px;color:var(--muted);">Attributes found</div></div>
+              <div style="background:white;border-radius:8px;padding:10px;text-align:center;"><div style="font-size:18px;font-weight:500;font-family:var(--display);">94%</div><div style="font-size:10px;color:var(--muted);">Data quality</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: FEATURES -->
+      <div class="ob-step-panel" id="ob-panel-3">
+        <div class="ob-title">Enable features</div>
+        <div class="ob-sub">Turn on what you need. You can always tune or change these later with Copilot.</div>
+        <div style="background:var(--tl);border:1px solid var(--t2);border-radius:var(--radius);padding:10px 13px;margin-bottom:16px;font-size:12px;color:var(--td);">
+          💡 Tip: Turn on everything for now — Copilot will suggest optimisations once real queries start coming in.
+        </div>
+        <div id="ob-feat-list">
+          <!-- features rendered by JS -->
+        </div>
+      </div>
+
+      <!-- STEP 4: CEREMONY -->
+      <div class="ob-step-panel" id="ob-panel-4">
+        <div class="ceremony-wrap">
+          <div style="font-size:32px;margin-bottom:16px;">🎉</div>
+          <div style="font-family:var(--display);font-size:26px;font-weight:600;margin-bottom:8px;">Your store is now searchable.</div>
+          <div style="font-size:14px;color:var(--muted);margin-bottom:28px;max-width:360px;margin-left:auto;margin-right:auto;">
+            Search intelligence is live. Try searching for something from your catalog below.
+          </div>
+          <div class="ceremony-score">
+            <div class="ceremony-score-num">91</div>
+            <div class="ceremony-score-lbl">Health score</div>
+          </div>
+          <div class="live-search-wrap">
+            <svg class="live-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--t)" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input class="live-search-input" type="text" placeholder="Try: silk saree under 2000" value="LG refrigerator double door" onkeyup="showLiveResults(this.value)"/>
+          </div>
+          <div class="live-results" id="live-results">
+            <div class="live-result-row">
+              <div style="width:36px;height:36px;background:var(--bg);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">🧊</div>
+              <div style="flex:1;"><div style="font-size:12px;font-weight:500;">LG 260L Double Door Frost Free Refrigerator</div><div style="font-size:11px;color:var(--muted);">₹27,990 · Match 98%</div></div>
+              <span class="pill pill-t" style="font-size:10px;">Best match</span>
+            </div>
+            <div class="live-result-row">
+              <div style="width:36px;height:36px;background:var(--bg);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">❄️</div>
+              <div style="flex:1;"><div style="font-size:12px;font-weight:500;">LG 308L Side-by-Side Refrigerator</div><div style="font-size:11px;color:var(--muted);">₹44,990 · Match 91%</div></div>
+              <span class="pill pill-g" style="font-size:10px;">Premium</span>
+            </div>
+            <div class="live-result-row">
+              <div style="width:36px;height:36px;background:var(--bg);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">🌡</div>
+              <div style="flex:1;"><div style="font-size:12px;font-weight:500;">LG 190L Single Door Direct Cool Fridge</div><div style="font-size:11px;color:var(--muted);">₹14,990 · Match 84%</div></div>
+              <span class="pill pill-a" style="font-size:10px;">Budget</span>
+            </div>
+          </div>
+          <button class="btn btn-primary" style="font-size:14px;padding:12px 32px;" onclick="goApp()">Open Dashboard →</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer nav -->
+  <div class="ob-footer">
+    <button class="btn btn-secondary" id="ob-back-btn" onclick="obBack()" style="visibility:hidden;">← Back</button>
+    <div style="font-size:12px;color:var(--hint);">You can change all settings later from the dashboard</div>
+    <button class="btn btn-primary" id="ob-next-btn" onclick="obNext()">Next →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCREEN 3: APP SHELL
+══════════════════════════════════════════════════════════════ -->
+<div id="screen-app" class="screen">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="logo">
+      <div class="logo-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
+      <span class="logo-name">nexora</span>
+    </div>
+    <nav>
+      <div class="nav-section">OVERVIEW</div>
+      <button class="nav-btn active" id="nav-dashboard" onclick="switchView('dashboard')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        Dashboard
+      </button>
+      <div class="nav-section">SEARCH</div>
+      <button class="nav-btn" id="nav-search" onclick="switchView('search')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        Search & Discovery
+      </button>
+      <button class="nav-btn" id="nav-features" onclick="switchView('features')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2l2 7h7l-5.6 4.1 2.1 6.9L12 16l-5.5 4 2.1-6.9L3 9h7z"/></svg>
+        Features
+      </button>
+      <button class="nav-btn" id="nav-copilot" onclick="switchView('copilot')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3 14 9 20 12 14 15 12 21 10 15 4 12 10 9z"/></svg>
+        AI Copilot
+      </button>
+      <div class="nav-section">DATA & INSIGHTS</div>
+      <button class="nav-btn" id="nav-connect" onclick="switchView('connect')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><path d="M11 18H8a2 2 0 0 1-2-2V9"/></svg>
+        Data Sources
+      </button>
+      <button class="nav-btn" id="nav-analytics" onclick="switchView('analytics')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="m7 16 4-4 4 4 4-4"/></svg>
+        Analytics
+      </button>
+      <button class="nav-btn" id="nav-debug" onclick="switchView('debug')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 8v4l2 2"/></svg>
+        Debug & Trace
+      </button>
+      <button class="nav-btn" id="nav-impact" onclick="switchView('impact')" style="background:linear-gradient(90deg,var(--tl) 0%,transparent 100%);color:var(--td);font-weight:500;">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        Impact
+      </button>
+      <div class="nav-section">PLATFORM</div>
+      <button class="nav-btn" id="nav-api" onclick="switchView('api')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        API & Embed
+      </button>
+      <button class="nav-btn" id="nav-team" onclick="switchView('team')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Team & Roles
+      </button>
+      <button class="nav-btn" id="nav-settings" onclick="switchView('settings')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Settings
+      </button>
+    </nav>
+    <div class="sidebar-user">
+      <div class="avatar">K</div>
+      <div>
+        <div style="font-size:12px;font-weight:500;">Karthik</div>
+        <div style="font-size:11px;color:var(--muted);">Owner</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-title" id="topbar-title">Dashboard</div>
+        <span class="badge-eval">Evaluation mode</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:9px;">
+        <span style="font-size:12px;color:var(--muted);">LG Electronics India</span>
+        <button class="btn btn-primary btn-sm" onclick="alert('In production: initiates Go Live flow')">Go live →</button>
+        <div class="avatar" style="cursor:pointer;">K</div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- ───────────────────────────────── DASHBOARD ── -->
+      <div id="view-dashboard" class="view active">
+        <div class="grid-4">
+          <div class="metric-card"><div class="metric-label">Searches today</div><div class="metric-val">1,247</div><div class="metric-delta">↑ +12% vs yesterday</div></div>
+          <div class="metric-card"><div class="metric-label">Click-through rate</div><div class="metric-val">34.2%</div><div class="metric-delta">↑ +3.1 pts</div></div>
+          <div class="metric-card"><div class="metric-label">AI-assisted conversions</div><div class="metric-val">18.7%</div><div class="metric-delta">↑ +6.4 pts</div></div>
+          <div class="metric-card"><div class="metric-label">Revenue influenced</div><div class="metric-val">₹24.6L</div><div class="metric-delta">↑ +9% vs yesterday</div></div>
+        </div>
+        <div class="grid-2 mb-14">
+          <div class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;">
+              <div class="section-title" style="margin:0;">Live agent activity</div>
+              <div style="display:flex;align-items:center;gap:5px;"><div style="width:7px;height:7px;border-radius:50%;background:var(--t);animation:pulse 2s infinite;"></div><span style="font-size:11px;color:var(--muted);">Live</span></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="feed-item"><div class="feed-dot" style="background:var(--t);"></div><div style="flex:1;"><div style="display:flex;gap:7px;margin-bottom:2px;"><span style="font-size:12px;font-weight:500;">Intent classified</span><span style="font-size:11px;color:var(--muted);">2m ago</span></div><div style="font-size:12px;color:var(--muted);">"LG refrigerator double door" → Appliances › Refrigerator › Double Door</div></div></div>
+              <div class="feed-item"><div class="feed-dot" style="background:var(--t);"></div><div style="flex:1;"><div style="display:flex;gap:7px;margin-bottom:2px;"><span style="font-size:12px;font-weight:500;">Recommendation surfaced</span><span style="font-size:11px;color:var(--muted);">5m ago</span></div><div style="font-size:12px;color:var(--muted);">3 cross-sell items for "LG washing machine 7kg"</div></div></div>
+              <div class="feed-item"><div class="feed-dot" style="background:var(--a);"></div><div style="flex:1;"><div style="display:flex;gap:7px;margin-bottom:2px;"><span style="font-size:12px;font-weight:500;">Inventory alert</span><span style="font-size:11px;color:var(--muted);">11m ago</span></div><div style="font-size:12px;color:var(--muted);">LG OLED TV 65" — stock below reorder threshold (8 units)</div></div></div>
+              <div class="feed-item"><div class="feed-dot" style="background:var(--b);"></div><div style="flex:1;"><div style="display:flex;gap:7px;margin-bottom:2px;"><span style="font-size:12px;font-weight:500;">Zero-result gap</span><span style="font-size:11px;color:var(--muted);">18m ago</span></div><div style="font-size:12px;color:var(--muted);">"LG soundbar with HDMI ARC" — 23 searches, 0 results. Add to catalog?</div></div></div>
+              <div class="feed-item"><div class="feed-dot" style="background:var(--t);"></div><div style="flex:1;"><div style="display:flex;gap:7px;margin-bottom:2px;"><span style="font-size:12px;font-weight:500;">Synonym auto-detected</span><span style="font-size:11px;color:var(--muted);">34m ago</span></div><div style="font-size:12px;color:var(--muted);">"fridge" mapped to "refrigerator" — 144 sessions improved</div></div></div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="card">
+              <div class="section-title">Top search intents</div>
+              <div style="margin-bottom:9px;"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span style="color:var(--muted);">Refrigerators</span><span style="font-weight:500;">78%</span></div><div class="bar-wrap"><div class="bar-fill" style="width:78%;"></div></div></div>
+              <div style="margin-bottom:9px;"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span style="color:var(--muted);">Washing machines</span><span style="font-weight:500;">64%</span></div><div class="bar-wrap"><div class="bar-fill" style="width:64%;"></div></div></div>
+              <div style="margin-bottom:9px;"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span style="color:var(--muted);">TVs & displays</span><span style="font-weight:500;">51%</span></div><div class="bar-wrap"><div class="bar-fill" style="width:51%;"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span style="color:var(--muted);">Air conditioners</span><span style="font-weight:500;">38%</span></div><div class="bar-wrap"><div class="bar-fill" style="width:38%;"></div></div></div>
+            </div>
+            <div style="background:var(--tl);border:1px solid var(--t2);border-radius:var(--radius-lg);padding:14px;">
+              <div style="font-size:12px;font-weight:500;color:var(--td);margin-bottom:5px;">Copilot suggestion</div>
+              <div style="font-size:12px;color:#085041;line-height:1.5;margin-bottom:10px;">"AC + Inverter" queries have 29% lower CTR. Boost inverter AC visibility for summer?</div>
+              <button class="btn btn-sm btn-primary" onclick="switchView('copilot');prefillCopilot('Boost inverter AC visibility for the summer season')">Review in Copilot →</button>
+            </div>
+            <div class="card-sm">
+              <div class="section-title">Recent copilot changes</div>
+              <div style="font-size:12px;color:var(--muted);padding:4px 0;border-bottom:1px solid var(--border);">↑ Refrigerators boosted 1.3× · <span style="color:var(--t);">CTR +4.2%</span></div>
+              <div style="font-size:12px;color:var(--muted);padding:4px 0;border-bottom:1px solid var(--border);">Synonym: "fridge" = "refrigerator" applied</div>
+              <div style="font-size:12px;color:var(--muted);padding:4px 0;">Zero-result fallback enabled for ACs</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ────────────────────────────── SEARCH VIEW ── -->
+      <div id="view-search" class="view">
+        <div style="position:relative;margin-bottom:10px;">
+          <div class="search-wrap" style="margin:0;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--t)" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input class="search-input" id="main-search" type="text" value="LG washing machine front load" oninput="toggleTypeahead(this.value)" onfocus="toggleTypeahead(this.value)" onblur="setTimeout(()=>hideTypeahead(),200)"/>
+          </div>
+          <div id="typeahead-drop" class="typeahead-drop hidden">
+            <div class="typeahead-item" onclick="setSearch('LG washing machine front load 7kg')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>LG washing machine front load 7kg</div>
+            <div class="typeahead-item" onclick="setSearch('LG washing machine front load 8kg inverter')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>LG washing machine front load 8kg inverter</div>
+            <div class="typeahead-item" onclick="setSearch('LG washing machine best price')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--t)" stroke-width="2" stroke-linecap="round"><path d="M13 17h8m0 0V9m0 8-8-8-4 4-6-6"/></svg><span style="color:var(--t);">Trending:</span>&nbsp;LG washing machine best price</div>
+            <div class="typeahead-item" onclick="setSearch('LG washing machine under 30000')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>LG washing machine under 30000</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+            <span style="font-size:12px;color:var(--muted);">Understood as:</span>
+            <span class="pill pill-t" style="font-weight:500;">Appliances</span>
+            <span class="pill pill-t">Washing Machine › Front Load</span>
+            <span class="pill pill-b">AI intent: laundry upgrade</span>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="switchView('debug')">Test in Debug →</button>
+        </div>
+        <div style="display:grid;grid-template-columns:148px 1fr;gap:14px;">
+          <div class="card-sm">
+            <div class="section-title">Filters</div>
+            <div style="margin-bottom:13px;">
+              <span class="facet-label">CAPACITY</span>
+              <label style="display:flex;align-items:center;gap:6px;font-size:12px;margin-bottom:5px;cursor:pointer;color:var(--muted);"><input type="checkbox" style="accent-color:var(--t);"/> 6 kg</label>
+              <label style="display:flex;align-items:center;gap:6px;font-size:12px;margin-bottom:5px;cursor:pointer;color:var(--muted);"><input type="checkbox" checked style="accent-color:var(--t);"/> 7 kg</label>
+              <label style="display:flex;align-items:center;gap:6px;font-size:12px;margin-bottom:5px;cursor:pointer;color:var(--muted);"><input type="checkbox" style="accent-color:var(--t);"/> 8 kg</label>
+              <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;color:var(--muted);"><input type="checkbox" style="accent-color:var(--t);"/> 10 kg+</label>
+            </div>
+            <div style="margin-bottom:13px;">
+              <span class="facet-label">PRICE</span>
+              <label style="display:flex;align-items:center;gap:6px;font-size:12px;margin-bottom:5px;cursor:pointer;color:var(--muted);"><input type="checkbox" style="accent-color:var(--t);"/> Under ₹20,000</label>
+              <label style="display:flex;align-items:center;gap:6px;font-size:12px;margin-bottom:5px;cursor:pointer;color:var(--muted);"><input type="checkbox" checked style="accent-color:var(--t);"/> ₹20k–35k</label>
+              <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;color:var(--muted);"><input type="checkbox" style="accent-color:var(--t);"/> ₹35k+</label>
+            </div>
+            <div>
+              <span class="facet-label">FEATURES</span>
+              <label style="display:flex;align-items:center;gap:6px;font-size:12px;margin-bottom:5px;cursor:pointer;color:var(--muted);"><input type="checkbox" checked style="accent-color:var(--t);"/> Inverter motor</label>
+              <label style="display:flex;align-items:center;gap:6px;font-size:12px;margin-bottom:5px;cursor:pointer;color:var(--muted);"><input type="checkbox" style="accent-color:var(--t);"/> Steam wash</label>
+              <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;color:var(--muted);"><input type="checkbox" style="accent-color:var(--t);"/> WiFi / ThinQ</label>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">8 results · sorted by AI relevance</div>
+            <div class="grid-3">
+              <div class="product-card"><div class="product-img">🫧</div><span class="pill pill-a" style="font-size:10px;padding:2px 7px;margin-bottom:5px;display:inline-block;">Best value</span><div class="product-name">LG FHM1207SDM 7kg Front Load</div><div class="product-price">₹24,990</div><div class="product-match">Match 98% · Inverter motor</div></div>
+              <div class="product-card"><div class="product-img">🫧</div><span class="pill pill-t" style="font-size:10px;padding:2px 7px;margin-bottom:5px;display:inline-block;">Popular</span><div class="product-name">LG FHT1065SNL 6.5kg Inverter</div><div class="product-price">₹27,490</div><div class="product-match">Match 94% · Steam+AI DD</div></div>
+              <div class="product-card"><div class="product-img">🫧</div><span class="pill pill-b" style="font-size:10px;padding:2px 7px;margin-bottom:5px;display:inline-block;">Smart</span><div class="product-name">LG F4V5RYP2T 8kg ThinQ WiFi</div><div class="product-price">₹39,990</div><div class="product-match">Match 89% · ThinQ enabled</div></div>
+              <div class="product-card"><div class="product-img">🫧</div><div style="margin-bottom:5px;">&nbsp;</div><div class="product-name">LG FHM1207SGR 7kg Silver</div><div class="product-price">₹23,490</div><div class="product-match">Match 85%</div></div>
+              <div class="product-card"><div class="product-img">🫧</div><div style="margin-bottom:5px;">&nbsp;</div><div class="product-name">LG FHT1006SNL 6kg Entry</div><div class="product-price">₹18,990</div><div class="product-match">Match 80%</div></div>
+              <div class="product-card"><div class="product-img">🫧</div><div style="margin-bottom:5px;">&nbsp;</div><div class="product-name">LG F4V7EWP2T 9kg Premium</div><div class="product-price">₹49,990</div><div class="product-match">Match 74%</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─────────────────────────────── ANALYTICS ── -->
+      <div id="view-analytics" class="view">
+        <!-- Traffic -->
+        <div class="grid-2-eq mb-14">
+          <div class="card">
+            <div class="section-title">Search volume — last 7 days</div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:14px;">8,640 total · <span style="color:var(--t);">↑ +14%</span> vs last week</div>
+            <div class="bar-chart">
+              <div class="bar-col"><div class="bar-col-fill" style="height:40%;opacity:.55;"></div><div style="font-size:10px;color:var(--muted);">Mon</div></div>
+              <div class="bar-col"><div class="bar-col-fill" style="height:58%;opacity:.6;"></div><div style="font-size:10px;color:var(--muted);">Tue</div></div>
+              <div class="bar-col"><div class="bar-col-fill" style="height:48%;opacity:.6;"></div><div style="font-size:10px;color:var(--muted);">Wed</div></div>
+              <div class="bar-col"><div class="bar-col-fill" style="height:77%;opacity:.7;"></div><div style="font-size:10px;color:var(--muted);">Thu</div></div>
+              <div class="bar-col"><div class="bar-col-fill" style="height:65%;opacity:.7;"></div><div style="font-size:10px;color:var(--muted);">Fri</div></div>
+              <div class="bar-col"><div class="bar-col-fill" style="height:100%;"></div><div style="font-size:10px;color:var(--muted);">Sat</div></div>
+              <div class="bar-col"><div class="bar-col-fill" style="height:88%;opacity:.8;"></div><div style="font-size:10px;color:var(--muted);">Sun</div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="section-title">Traffic by source</div>
+            <div style="margin-bottom:10px;">
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span style="color:var(--muted);">JS Widget (storefront)</span><span>62% · 5,357</span></div>
+              <div class="bar-wrap"><div class="bar-fill" style="width:62%;"></div></div>
+            </div>
+            <div style="margin-bottom:10px;">
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span style="color:var(--muted);">REST API</span><span>29% · 2,506</span></div>
+              <div class="bar-wrap"><div class="bar-fill bar-fill-b" style="width:29%;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span style="color:var(--muted);">Dashboard / Test</span><span>9% · 777</span></div>
+              <div class="bar-wrap"><div class="bar-fill bar-fill-a" style="width:9%;"></div></div>
+            </div>
+            <div class="divider"></div>
+            <div class="grid-3">
+              <div style="text-align:center;"><div style="font-size:14px;font-weight:500;font-family:var(--display);">4.2%</div><div style="font-size:10px;color:var(--muted);">Zero-result rate</div></div>
+              <div style="text-align:center;"><div style="font-size:14px;font-weight:500;font-family:var(--display);">2.3</div><div style="font-size:10px;color:var(--muted);">Avg click position</div></div>
+              <div style="text-align:center;"><div style="font-size:14px;font-weight:500;font-family:var(--display);">96%</div><div style="font-size:10px;color:var(--muted);">Query accuracy</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Conversion funnel -->
+        <div class="grid-2 mb-14">
+          <div class="card">
+            <div class="section-title">Conversion funnel</div>
+            <div style="margin-bottom:11px;"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span style="color:var(--muted);">Search</span><span style="font-weight:500;">8,640</span></div><div class="bar-wrap"><div class="bar-fill" style="width:100%;"></div></div></div>
+            <div style="margin-bottom:11px;"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span style="color:var(--muted);">Click result</span><span style="font-weight:500;">2,955</span></div><div class="bar-wrap"><div class="bar-fill" style="width:34%;"></div></div></div>
+            <div style="margin-bottom:11px;"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span style="color:var(--muted);">Add to cart</span><span style="font-weight:500;">1,641</span></div><div class="bar-wrap"><div class="bar-fill" style="width:19%;"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span style="color:var(--muted);">Purchased</span><span style="font-weight:500;">864</span></div><div class="bar-wrap"><div class="bar-fill" style="width:10%;"></div></div></div>
+          </div>
+          <div class="card">
+            <div class="section-title">Trending queries</div>
+            <table class="tbl">
+              <tr><th>Query</th><th>Vol.</th><th>Trend</th><th>Action</th></tr>
+              <tr><td>LG refrigerator 260L</td><td style="color:var(--muted);">412</td><td style="color:var(--t);">↑ 34%</td><td><button class="btn btn-xs btn-ghost" onclick="prefillCopilot('Boost LG 260L refrigerator visibility');switchView(\'copilot\')">Boost</button></td></tr>
+              <tr><td>washing machine inverter</td><td style="color:var(--muted);">287</td><td style="color:var(--t);">↑ 21%</td><td><button class="btn btn-xs btn-ghost" onclick="prefillCopilot('Promote inverter washing machines');switchView(\'copilot\')">Boost</button></td></tr>
+              <tr><td>LG TV OLED 55 inch</td><td style="color:var(--muted);">244</td><td style="color:var(--a);">→ 2%</td><td><button class="btn btn-xs btn-ghost">View</button></td></tr>
+              <tr><td>LG soundbar HDMI ARC</td><td style="color:var(--muted);">198</td><td style="color:var(--r);">⚠ 0 results</td><td><button class="btn btn-xs btn-danger" onclick="switchView('copilot');prefillCopilot('Handle zero-result gap: LG soundbar HDMI ARC — suggest similar products')">Fix</button></td></tr>
+              <tr><td>AC 1.5 ton inverter</td><td style="color:var(--muted);">176</td><td style="color:var(--t);">↑ 44%</td><td><button class="btn btn-xs btn-ghost" onclick="prefillCopilot('Boost AC 1.5 ton inverter category for summer');switchView(\'copilot\')">Boost</button></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- LLM Token Usage -->
+        <div class="card mb-14">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+            <div class="section-title" style="margin:0;">LLM token usage — April 2026</div>
+            <span class="pill pill-t">Evaluation: free</span>
+          </div>
+          <div class="grid-4 mb-12">
+            <div class="metric-card"><div class="metric-label">Tokens used</div><div class="metric-val" style="font-size:18px;">1.24M</div><div style="font-size:11px;color:var(--muted);">of 5M free tier</div></div>
+            <div class="metric-card"><div class="metric-label">Paid equivalent</div><div class="metric-val" style="font-size:18px;">$3.72</div><div style="font-size:11px;color:var(--t);">Free during evaluation</div></div>
+            <div class="metric-card"><div class="metric-label">Avg per query</div><div class="metric-val" style="font-size:18px;">487</div><div style="font-size:11px;color:var(--muted);">tokens / search</div></div>
+            <div class="metric-card"><div class="metric-label">Days remaining</div><div class="metric-val" style="font-size:18px;">25</div><div style="font-size:11px;color:var(--muted);">in billing cycle</div></div>
+          </div>
+          <div class="bar-wrap" style="height:8px;margin-bottom:8px;"><div class="bar-fill" style="width:24.8%;height:8px;"></div></div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:16px;">1.24M / 5M tokens used (24.8%)</div>
+          <div style="font-size:13px;font-weight:500;margin-bottom:10px;">Usage breakdown</div>
+          <div style="margin-bottom:8px;"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span style="color:var(--muted);">Query parsing & intent classification</span><span>42% · 521K tokens</span></div><div class="bar-wrap"><div class="bar-fill" style="width:42%;"></div></div></div>
+          <div style="margin-bottom:8px;"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span style="color:var(--muted);">Reranking</span><span>31% · 384K tokens</span></div><div class="bar-wrap"><div class="bar-fill bar-fill-b" style="width:31%;"></div></div></div>
+          <div style="margin-bottom:8px;"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span style="color:var(--muted);">Copilot responses</span><span>18% · 223K tokens</span></div><div class="bar-wrap"><div class="bar-fill bar-fill-a" style="width:18%;"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span style="color:var(--muted);">Recommendations</span><span>9% · 112K tokens</span></div><div class="bar-wrap"><div class="bar-fill bar-fill-r" style="width:9%;"></div></div></div>
+        </div>
+
+        <!-- Change impact -->
+        <div class="card">
+          <div class="section-title">Copilot change impact</div>
+          <table class="tbl">
+            <tr><th>Change</th><th>Date</th><th>SKUs affected</th><th>CTR delta</th><th>Status</th></tr>
+            <tr><td>Boosted Refrigerators 1.3×</td><td style="color:var(--muted);">Apr 3</td><td style="color:var(--muted);">234</td><td style="color:var(--t);">↑ +4.2%</td><td><span class="pill pill-t" style="font-size:10px;">Applied</span></td></tr>
+            <tr><td>Synonym: fridge = refrigerator</td><td style="color:var(--muted);">Apr 2</td><td style="color:var(--muted);">All</td><td style="color:var(--t);">↑ +1.8%</td><td><span class="pill pill-t" style="font-size:10px;">Applied</span></td></tr>
+            <tr><td>Zero-result fallback for ACs</td><td style="color:var(--muted);">Apr 1</td><td style="color:var(--muted);">89</td><td style="color:var(--t);">↑ +2.1%</td><td><span class="pill pill-t" style="font-size:10px;">Applied</span></td></tr>
+            <tr><td>Suppress discontinued models</td><td style="color:var(--muted);">Mar 30</td><td style="color:var(--muted);">12</td><td style="color:var(--muted);">n/a</td><td><span class="pill pill-a" style="font-size:10px;">Monitoring</span></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- ──────────────────────────────── COPILOT ── -->
+      <div id="view-copilot" class="view">
+        <div class="grid-cp">
+          <div class="cp-panel">
+            <div class="cp-header">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--t)" stroke-width="1.8" stroke-linecap="round"><path d="M12 3 14 9 20 12 14 15 12 21 10 15 4 12 10 9z"/></svg>
+                <span style="font-size:13px;font-weight:500;">AI Copilot</span>
+                <span class="pill pill-t" style="font-size:10px;">GPT-4o</span>
+              </div>
+              <div style="font-size:11px;color:var(--muted);margin-top:3px;">Tune your retail AI with natural language · Type <kbd style="background:var(--bg);border:1px solid var(--border);border-radius:3px;padding:1px 5px;font-size:10px;">/</kbd> for commands</div>
+            </div>
+            <div class="cp-body" id="cp-messages">
+              <div class="chat-msg">
+                <div class="chat-avatar" style="background:var(--tl);color:var(--t);"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--t)" stroke-width="1.8" stroke-linecap="round"><path d="M12 3 14 9 20 12 14 15 12 21 10 15 4 12 10 9z"/></svg></div>
+                <div class="chat-bubble ai">Hello! I've analysed this week's data for LG Electronics India. Here's what I see:<br><br>
+                • "LG soundbar HDMI ARC" — 198 searches, zero results. Adding a fallback will recover those sessions.<br>
+                • Inverter AC queries are up 44% ahead of summer — good time to boost visibility.<br>
+                • "Fridge" → "Refrigerator" synonym is already working (+144 sessions improved).<br><br>
+                What would you like to do first?</div>
+              </div>
+            </div>
+            <div class="cp-footer">
+              <div class="cp-suggestions" id="cp-sug-row">
+                <button class="cp-sug" onclick="sendCopilot('Boost inverter AC visibility for summer')">Boost inverter ACs for summer</button>
+                <button class="cp-sug" onclick="sendCopilot('Fix zero-result gap for LG soundbar HDMI ARC')">Fix soundbar zero-results</button>
+                <button class="cp-sug" onclick="sendCopilot('Show me top conversion opportunities this week')">Top conversion opportunities</button>
+              </div>
+              <div class="cp-input-row">
+                <input class="cp-input" id="cp-input" type="text" placeholder="Ask Copilot or type / for commands…" onkeydown="if(event.key==='Enter')sendCopilotFromInput()"/>
+                <button class="cp-send" onclick="sendCopilotFromInput()">↑</button>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="card-sm">
+              <div class="section-title">Active adjustments</div>
+              <div class="adj-row"><span style="color:var(--muted);">Refrigerators boost</span><span style="font-weight:500;color:var(--t);">1.3×</span></div>
+              <div class="adj-row"><span style="color:var(--muted);">Budget sensitivity</span><span style="font-weight:500;color:var(--a);">High</span></div>
+              <div class="adj-row"><span style="color:var(--muted);">Cross-sell mode</span><span style="font-weight:500;color:var(--b);">Medium</span></div>
+              <div class="adj-row" style="border:none;"><span style="color:var(--muted);">Zero-result fallback</span><span style="font-weight:500;color:var(--t);">On</span></div>
+            </div>
+            <div class="card-sm">
+              <div class="section-title">Suggested actions</div>
+              <div class="suggest-row"><span style="color:var(--muted);line-height:1.4;">Boost inverter AC for summer</span><button class="btn btn-xs btn-ghost" onclick="sendCopilot('Boost inverter AC visibility for the summer season')">Apply</button></div>
+              <div class="suggest-row"><span style="color:var(--muted);line-height:1.4;">Fix soundbar zero-result gap</span><button class="btn btn-xs btn-ghost" onclick="sendCopilot('Handle zero results for LG soundbar HDMI ARC')">Apply</button></div>
+              <div class="suggest-row" style="border:none;"><span style="color:var(--muted);line-height:1.4;">Suppress discontinued SKUs</span><button class="btn btn-xs btn-ghost" onclick="sendCopilot('Suppress all discontinued product SKUs from search results')">Apply</button></div>
+            </div>
+            <div class="card-sm">
+              <div class="section-title">Recommendation reasoning</div>
+              <div style="font-size:11px;color:var(--muted);line-height:1.7;">Purchase history <strong>40%</strong> · Search context <strong>35%</strong> · Seasonal signals <strong>25%</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ──────────────────────────── DATA SOURCES ── -->
+      <div id="view-connect" class="view">
+        <div style="font-size:13px;color:var(--muted);margin-bottom:16px;">Connect your source systems. Nexora auto-discovers schemas, maps fields, and builds your search index — no engineering needed.</div>
+        <div class="grid-3 mb-14">
+          <div class="source-card connected">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;"><div style="font-size:13px;font-weight:500;">Shopify</div><span class="pill pill-t" style="font-size:10px;">connected</span></div>
+            <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">Last sync 4 min ago · 4,200 products indexed</div>
+            <div style="display:flex;gap:6px;"><button class="btn btn-xs btn-ghost">Sync now</button><button class="btn btn-xs btn-secondary">Settings</button></div>
+          </div>
+          <div class="source-card connected">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;"><div style="font-size:13px;font-weight:500;">Google Merchant</div><span class="pill pill-t" style="font-size:10px;">connected</span></div>
+            <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">Last sync 12 min ago · Feed healthy</div>
+            <div style="display:flex;gap:6px;"><button class="btn btn-xs btn-ghost">View feed</button><button class="btn btn-xs btn-secondary">Settings</button></div>
+          </div>
+          <div class="source-card pending">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;"><div style="font-size:13px;font-weight:500;">SAP ERP</div><span class="pill pill-a" style="font-size:10px;">indexing…</span></div>
+            <div style="font-size:11px;color:var(--muted);margin-bottom:6px;">Schema auto-mapping in progress…</div>
+            <div class="bar-wrap"><div class="bar-fill bar-fill-a" style="width:67%;"></div></div>
+            <div style="font-size:10px;color:var(--muted);margin-top:4px;">67% complete</div>
+          </div>
+          <div class="source-card idle">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;"><div style="font-size:13px;font-weight:500;">BigQuery</div><span class="pill pill-g" style="font-size:10px;">idle</span></div>
+            <div style="font-size:11px;color:var(--muted);margin-bottom:9px;">Connect your analytics data warehouse</div>
+            <button class="btn btn-xs btn-ghost">+ Connect</button>
+          </div>
+          <div class="source-card idle">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;"><div style="font-size:13px;font-weight:500;">CSV / Excel</div><span class="pill pill-g" style="font-size:10px;">idle</span></div>
+            <div style="font-size:11px;color:var(--muted);margin-bottom:9px;">Manual upload or scheduled S3 bucket sync</div>
+            <button class="btn btn-xs btn-ghost">+ Upload</button>
+          </div>
+          <div class="source-card idle">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;"><div style="font-size:13px;font-weight:500;">REST API / Webhook</div><span class="pill pill-g" style="font-size:10px;">idle</span></div>
+            <div style="font-size:11px;color:var(--muted);margin-bottom:9px;">Push catalog updates via our Catalog API</div>
+            <button class="btn btn-xs btn-ghost">+ Configure</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="section-title">Ingestion health</div>
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;">
+            <div class="health-card"><div class="metric-label">Products indexed</div><div style="font-size:18px;font-weight:500;font-family:var(--display);">4,200</div></div>
+            <div class="health-card"><div class="metric-label">Index freshness</div><div style="font-size:18px;font-weight:500;font-family:var(--display);">4 min</div></div>
+            <div class="health-card"><div class="metric-label">Fields mapped</div><div style="font-size:18px;font-weight:500;font-family:var(--display);">94%</div></div>
+            <div class="health-card"><div class="metric-label">Data quality</div><div style="font-size:18px;font-weight:500;font-family:var(--display);">97/100</div></div>
+            <div class="health-card"><div class="metric-label">Active sources</div><div style="font-size:18px;font-weight:500;font-family:var(--display);">2/3</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─────────────────────────────── FEATURES ── -->
+      <div id="view-features" class="view">
+        <div style="font-size:13px;color:var(--muted);margin-bottom:16px;">Enable and configure search features. Changes take effect immediately. Use Copilot for advanced tuning.</div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:24px;" id="features-list">
+          <!-- Rendered by JS -->
+        </div>
+        <div class="card">
+          <div class="section-title">Feature flags (A/B testing)</div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Experimental features. Enable to A/B test with a subset of traffic before full rollout.</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:var(--bg);border-radius:8px;">
+              <div><div style="font-size:12px;font-weight:500;">Multimodal visual search</div><div style="font-size:11px;color:var(--muted);">Search by image. Beta — fashion/home categories.</div></div>
+              <div style="display:flex;align-items:center;gap:10px;"><span class="pill pill-a" style="font-size:10px;">Beta</span><label class="toggle-wrap"><input type="checkbox"/><div class="toggle-track"></div></label></div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:var(--bg);border-radius:8px;">
+              <div><div style="font-size:12px;font-weight:500;">Conversational follow-up</div><div style="font-size:11px;color:var(--muted);">Multi-turn chat: "Show me something cheaper" after a search.</div></div>
+              <div style="display:flex;align-items:center;gap:10px;"><span class="pill pill-b" style="font-size:10px;">Alpha</span><label class="toggle-wrap"><input type="checkbox"/><div class="toggle-track"></div></label></div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:var(--bg);border-radius:8px;">
+              <div><div style="font-size:12px;font-weight:500;">Arabic RTL widget</div><div style="font-size:11px;color:var(--muted);">Right-to-left layout for Middle East storefronts.</div></div>
+              <div style="display:flex;align-items:center;gap:10px;"><span class="pill pill-a" style="font-size:10px;">Beta</span><label class="toggle-wrap"><input type="checkbox"/><div class="toggle-track"></div></label></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─────────────────────────────────── IMPACT ── -->
+      <div id="view-impact" class="view">
+
+        <!-- Hero: revenue recovery -->
+        <div style="background:linear-gradient(135deg,#0F6E56 0%,#1D9E75 100%);border-radius:var(--radius-lg);padding:24px 28px;margin-bottom:14px;color:white;position:relative;overflow:hidden;">
+          <div style="position:absolute;right:-20px;top:-20px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.06);"></div>
+          <div style="position:absolute;right:40px;bottom:-30px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.04);"></div>
+          <div style="font-size:12px;letter-spacing:.6px;opacity:.7;margin-bottom:8px;">NEXORA VALUE THIS MONTH</div>
+          <div style="font-family:var(--display);font-size:36px;font-weight:600;margin-bottom:4px;">₹2.14L recovered</div>
+          <div style="font-size:13px;opacity:.8;margin-bottom:20px;">Revenue that would have been lost to poor search — now captured.</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+            <div style="background:rgba(255,255,255,.12);border-radius:10px;padding:12px;">
+              <div style="font-size:11px;opacity:.7;margin-bottom:4px;">Zero-result sessions saved</div>
+              <div style="font-family:var(--display);font-size:20px;font-weight:600;">1,847</div>
+              <div style="font-size:11px;opacity:.65;">avg ₹1,160 order value</div>
+            </div>
+            <div style="background:rgba(255,255,255,.12);border-radius:10px;padding:12px;">
+              <div style="font-size:11px;opacity:.7;margin-bottom:4px;">Intent-matched conversions</div>
+              <div style="font-family:var(--display);font-size:20px;font-weight:600;">864</div>
+              <div style="font-size:11px;opacity:.65;">would have missed with keywords</div>
+            </div>
+            <div style="background:rgba(255,255,255,.12);border-radius:10px;padding:12px;">
+              <div style="font-size:11px;opacity:.7;margin-bottom:4px;">Cross-sell revenue added</div>
+              <div style="font-family:var(--display);font-size:20px;font-weight:600;">₹38,400</div>
+              <div style="font-size:11px;opacity:.65;">via AI recommendations</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Before vs After comparison -->
+        <div class="card mb-14">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+            <div class="section-title" style="margin:0;">Before Nexora vs Now — same query</div>
+            <span style="font-size:12px;color:var(--muted);">Query: "energy efficient washing machine"</span>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:16px;">This is what your customers saw on your old keyword search vs what they see now.</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <!-- Before -->
+            <div style="border:1px solid #f5c6c6;border-radius:var(--radius);padding:14px;">
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:12px;">
+                <span style="font-size:11px;font-weight:500;background:var(--rl);color:var(--r);padding:3px 9px;border-radius:999px;">Before — Keyword search</span>
+              </div>
+              <div style="font-size:11px;color:var(--r);margin-bottom:10px;">0 results found for "energy efficient washing machine"</div>
+              <div style="background:#fff5f5;border-radius:8px;padding:12px;text-align:center;color:#c04040;font-size:12px;line-height:1.7;">
+                ❌ No products matched<br>
+                <span style="font-size:11px;color:var(--muted);">Customer left without buying.<br>You never knew this query happened.</span>
+              </div>
+              <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;">
+                <span style="font-size:10px;background:#fff5f5;color:var(--r);padding:2px 7px;border-radius:4px;">Intent not understood</span>
+                <span style="font-size:10px;background:#fff5f5;color:var(--r);padding:2px 7px;border-radius:4px;">No fallback</span>
+                <span style="font-size:10px;background:#fff5f5;color:var(--r);padding:2px 7px;border-radius:4px;">Session abandoned</span>
+              </div>
+            </div>
+            <!-- After -->
+            <div style="border:1px solid var(--t2);border-radius:var(--radius);padding:14px;">
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:12px;">
+                <span style="font-size:11px;font-weight:500;background:var(--tl);color:var(--td);padding:3px 9px;border-radius:999px;">Now — Nexora semantic</span>
+              </div>
+              <div style="font-size:11px;color:var(--t);margin-bottom:10px;">6 results · Intent: energy efficiency + appliance upgrade</div>
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <div style="background:var(--bg);border-radius:6px;padding:8px;display:flex;align-items:center;gap:8px;">
+                  <span style="font-size:16px;">🫧</span>
+                  <div style="flex:1;"><div style="font-size:11px;font-weight:500;">LG FHM1207SDM · 5-Star Inverter</div><div style="font-size:10px;color:var(--muted);">₹24,990 · Match 97%</div></div>
+                  <span style="font-size:10px;background:var(--tl);color:var(--td);padding:2px 6px;border-radius:4px;">Top pick</span>
+                </div>
+                <div style="background:var(--bg);border-radius:6px;padding:8px;display:flex;align-items:center;gap:8px;">
+                  <span style="font-size:16px;">🫧</span>
+                  <div style="flex:1;"><div style="font-size:11px;font-weight:500;">LG FHT1065SNL · AI DD</div><div style="font-size:10px;color:var(--muted);">₹27,490 · Match 93%</div></div>
+                  <span style="font-size:10px;background:var(--bl);color:var(--bd);padding:2px 6px;border-radius:4px;">Smart</span>
+                </div>
+                <div style="font-size:10px;color:var(--muted);text-align:right;">+4 more results</div>
+              </div>
+              <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;">
+                <span style="font-size:10px;background:var(--tl);color:var(--td);padding:2px 7px;border-radius:4px;">Intent understood</span>
+                <span style="font-size:10px;background:var(--tl);color:var(--td);padding:2px 7px;border-radius:4px;">Semantic match</span>
+                <span style="font-size:10px;background:var(--tl);color:var(--td);padding:2px 7px;border-radius:4px;">Conversion possible</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Benchmark vs basic search -->
+        <div class="grid-2-eq mb-14">
+          <div class="card">
+            <div class="section-title">Nexora vs basic keyword search</div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:14px;">Your metrics this month compared to what they would have been without AI search.</div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;">
+                  <span>Zero-result rate</span>
+                  <div style="display:flex;gap:10px;font-weight:500;">
+                    <span style="color:var(--r);">Before: 31%</span>
+                    <span style="color:var(--t);">Now: 4.2%</span>
+                  </div>
+                </div>
+                <div style="display:flex;gap:4px;align-items:center;">
+                  <div style="flex:1;height:6px;background:#fdeaea;border-radius:3px;position:relative;">
+                    <div style="position:absolute;left:0;top:0;height:6px;width:31%;background:var(--r);border-radius:3px;opacity:.35;"></div>
+                    <div style="position:absolute;left:0;top:0;height:6px;width:4.2%;background:var(--t);border-radius:3px;"></div>
+                  </div>
+                  <span style="font-size:11px;color:var(--t);font-weight:500;flex-shrink:0;">↓ 86%</span>
+                </div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;">
+                  <span>Search → purchase rate</span>
+                  <div style="display:flex;gap:10px;font-weight:500;">
+                    <span style="color:var(--r);">Before: 8.2%</span>
+                    <span style="color:var(--t);">Now: 18.7%</span>
+                  </div>
+                </div>
+                <div style="display:flex;gap:4px;align-items:center;">
+                  <div style="flex:1;height:6px;background:var(--bg);border-radius:3px;position:relative;">
+                    <div style="position:absolute;left:0;top:0;height:6px;width:8.2%;background:var(--r);border-radius:3px;opacity:.45;"></div>
+                    <div style="position:absolute;left:0;top:0;height:6px;width:18.7%;background:var(--t);border-radius:3px;"></div>
+                  </div>
+                  <span style="font-size:11px;color:var(--t);font-weight:500;flex-shrink:0;">↑ 128%</span>
+                </div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;">
+                  <span>Click-through rate</span>
+                  <div style="display:flex;gap:10px;font-weight:500;">
+                    <span style="color:var(--r);">Before: 21%</span>
+                    <span style="color:var(--t);">Now: 34.2%</span>
+                  </div>
+                </div>
+                <div style="display:flex;gap:4px;align-items:center;">
+                  <div style="flex:1;height:6px;background:var(--bg);border-radius:3px;position:relative;">
+                    <div style="position:absolute;left:0;top:0;height:6px;width:21%;background:var(--r);border-radius:3px;opacity:.45;"></div>
+                    <div style="position:absolute;left:0;top:0;height:6px;width:34.2%;background:var(--t);border-radius:3px;"></div>
+                  </div>
+                  <span style="font-size:11px;color:var(--t);font-weight:500;flex-shrink:0;">↑ 63%</span>
+                </div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;">
+                  <span>Intent accuracy</span>
+                  <div style="display:flex;gap:10px;font-weight:500;">
+                    <span style="color:var(--r);">Before: 41%</span>
+                    <span style="color:var(--t);">Now: 96%</span>
+                  </div>
+                </div>
+                <div style="display:flex;gap:4px;align-items:center;">
+                  <div style="flex:1;height:6px;background:var(--bg);border-radius:3px;position:relative;">
+                    <div style="position:absolute;left:0;top:0;height:6px;width:41%;background:var(--r);border-radius:3px;opacity:.35;"></div>
+                    <div style="position:absolute;left:0;top:0;height:6px;width:96%;background:var(--t);border-radius:3px;"></div>
+                  </div>
+                  <span style="font-size:11px;color:var(--t);font-weight:500;flex-shrink:0;">↑ 134%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Intelligence unlocked -->
+          <div class="card">
+            <div class="section-title">Intelligence unlocked this month</div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:14px;">Signals and automations your catalog team now has — that didn't exist before.</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="background:var(--tl);border-radius:8px;padding:10px 12px;display:flex;align-items:center;gap:10px;">
+                <span style="font-size:18px;">🔗</span>
+                <div style="flex:1;"><div style="font-size:12px;font-weight:500;">24 synonym pairs auto-detected</div><div style="font-size:11px;color:var(--muted);">fridge=refrigerator, AC=air conditioner, TV=television…</div></div>
+                <span style="font-size:13px;font-weight:600;color:var(--t);">+144<br><span style="font-size:10px;font-weight:400;">sessions</span></span>
+              </div>
+              <div style="background:var(--bl);border-radius:8px;padding:10px 12px;display:flex;align-items:center;gap:10px;">
+                <span style="font-size:18px;">📦</span>
+                <div style="flex:1;"><div style="font-size:12px;font-weight:500;">7 demand gaps identified</div><div style="font-size:11px;color:var(--muted);">Unmet queries → potential ₹8.3L in uncaptured demand</div></div>
+                <span style="font-size:13px;font-weight:600;color:var(--bd);">₹8.3L<br><span style="font-size:10px;font-weight:400;">opportunity</span></span>
+              </div>
+              <div style="background:var(--al);border-radius:8px;padding:10px 12px;display:flex;align-items:center;gap:10px;">
+                <span style="font-size:18px;">✨</span>
+                <div style="flex:1;"><div style="font-size:12px;font-weight:500;">3 cross-sell patterns surfaced</div><div style="font-size:11px;color:var(--muted);">Washing machine → stand shelf → detergent bundle</div></div>
+                <span style="font-size:13px;font-weight:600;color:var(--ad);">2.1×<br><span style="font-size:10px;font-weight:400;">basket lift</span></span>
+              </div>
+              <div style="background:#f5f0ff;border-radius:8px;padding:10px 12px;display:flex;align-items:center;gap:10px;">
+                <span style="font-size:18px;">🎯</span>
+                <div style="flex:1;"><div style="font-size:12px;font-weight:500;">12 intent clusters mapped</div><div style="font-size:11px;color:var(--muted);">Gift finder, budget upgrade, seasonal, replacement, compare…</div></div>
+                <span style="font-size:13px;font-weight:600;color:#7c3aed;">Auto<br><span style="font-size:10px;font-weight:400;">no config</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Demand signals you'd have missed -->
+        <div class="card mb-14">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+            <div class="section-title" style="margin:0;">Demand signals — things you now know</div>
+            <span style="font-size:11px;color:var(--muted);">Every search is a signal. Before Nexora, these were invisible.</span>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:14px;">These are real queries your customers typed. Without Nexora you'd never see them.</div>
+          <table class="tbl">
+            <tr><th>What customers searched</th><th>Times this week</th><th>You had results?</th><th>Potential value</th><th>Action</th></tr>
+            <tr>
+              <td><strong>LG soundbar HDMI ARC</strong><div style="font-size:11px;color:var(--muted);">Specific product they know they want</div></td>
+              <td style="font-weight:500;">198</td>
+              <td><span style="color:var(--r);font-weight:500;">No — 0 results</span></td>
+              <td style="color:var(--td);font-weight:500;">₹3.6L</td>
+              <td><button class="btn btn-xs btn-danger" onclick="switchView('copilot');prefillCopilot('Handle zero-result gap: LG soundbar HDMI ARC. Surface closest alternatives.')">Fix now</button></td>
+            </tr>
+            <tr>
+              <td><strong>energy efficient washing machine</strong><div style="font-size:11px;color:var(--muted);">Semantic intent — no keyword match exists</div></td>
+              <td style="font-weight:500;">134</td>
+              <td><span style="color:var(--t);">Yes — Nexora matched</span></td>
+              <td style="color:var(--td);font-weight:500;">₹2.1L</td>
+              <td><span class="pill pill-t" style="font-size:10px;">Handled ✓</span></td>
+            </tr>
+            <tr>
+              <td><strong>AC for small room under 30000</strong><div style="font-size:11px;color:var(--muted);">Budget + size constraint — natural language</div></td>
+              <td style="font-weight:500;">89</td>
+              <td><span style="color:var(--t);">Yes — Nexora matched</span></td>
+              <td style="color:var(--td);font-weight:500;">₹1.2L</td>
+              <td><span class="pill pill-t" style="font-size:10px;">Handled ✓</span></td>
+            </tr>
+            <tr>
+              <td><strong>LG TV better than Samsung</strong><div style="font-size:11px;color:var(--muted);">Comparison intent — would return 0 on keywords</div></td>
+              <td style="font-weight:500;">67</td>
+              <td><span style="color:var(--t);">Yes — showed LG OLED range</span></td>
+              <td style="color:var(--td);font-weight:500;">₹4.8L</td>
+              <td><span class="pill pill-t" style="font-size:10px;">Handled ✓</span></td>
+            </tr>
+            <tr>
+              <td><strong>smart home appliance bundle</strong><div style="font-size:11px;color:var(--muted);">Bundle intent — no single product page exists</div></td>
+              <td style="font-weight:500;">44</td>
+              <td><span style="color:var(--a);font-weight:500;">Partial — no bundle yet</span></td>
+              <td style="color:var(--td);font-weight:500;">₹2.3L</td>
+              <td><button class="btn btn-xs btn-ghost" onclick="switchView('copilot');prefillCopilot('Create a smart home bundle recommendation for LG ThinQ products')">Create bundle</button></td>
+            </tr>
+          </table>
+        </div>
+
+        <!-- ROI projection -->
+        <div style="border:1px solid var(--t2);border-radius:var(--radius-lg);padding:18px 22px;background:var(--tl);">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:12px;color:var(--td);font-weight:500;margin-bottom:4px;">PROJECTED ANNUAL IMPACT</div>
+              <div style="font-family:var(--display);font-size:30px;font-weight:600;color:var(--td);">₹25.7L / year</div>
+              <div style="font-size:12px;color:var(--td);margin-top:4px;opacity:.8;">Based on this month's recovery rate, annualised</div>
+            </div>
+            <div style="display:flex;gap:14px;flex-wrap:wrap;">
+              <div style="text-align:center;">
+                <div style="font-family:var(--display);font-size:20px;font-weight:600;color:var(--td);">22×</div>
+                <div style="font-size:11px;color:var(--td);opacity:.8;">ROI vs platform cost</div>
+              </div>
+              <div style="text-align:center;">
+                <div style="font-family:var(--display);font-size:20px;font-weight:600;color:var(--td);">10 min</div>
+                <div style="font-size:11px;color:var(--td);opacity:.8;">Time to onboard</div>
+              </div>
+              <div style="text-align:center;">
+                <div style="font-family:var(--display);font-size:20px;font-weight:600;color:var(--td);">0</div>
+                <div style="font-size:11px;color:var(--td);opacity:.8;">Developers needed</div>
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="alert('In production: opens Go Live flow')">Share this report →</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ──────────────────────────── DEBUG & TRACE ── -->
+      <div id="view-debug" class="view">
+        <div class="trace-tabs">
+          <button class="trace-tab active" id="dtab-design" onclick="switchTraceTab('design')">Design-time trace</button>
+          <button class="trace-tab" id="dtab-runtime" onclick="switchTraceTab('runtime')">Runtime log</button>
+        </div>
+
+        <!-- Design-time -->
+        <div id="dtab-design-panel">
+          <div style="display:flex;gap:10px;margin-bottom:16px;">
+            <input class="form-input" id="trace-query-input" style="flex:1;" placeholder="Enter a query to trace through the pipeline…" value="LG washing machine front load 7kg inverter"/>
+            <button class="btn btn-primary" onclick="runTrace()">Run trace</button>
+            <button class="btn btn-ghost" onclick="switchView('copilot');prefillCopilot('Explain why this query is not returning good results')">Fix with Copilot</button>
+          </div>
+          <div id="trace-results" style="display:none;">
+            <div style="background:var(--tl);border:1px solid var(--t2);border-radius:var(--radius);padding:10px 14px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;">
+              <div style="font-size:12px;color:var(--td);">✓ Query processed successfully · <strong>8 results</strong> · Total latency: <strong>187ms</strong></div>
+              <button class="btn btn-xs btn-ghost" onclick="switchView('search')">View results →</button>
+            </div>
+            <div id="trace-stages"></div>
+          </div>
+          <div id="trace-empty" style="text-align:center;padding:48px 24px;color:var(--hint);">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="margin:0 auto 12px;display:block;"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 8v4l2 2"/></svg>
+            Enter a query above and click "Run trace" to inspect the full pipeline
+          </div>
+        </div>
+
+        <!-- Runtime -->
+        <div id="dtab-runtime-panel" style="display:none;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-sm btn-ghost active" onclick="filterRT(this,'1h')">Last 1h</button>
+              <button class="btn btn-sm btn-secondary" onclick="filterRT(this,'24h')">24h</button>
+              <button class="btn btn-sm btn-secondary" onclick="filterRT(this,'7d')">7d</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="font-size:12px;color:var(--muted);">Showing 18 queries</span>
+              <button class="btn btn-sm btn-secondary">Export</button>
+              <div style="display:flex;align-items:center;gap:5px;"><div style="width:7px;height:7px;border-radius:50%;background:var(--t);"></div><span style="font-size:11px;color:var(--muted);">Live</span></div>
+            </div>
+          </div>
+          <div class="card" style="padding:14px;">
+            <div class="rt-log-row rt-log-header">
+              <div>Timestamp</div><div>Query</div><div>Latency</div><div>Results</div><div>Zero-res</div><div>Session</div>
+            </div>
+            <div class="rt-log-row" onclick="toggleRTRow(this)">
+              <div style="color:var(--muted);font-family:var(--mono);">14:32:01</div><div>LG fridge 260L double door</div><div style="color:var(--t);">142ms</div><div>6</div><div style="color:var(--muted);">No</div><div style="color:var(--hint);font-family:var(--mono);font-size:10px;">sess_a9f2</div>
+            </div>
+            <div class="rt-expanded" id="rt-exp-0">
+              <div class="kv-row"><span class="kv-key">Intent:</span><span class="kv-val">Appliances › Refrigerator › Double Door · 260L</span></div>
+              <div class="kv-row"><span class="kv-key">Embedding model:</span><span class="kv-val">text-embedding-3-small · 1536 dims</span></div>
+              <div class="kv-row"><span class="kv-key">BM25 top:</span><span class="kv-val">LG GL-I292RPZL (score 0.84)</span></div>
+              <div class="kv-row"><span class="kv-key">Vector top:</span><span class="kv-val">LG GL-I292RPZL (cos 0.94)</span></div>
+              <div class="kv-row"><span class="kv-key">Final rank #1:</span><span class="kv-val">LG GL-I292RPZL · merged score 0.91</span></div>
+            </div>
+            <div class="rt-log-row" onclick="toggleRTRow(this)">
+              <div style="color:var(--muted);font-family:var(--mono);">14:31:44</div><div>washing machine 7kg front load</div><div style="color:var(--t);">188ms</div><div>8</div><div style="color:var(--muted);">No</div><div style="color:var(--hint);font-family:var(--mono);font-size:10px;">sess_c3d1</div>
+            </div>
+            <div class="rt-expanded"></div>
+            <div class="rt-log-row" onclick="toggleRTRow(this)">
+              <div style="color:var(--muted);font-family:var(--mono);">14:30:57</div><div>LG soundbar HDMI ARC</div><div style="color:var(--a);">234ms</div><div style="color:var(--r);font-weight:500;">0</div><div style="color:var(--r);font-weight:500;">Yes</div><div style="color:var(--hint);font-family:var(--mono);font-size:10px;">sess_b7e9</div>
+            </div>
+            <div class="rt-expanded"></div>
+            <div class="rt-log-row" onclick="toggleRTRow(this)">
+              <div style="color:var(--muted);font-family:var(--mono);">14:29:12</div><div>AC 1.5 ton inverter 5 star</div><div style="color:var(--t);">165ms</div><div>5</div><div style="color:var(--muted);">No</div><div style="color:var(--hint);font-family:var(--mono);font-size:10px;">sess_f1a3</div>
+            </div>
+            <div class="rt-expanded"></div>
+            <div class="rt-log-row" onclick="toggleRTRow(this)">
+              <div style="color:var(--muted);font-family:var(--mono);">14:28:03</div><div>LG OLED TV 55 inch 4K</div><div style="color:var(--t);">201ms</div><div>4</div><div style="color:var(--muted);">No</div><div style="color:var(--hint);font-family:var(--mono);font-size:10px;">sess_d2c8</div>
+            </div>
+            <div class="rt-expanded"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ──────────────────────────────── API & EMBED ── -->
+      <div id="view-api" class="view">
+        <!-- API Keys -->
+        <div class="card mb-14">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+            <div class="section-title" style="margin:0;">API keys</div>
+            <button class="btn btn-primary btn-sm" onclick="document.getElementById('new-key-form').classList.toggle('open')">+ Create new key</button>
+          </div>
+          <div class="invite-form" id="new-key-form" style="margin-bottom:12px;">
+            <div style="display:flex;gap:10px;align-items:flex-end;">
+              <div class="input-group" style="flex:1;margin:0;"><label class="input-label">KEY NAME</label><input class="form-input" placeholder="e.g. Production storefront"/></div>
+              <div class="input-group" style="width:140px;margin:0;"><label class="input-label">TYPE</label><select class="form-select"><option>Read-only</option><option>Read + Write</option></select></div>
+              <button class="btn btn-primary btn-sm" style="flex-shrink:0;" onclick="this.closest('.invite-form').classList.remove('open')">Generate</button>
+            </div>
+          </div>
+          <div class="api-key-row"><span style="font-weight:500;min-width:160px;">Production (R+W)</span><span class="api-key-val">nxr_live_sk_••••••••••••••••4a2f</span><span style="color:var(--muted);font-size:11px;min-width:80px;">Created Apr 1</span><span style="color:var(--muted);font-size:11px;min-width:80px;">Used 2h ago</span><button class="btn btn-xs btn-secondary">Reveal</button><button class="btn btn-xs btn-danger">Revoke</button></div>
+          <div class="api-key-row"><span style="font-weight:500;min-width:160px;">Dev / Sandbox (R)</span><span class="api-key-val">nxr_test_sk_••••••••••••••••9b1c</span><span style="color:var(--muted);font-size:11px;min-width:80px;">Created Mar 28</span><span style="color:var(--muted);font-size:11px;min-width:80px;">Used 1d ago</span><button class="btn btn-xs btn-secondary">Reveal</button><button class="btn btn-xs btn-danger">Revoke</button></div>
+          <div class="api-key-row" style="border:none;"><span style="font-weight:500;min-width:160px;">Analytics read (R)</span><span class="api-key-val">nxr_anl_sk_••••••••••••••••3d7e</span><span style="color:var(--muted);font-size:11px;min-width:80px;">Created Mar 20</span><span style="color:var(--muted);font-size:11px;min-width:80px;">Used 5d ago</span><button class="btn btn-xs btn-secondary">Reveal</button><button class="btn btn-xs btn-danger">Revoke</button></div>
+        </div>
+
+        <!-- Widget embed -->
+        <div class="card mb-14">
+          <div class="section-title">Embed widget</div>
+          <div style="font-size:13px;color:var(--muted);margin-bottom:14px;">Add Nexora search to your storefront with a single line of code. No framework required.</div>
+          <div class="lang-tabs mb-10">
+            <button class="lang-tab active" onclick="switchLang('js',this)">JS Widget</button>
+            <button class="lang-tab" onclick="switchLang('react',this)">React</button>
+            <button class="lang-tab" onclick="switchLang('rest',this)">REST API</button>
+          </div>
+          <div id="embed-js">
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode('js-snippet')">Copy</button>
+              <pre id="js-snippet"><span class="cm">&lt;!-- Add before &lt;/body&gt; --&gt;</span>
+<span class="kw">&lt;script</span>
+  <span class="str">src</span>="https://cdn.nexora.ai/widget/v2.js"
+  <span class="str">data-retailer-id</span>="ret_LGElectronicsIndia"
+  <span class="str">data-lang</span>="en"
+  <span class="str">data-theme</span>="light"
+<span class="kw">&gt;&lt;/script&gt;</span></pre>
+            </div>
+          </div>
+          <div id="embed-react" style="display:none;">
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode('react-snippet')">Copy</button>
+              <pre id="react-snippet"><span class="kw">import</span> { NexoraSearch } <span class="kw">from</span> <span class="str">'@nexora/react'</span>;
+
+<span class="kw">export default function</span> App() {
+  <span class="kw">return</span> (
+    &lt;<span class="kw">NexoraSearch</span>
+      retailerId=<span class="str">"ret_LGElectronicsIndia"</span>
+      lang=<span class="str">"en"</span>
+      theme=<span class="str">"light"</span>
+    /&gt;
+  );
+}</pre>
+            </div>
+          </div>
+          <div id="embed-rest" style="display:none;">
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode('rest-snippet')">Copy</button>
+              <pre id="rest-snippet"><span class="kw">POST</span> https://api.nexora.ai/v1/search
+
+{
+  <span class="str">"retailer_id"</span>: <span class="str">"ret_LGElectronicsIndia"</span>,
+  <span class="str">"query"</span>: <span class="str">"LG washing machine front load"</span>,
+  <span class="str">"filters"</span>: { <span class="str">"price_max"</span>: 35000 },
+  <span class="str">"limit"</span>: 10
+}</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Docs -->
+        <div class="card">
+          <div class="section-title">API usage & docs</div>
+          <div class="grid-3 mb-14">
+            <div class="metric-card"><div class="metric-label">API calls today</div><div class="metric-val" style="font-size:18px;">1,247</div><div class="metric-delta">↑ +8%</div></div>
+            <div class="metric-card"><div class="metric-label">P95 latency</div><div class="metric-val" style="font-size:18px;">183ms</div><div class="metric-delta">↓ -12ms</div></div>
+            <div class="metric-card"><div class="metric-label">Error rate</div><div class="metric-val" style="font-size:18px;">0.12%</div><div class="metric-delta" style="color:var(--t);">Healthy</div></div>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <div style="flex:1;background:var(--bg);border-radius:var(--radius);padding:13px;cursor:pointer;">
+              <div style="font-size:13px;font-weight:500;margin-bottom:3px;">API Reference →</div>
+              <div style="font-size:11px;color:var(--muted);">Full OpenAPI 3.0 spec with request/response examples</div>
+            </div>
+            <div style="flex:1;background:var(--bg);border-radius:var(--radius);padding:13px;cursor:pointer;">
+              <div style="font-size:13px;font-weight:500;margin-bottom:3px;">Quickstart guide →</div>
+              <div style="font-size:11px;color:var(--muted);">Live in 5 minutes — Shopify, CSV, or direct API</div>
+            </div>
+            <div style="flex:1;background:var(--bg);border-radius:var(--radius);padding:13px;cursor:pointer;">
+              <div style="font-size:13px;font-weight:500;margin-bottom:3px;">Postman collection →</div>
+              <div style="font-size:11px;color:var(--muted);">Pre-built collection with all endpoints and sample data</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─────────────────────────────── TEAM & ROLES ── -->
+      <div id="view-team" class="view">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+          <div style="font-size:13px;color:var(--muted);">Manage team access. Role determines dashboard layout, copilot access, and API permissions.</div>
+          <button class="btn btn-primary btn-sm" onclick="document.getElementById('invite-form').classList.toggle('open')">+ Invite member</button>
+        </div>
+        <!-- Invite form -->
+        <div class="invite-form mb-14" id="invite-form">
+          <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;">
+            <div class="input-group" style="flex:2;min-width:200px;margin:0;"><label class="input-label">EMAIL</label><input class="form-input" placeholder="colleague@company.com"/></div>
+            <div class="input-group" style="width:160px;margin:0;"><label class="input-label">ROLE</label><select class="form-select"><option>Manager</option><option>Analyst</option><option>Developer</option><option>Owner</option></select></div>
+            <button class="btn btn-primary btn-sm" style="flex-shrink:0;" onclick="this.closest('.invite-form').classList.remove('open')">Send invite</button>
+          </div>
+        </div>
+        <!-- Members table -->
+        <div class="card mb-14">
+          <div class="section-title">Team members</div>
+          <div class="member-row member-header"><div>Member</div><div>Email</div><div>Role</div><div>Last active</div><div>Status</div></div>
+          <div class="member-row">
+            <div style="display:flex;align-items:center;gap:8px;"><div class="avatar">K</div><span style="font-weight:500;">Karthik</span></div>
+            <div style="color:var(--muted);">karthik@lg.com</div>
+            <div><span class="pill pill-t" style="font-size:10px;">Owner</span></div>
+            <div style="color:var(--muted);">Now</div>
+            <div><span style="font-size:11px;color:var(--t);">● Active</span></div>
+          </div>
+          <div class="member-row">
+            <div style="display:flex;align-items:center;gap:8px;"><div class="avatar" style="background:var(--bl);color:var(--bd);">R</div><span style="font-weight:500;">Ravi Kumar</span></div>
+            <div style="color:var(--muted);">ravi.k@lg.com</div>
+            <div><span class="pill pill-b" style="font-size:10px;">Manager</span></div>
+            <div style="color:var(--muted);">2h ago</div>
+            <div><span style="font-size:11px;color:var(--t);">● Active</span></div>
+          </div>
+          <div class="member-row">
+            <div style="display:flex;align-items:center;gap:8px;"><div class="avatar" style="background:var(--al);color:var(--ad);">P</div><span style="font-weight:500;">Priya Shah</span></div>
+            <div style="color:var(--muted);">priya.s@lg.com</div>
+            <div><span class="pill pill-a" style="font-size:10px;">Analyst</span></div>
+            <div style="color:var(--muted);">1d ago</div>
+            <div><span style="font-size:11px;color:var(--t);">● Active</span></div>
+          </div>
+          <div class="member-row">
+            <div style="display:flex;align-items:center;gap:8px;"><div class="avatar" style="background:#f5f0ff;color:#7c3aed;">A</div><span style="font-weight:500;">Arjun Dev</span></div>
+            <div style="color:var(--muted);">arjun@lg.com</div>
+            <div><span class="pill" style="font-size:10px;background:#f5f0ff;color:#7c3aed;">Developer</span></div>
+            <div style="color:var(--muted);">3d ago</div>
+            <div><span style="font-size:11px;color:var(--muted);">○ Away</span></div>
+          </div>
+        </div>
+        <!-- Pending invites -->
+        <div class="card mb-14">
+          <div class="section-title">Pending invites</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border);font-size:12px;">
+            <span>sunita@sunita-ethnic.com</span><span class="pill pill-a" style="font-size:10px;">Manager</span><span style="color:var(--muted);">Sent 2d ago</span><button class="btn btn-xs btn-secondary">Resend</button>
+          </div>
+          <div style="font-size:12px;color:var(--muted);padding-top:9px;">No other pending invites.</div>
+        </div>
+        <!-- Role descriptions -->
+        <div class="card">
+          <div class="section-title">Role permissions</div>
+          <div class="grid-2-eq">
+            <div>
+              <div class="role-desc-card"><div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;"><span class="pill pill-t" style="font-size:10px;">Owner</span></div><div style="font-size:11px;color:var(--muted);line-height:1.6;">Full access — billing, team, all settings, copilot, analytics, API keys</div></div>
+              <div class="role-desc-card"><div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;"><span class="pill pill-b" style="font-size:10px;">Manager</span></div><div style="font-size:11px;color:var(--muted);line-height:1.6;">Catalog + Copilot + Analytics + Features. Cannot manage team or billing.</div></div>
+            </div>
+            <div>
+              <div class="role-desc-card"><div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;"><span class="pill pill-a" style="font-size:10px;">Analyst</span></div><div style="font-size:11px;color:var(--muted);line-height:1.6;">Read-only Analytics + Dashboard. No Copilot or data write access.</div></div>
+              <div class="role-desc-card"><div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;"><span class="pill" style="font-size:10px;background:#f5f0ff;color:#7c3aed;">Developer</span></div><div style="font-size:11px;color:var(--muted);line-height:1.6;">API keys + Embed code + Debug & Trace. No dashboard access.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─────────────────────────────── SETTINGS ── -->
+      <div id="view-settings" class="view">
+        <!-- Tabs -->
+        <div class="trace-tabs mb-16">
+          <button class="trace-tab active" id="stab-workspace" onclick="switchSettingsTab('workspace')">Workspace</button>
+          <button class="trace-tab" id="stab-changelog" onclick="switchSettingsTab('changelog')">Changelog</button>
+          <button class="trace-tab" id="stab-notifications" onclick="switchSettingsTab('notifications')">Notifications</button>
+        </div>
+
+        <!-- Workspace -->
+        <div id="stab-workspace-panel">
+          <div class="card mb-14">
+            <div class="section-title">Workspace settings</div>
+            <div class="setting-row">
+              <div><div class="setting-label">Store name</div><div class="setting-desc">Displayed in dashboard and emails</div></div>
+              <input class="form-input" style="width:260px;" value="LG Electronics India"/>
+            </div>
+            <div class="setting-row">
+              <div><div class="setting-label">Industry</div></div>
+              <select class="form-select" style="width:260px;"><option selected>Electronics & Appliances</option><option>Fashion</option><option>Grocery</option></select>
+            </div>
+            <div class="setting-row">
+              <div><div class="setting-label">Primary region</div></div>
+              <select class="form-select" style="width:260px;"><option selected>India</option><option>Middle East</option><option>Both</option></select>
+            </div>
+            <div class="setting-row">
+              <div><div class="setting-label">Language</div></div>
+              <select class="form-select" style="width:260px;"><option selected>English</option><option>English + Hindi</option><option>English + Arabic</option></select>
+            </div>
+            <div class="setting-row" style="border:none;">
+              <div><div class="setting-label">Timezone</div></div>
+              <select class="form-select" style="width:260px;"><option selected>Asia/Kolkata (IST +5:30)</option><option>Asia/Dubai (GST +4:00)</option></select>
+            </div>
+            <div style="margin-top:14px;">
+              <button class="btn btn-primary btn-sm">Save changes</button>
+            </div>
+          </div>
+          <div class="danger-zone">
+            <div style="font-size:13px;font-weight:500;color:var(--r);margin-bottom:12px;">Danger zone</div>
+            <div class="setting-row" style="padding:8px 0;">
+              <div><div class="setting-label">Reset search index</div><div class="setting-desc">Clears all indexed products. Re-ingest required. Copilot changes preserved.</div></div>
+              <button class="btn btn-danger btn-sm">Reset index</button>
+            </div>
+            <div class="setting-row" style="border:none;padding:8px 0;">
+              <div><div class="setting-label">Delete workspace</div><div class="setting-desc">Permanently deletes all data, indexes, and team access. Cannot be undone.</div></div>
+              <button class="btn btn-danger btn-sm">Delete workspace</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Changelog -->
+        <div id="stab-changelog-panel" style="display:none;">
+          <div style="background:var(--tl);border:1px solid var(--t2);border-radius:var(--radius);padding:10px 14px;margin-bottom:14px;font-size:12px;color:var(--td);">
+            All copilot changes are reversible within 30 days. Click "Undo" to revert any action.
+          </div>
+          <div class="card">
+            <div class="section-title">Copilot action log</div>
+            <div class="changelog-row changelog-header">
+              <div>Date</div><div>By</div><div>Action</div><div>Scope</div><div>Status</div><div></div>
+            </div>
+            <div class="changelog-row">
+              <div style="color:var(--muted);">Apr 5, 14:30</div>
+              <div><span class="pill pill-t" style="font-size:10px;">Copilot</span></div>
+              <div>Boosted inverter AC category 1.4×</div>
+              <div style="color:var(--muted);">89 SKUs</div>
+              <div><span class="pill pill-t" style="font-size:10px;">Applied</span></div>
+              <div><button class="btn btn-xs btn-secondary" onclick="undoChange(this)">Undo</button></div>
+            </div>
+            <div class="changelog-row">
+              <div style="color:var(--muted);">Apr 4, 10:12</div>
+              <div><span class="pill pill-t" style="font-size:10px;">Copilot</span></div>
+              <div>Added synonym: "fridge" → "refrigerator"</div>
+              <div style="color:var(--muted);">Global</div>
+              <div><span class="pill pill-t" style="font-size:10px;">Applied</span></div>
+              <div><button class="btn btn-xs btn-secondary" onclick="undoChange(this)">Undo</button></div>
+            </div>
+            <div class="changelog-row">
+              <div style="color:var(--muted);">Apr 3, 18:44</div>
+              <div><span class="pill pill-b" style="font-size:10px;">Karthik</span></div>
+              <div>Enabled zero-result fallback for ACs</div>
+              <div style="color:var(--muted);">AC category</div>
+              <div><span class="pill pill-t" style="font-size:10px;">Applied</span></div>
+              <div><button class="btn btn-xs btn-secondary" onclick="undoChange(this)">Undo</button></div>
+            </div>
+            <div class="changelog-row">
+              <div style="color:var(--muted);">Apr 3, 09:20</div>
+              <div><span class="pill pill-t" style="font-size:10px;">Copilot</span></div>
+              <div>Boosted Refrigerators 1.3×</div>
+              <div style="color:var(--muted);">234 SKUs</div>
+              <div><span class="pill pill-t" style="font-size:10px;">Applied</span></div>
+              <div><button class="btn btn-xs btn-secondary" onclick="undoChange(this)">Undo</button></div>
+            </div>
+            <div class="changelog-row" style="border:none;">
+              <div style="color:var(--muted);">Apr 1, 15:00</div>
+              <div><span class="pill pill-b" style="font-size:10px;">Karthik</span></div>
+              <div>Workspace created · Shopify connected</div>
+              <div style="color:var(--muted);">All</div>
+              <div><span class="pill pill-g" style="font-size:10px;">Init</span></div>
+              <div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notifications -->
+        <div id="stab-notifications-panel" style="display:none;">
+          <div class="card">
+            <div class="section-title">Notification preferences</div>
+            <div class="notif-row">
+              <div><div class="setting-label">Weekly search digest</div><div class="setting-desc">Top searches, zero-result gaps, 3 actionable recommendations. Sent every Monday.</div></div>
+              <label class="toggle-wrap"><input type="checkbox" checked/><div class="toggle-track"></div></label>
+            </div>
+            <div class="notif-row">
+              <div><div class="setting-label">Zero-result alert</div><div class="setting-desc">Instant email when a query gets 10+ searches with zero results.</div></div>
+              <label class="toggle-wrap"><input type="checkbox" checked/><div class="toggle-track"></div></label>
+            </div>
+            <div class="notif-row">
+              <div><div class="setting-label">WhatsApp digest (India)</div><div class="setting-desc">Top 3 insights via WhatsApp every Monday morning. Magic-link for instant access.</div></div>
+              <label class="toggle-wrap"><input type="checkbox"/><div class="toggle-track"></div></label>
+            </div>
+            <div class="notif-row">
+              <div><div class="setting-label">Inventory gap alerts</div><div class="setting-desc">Alert when search demand exceeds available stock for a category.</div></div>
+              <label class="toggle-wrap"><input type="checkbox" checked/><div class="toggle-track"></div></label>
+            </div>
+            <div class="notif-row" style="border:none;">
+              <div><div class="setting-label">Copilot proactive suggestions</div><div class="setting-desc">Copilot emails you when it finds a high-impact opportunity you haven't acted on.</div></div>
+              <label class="toggle-wrap"><input type="checkbox" checked/><div class="toggle-track"></div></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /screen-app -->
+
+<style>
+@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:.4;} }
+</style>
+
+<script>
+/* ════════════════════════════════════════════════
+   DATA
+════════════════════════════════════════════════ */
+const FEATURES = [
+  { id:'semantic', name:'Semantic Search', desc:'Understands natural language intent — "budget laptop for college" works as a query.', on:true, icon:'🔍', color:'var(--tl)' },
+  { id:'typeahead', name:'Typeahead / Autocomplete', desc:'Shows query suggestions as the user types. Configurable: min chars, max suggestions.', on:true, icon:'⌨️', color:'#f0f8ff',
+    config:[{k:'Max suggestions',v:'6'},{k:'Min characters',v:'2'},{k:'Debounce ms',v:'120'}] },
+  { id:'facets', name:'Faceted Filtering', desc:'Auto-generates filters (price, brand, capacity, rating) from your catalog attributes.', on:true, icon:'🎛', color:'#fff8f0',
+    config:[{k:'Max facets shown',v:'5'},{k:'Auto-collapse at',v:'10 options'},{k:'Price ranges',v:'Auto'}] },
+  { id:'voice', name:'Voice Search (Hinglish)', desc:'Sarvam AI-powered voice — understands Hinglish and regional Indian languages.', on:true, icon:'🎙', color:'#fff0f5' },
+  { id:'recommendations', name:'AI Recommendations', desc:'In-session cross-sell and upsell based on query context and semantic similarity.', on:true, icon:'✨', color:'#f5f0ff',
+    config:[{k:'Cross-sell limit',v:'3'},{k:'Min similarity',v:'0.72'},{k:'Exclude out-of-stock',v:'Yes'}] },
+  { id:'synonyms', name:'Synonym Auto-detection', desc:'Automatically detects and applies synonym pairs from zero-result query patterns.', on:true, icon:'🔗', color:'var(--tl)' },
+  { id:'fallback', name:'Zero-result Fallback', desc:'Always returns closest alternative products — never a blank result page.', on:true, icon:'🛡', color:'#f0fff8' },
+  { id:'personalization', name:'Personalisation', desc:'Adapts results to individual session history. Requires ≥100 sessions of data.', on:false, icon:'🪄', color:'#f5f0ff' },
+];
+
+/* ════════════════════════════════════════════════
+   SCREEN ROUTING
+════════════════════════════════════════════════ */
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-'+id).classList.add('active');
+}
+
+function goOnboard() { showScreen('onboard'); obUpdateUI(); renderObFeatures(); }
+function goApp() { showScreen('app'); renderFeaturesList(); switchView('dashboard'); }
+
+/* ════════════════════════════════════════════════
+   ONBOARDING
+════════════════════════════════════════════════ */
+let obStep = 1;
+let ingestDone = false;
+
+function obUpdateUI() {
+  for(let i=1;i<=4;i++){
+    const ind = document.getElementById('ob-step-ind-'+i);
+    const panel = document.getElementById('ob-panel-'+i);
+    ind.className = 'ob-step' + (i===obStep?' active':i<obStep?' done':'');
+    panel.className = 'ob-step-panel' + (i===obStep?' active':'');
+  }
+  document.getElementById('ob-step-cur').textContent = obStep;
+  document.getElementById('ob-back-btn').style.visibility = obStep>1?'visible':'hidden';
+  const nextBtn = document.getElementById('ob-next-btn');
+  if(obStep===4){ nextBtn.textContent='Open Dashboard →'; nextBtn.onclick=goApp; }
+  else { nextBtn.textContent='Next →'; nextBtn.onclick=obNext; }
+}
+
+function obNext() {
+  if(obStep===2 && !ingestDone){ simulateIngestion(); return; }
+  if(obStep<4){ obStep++; obUpdateUI(); }
+}
+function obBack() { if(obStep>1){ obStep--; obUpdateUI(); } }
+
+function selectSource(type) {
+  ['shopify','csv','crawl','api'].forEach(s => {
+    document.getElementById('source-'+s).classList.toggle('selected', s===type);
+    const r = document.getElementById('src-radio-'+s);
+    r.className = 'pim-radio' + (s===type?' checked':'');
+    document.getElementById('src-panel-'+s).classList.toggle('hidden', s!==type);
+  });
+}
+
+let ingestTimer = null;
+function simulateIngestion() {
+  if(ingestDone){ obStep++; obUpdateUI(); return; }
+  document.getElementById('ingestion-progress').classList.remove('hidden');
+  const logEl = document.getElementById('ingest-log');
+  const bar = document.getElementById('ingest-bar');
+  const pct = document.getElementById('ingest-pct');
+  const logs = [
+    {t:'00:00','msg':'<span class="log-ok">✓</span> Connected to Shopify store','type':'ok'},
+    {t:'00:01','msg':'Discovering product schema…','type':''},
+    {t:'00:02','msg':'<span class="log-ok">✓</span> Found 18 attributes: title, price, category, brand, capacity, color…','type':'ok'},
+    {t:'00:04','msg':'Normalising 4,200 products…','type':''},
+    {t:'00:06','msg':'<span class="log-ok">✓</span> Semantic clustering complete — 12 intent clusters','type':'ok'},
+    {t:'00:08','msg':'Building hybrid index (BM25 + dense vectors)…','type':''},
+    {t:'00:10','msg':'<span class="log-warn">⚠</span> 6 products missing category — auto-assigned via Catalog Brain','type':'warn'},
+    {t:'00:12','msg':'<span class="log-ok">✓</span> Index built — 4,200 products searchable','type':'ok'},
+    {t:'00:13','msg':'Enabling features: semantic search, typeahead, facets, recommendations…','type':''},
+    {t:'00:14','msg':'<span class="log-ok">✓</span> All features active · Data quality: 94%','type':'ok'},
+  ];
+  let i=0, p=0;
+  function step(){
+    if(i<logs.length){
+      const l=logs[i]; p=Math.round((i+1)/logs.length*100);
+      logEl.innerHTML += `<div class="log-line"><span class="log-ts">${l.t}</span><span>${l.msg}</span></div>`;
+      logEl.scrollTop=logEl.scrollHeight;
+      bar.style.width=p+'%'; pct.textContent=p+'%';
+      i++; ingestTimer=setTimeout(step,400);
+    } else {
+      document.getElementById('ingest-done').classList.remove('hidden');
+      ingestDone=true;
+      document.getElementById('ob-next-btn').textContent='Continue →';
+    }
+  }
+  step();
+}
+
+function renderObFeatures() {
+  const el = document.getElementById('ob-feat-list');
+  el.innerHTML = FEATURES.map(f=>`
+    <div class="feat-toggle-card ${f.on?'enabled':''}">
+      <div class="feat-toggle-card-icon" style="width:32px;height:32px;border-radius:8px;background:${f.color};display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">${f.icon}</div>
+      <div class="feat-info"><div class="feat-name">${f.name}</div><div class="feat-desc">${f.desc}</div></div>
+      <label class="toggle-wrap"><input type="checkbox" ${f.on?'checked':''} onchange="toggleObFeat('${f.id}',this)"/><div class="toggle-track"></div></label>
+    </div>
+  `).join('');
+}
+
+function toggleObFeat(id,el) {
+  const f=FEATURES.find(x=>x.id===id); if(f){ f.on=el.checked; el.closest('.feat-toggle-card').className='feat-toggle-card'+(f.on?' enabled':''); }
+}
+
+/* ════════════════════════════════════════════════
+   APP NAV
+════════════════════════════════════════════════ */
+const viewTitles = {
+  dashboard:'Dashboard', search:'Search & Discovery', analytics:'Analytics',
+  copilot:'AI Copilot', connect:'Data Sources', features:'Features',
+  impact:'Impact', debug:'Debug & Trace', api:'API & Embed', team:'Team & Roles', settings:'Settings'
+};
+
+function switchView(name) {
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  const navEl = document.getElementById('nav-'+name);
+  if(navEl) navEl.classList.add('active');
+  document.querySelectorAll('#screen-app .view').forEach(v=>v.classList.remove('active'));
+  const viewEl = document.getElementById('view-'+name);
+  if(viewEl) viewEl.classList.add('active');
+  document.getElementById('topbar-title').textContent = viewTitles[name]||name;
+}
+
+/* ════════════════════════════════════════════════
+   SEARCH / TYPEAHEAD
+════════════════════════════════════════════════ */
+function toggleTypeahead(val) {
+  const drop = document.getElementById('typeahead-drop');
+  drop.classList.toggle('hidden', val.length < 2);
+}
+function hideTypeahead() { document.getElementById('typeahead-drop').classList.add('hidden'); }
+function setSearch(val) { document.getElementById('main-search').value=val; hideTypeahead(); }
+
+/* ════════════════════════════════════════════════
+   COPILOT
+════════════════════════════════════════════════ */
+function prefillCopilot(text) {
+  const el = document.getElementById('cp-input');
+  if(el) el.value = text;
+}
+
+function sendCopilotFromInput() {
+  const el = document.getElementById('cp-input');
+  sendCopilot(el.value);
+  el.value = '';
+}
+
+const cpResponses = {
+  default: "Got it — I've analysed the impact. This change will affect <strong>89 SKUs</strong> and is expected to lift CTR by <strong>~2–4%</strong> based on historical patterns. Applying now...",
+  'boost inverter': "Inverter ACs boosted 1.4× for the next 30 days. I'll monitor CTR and alert you if the effect diminishes. You can undo this at any time from Settings → Changelog.",
+  'soundbar': "No products currently match 'LG soundbar HDMI ARC'. I've added a fallback: when this query fires, I'll surface 'LG SK5Y 360W Soundbar' (closest match, HDMI capable). CTR should improve within 24h.",
+  'suppress': "Done — 12 discontinued SKUs suppressed from all search surfaces. They remain in your catalog but will not appear in results or recommendations. Undo available in Changelog.",
+  'opportunity': "Top 3 opportunities this week:<br>1. Boost inverter ACs — 44% YoY demand surge, summer peak incoming.<br>2. Add 'LG soundbar HDMI ARC' fallback — 198 unmet queries.<br>3. Bundle washing machine + dryer shelf — 2.1× cross-sell lift predicted.",
+};
+
+function sendCopilot(text) {
+  if(!text.trim()) return;
+  const msgs = document.getElementById('cp-messages');
+  const sugRow = document.getElementById('cp-sug-row');
+  if(sugRow) sugRow.style.display='none';
+
+  // User bubble
+  msgs.innerHTML += `
+    <div class="chat-msg user">
+      <div class="chat-avatar" style="background:var(--bl);color:var(--bd);">K</div>
+      <div class="chat-bubble user">${text}</div>
+    </div>`;
+
+  // AI response
+  const lower = text.toLowerCase();
+  let resp = cpResponses.default;
+  if(lower.includes('inverter') || lower.includes('ac')) resp = cpResponses['boost inverter'];
+  else if(lower.includes('soundbar')) resp = cpResponses['soundbar'];
+  else if(lower.includes('suppress') || lower.includes('discontinu')) resp = cpResponses['suppress'];
+  else if(lower.includes('opportunit') || lower.includes('conversion')) resp = cpResponses['opportunity'];
+
+  setTimeout(()=>{
+    msgs.innerHTML += `
+      <div class="chat-msg">
+        <div class="chat-avatar" style="background:var(--tl);color:var(--t);"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--t)" stroke-width="1.8" stroke-linecap="round"><path d="M12 3 14 9 20 12 14 15 12 21 10 15 4 12 10 9z"/></svg></div>
+        <div class="chat-bubble ai">${resp}</div>
+      </div>`;
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 700);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+/* ════════════════════════════════════════════════
+   FEATURES VIEW
+════════════════════════════════════════════════ */
+function renderFeaturesList() {
+  const el = document.getElementById('features-list');
+  if(!el) return;
+  el.innerHTML = FEATURES.map(f=>`
+    <div class="feat-card ${f.on?'feat-on':''}" id="feat-card-${f.id}">
+      <div class="feat-card-icon" style="background:${f.color};font-size:18px;">${f.icon}</div>
+      <div style="flex:1;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+          <div style="font-size:13px;font-weight:500;">${f.name}</div>
+          <label class="toggle-wrap"><input type="checkbox" ${f.on?'checked':''} onchange="toggleFeature('${f.id}',this)"/><div class="toggle-track"></div></label>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:${f.config?'8':'0'}px;">${f.desc}</div>
+        ${f.config?`
+          <button class="btn btn-xs btn-ghost" onclick="toggleFeatConfig('${f.id}')">Configure</button>
+          <button class="btn btn-xs btn-ghost" style="margin-left:6px;" onclick="switchView('copilot');prefillCopilot('Tune the ${f.name} feature for better results')">Ask Copilot</button>
+          <div class="feat-config" id="feat-cfg-${f.id}">
+            ${f.config.map(c=>`<div class="feat-config-row"><span>${c.k}</span><span class="feat-config-val" contenteditable="true">${c.v}</span></div>`).join('')}
+          </div>
+        `:`<button class="btn btn-xs btn-ghost" onclick="switchView('copilot');prefillCopilot('Tune the ${f.name} feature for better results')">Ask Copilot</button>`}
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleFeature(id,el) {
+  const f=FEATURES.find(x=>x.id===id); if(!f) return;
+  f.on=el.checked;
+  const card=document.getElementById('feat-card-'+id);
+  if(card) card.className='feat-card'+(f.on?' feat-on':'');
+}
+
+function toggleFeatConfig(id) {
+  const el=document.getElementById('feat-cfg-'+id);
+  if(el) el.classList.toggle('open');
+}
+
+/* ════════════════════════════════════════════════
+   DEBUG TRACE
+════════════════════════════════════════════════ */
+const traceStages = [
+  { n:'Tokenization', latency:'4ms', status:'ok',
+    detail:`<div class="kv-row"><span class="kv-key">Input:</span><span class="kv-val">LG washing machine front load 7kg inverter</span></div>
+            <div class="kv-row"><span class="kv-key">Tokens:</span><span class="kv-val">["LG","washing","machine","front","load","7kg","inverter"]</span></div>
+            <div class="kv-row"><span class="kv-key">Language:</span><span class="kv-val">en</span></div>` },
+  { n:'Intent Classification', latency:'38ms', status:'ok',
+    detail:`<div class="kv-row"><span class="kv-key">Category:</span><span class="kv-val">Appliances › Washing Machine › Front Load</span></div>
+            <div class="kv-row"><span class="kv-key">Brand:</span><span class="kv-val">LG (high confidence: 0.97)</span></div>
+            <div class="kv-row"><span class="kv-key">Capacity:</span><span class="kv-val">7kg (hard constraint)</span></div>
+            <div class="kv-row"><span class="kv-key">Feature:</span><span class="kv-val">Inverter motor (preference constraint)</span></div>
+            <div class="kv-row"><span class="kv-key">Model:</span><span class="kv-val">gpt-4o-mini · 214 tokens</span></div>` },
+  { n:'Embedding', latency:'22ms', status:'ok',
+    detail:`<div class="kv-row"><span class="kv-key">Model:</span><span class="kv-val">text-embedding-3-small · 1536 dims</span></div>
+            <div class="kv-row"><span class="kv-key">Query vector:</span><span class="kv-val">[0.023, -0.411, 0.189, 0.034, … (1536 dims)]</span></div>
+            <div class="kv-row"><span class="kv-key">Latency:</span><span class="kv-val">22ms</span></div>` },
+  { n:'Hybrid Retrieval', latency:'47ms', status:'ok',
+    detail:`<div class="kv-row"><span class="kv-key">BM25 top-1:</span><span class="kv-val">LG FHM1207SDM · score 0.84</span></div>
+            <div class="kv-row"><span class="kv-key">Vector top-1:</span><span class="kv-val">LG FHM1207SDM · cosine 0.94</span></div>
+            <div class="kv-row"><span class="kv-key">Candidates:</span><span class="kv-val">14 (pre-filter)</span></div>
+            <div class="kv-row"><span class="kv-key">Blend α:</span><span class="kv-val">0.6 (vector-dominant)</span></div>` },
+  { n:'Constraint Filter', latency:'6ms', status:'ok',
+    detail:`<div class="kv-row"><span class="kv-key">Applied:</span><span class="kv-val">brand = LG, type = front_load, capacity ≥ 7kg</span></div>
+            <div class="kv-row"><span class="kv-key">Dropped:</span><span class="kv-val">6 products (top-loading / non-LG)</span></div>
+            <div class="kv-row"><span class="kv-key">Remaining:</span><span class="kv-val">8 products</span></div>` },
+  { n:'Reranking', latency:'54ms', status:'ok',
+    detail:`<div class="kv-row"><span class="kv-key">Model:</span><span class="kv-val">cross-encoder-ms-marco · 8 candidates</span></div>
+            <div class="kv-row"><span class="kv-key">Position change:</span><span class="kv-val">FHM1207SDM: #1→#1 · FHT1065SNL: #4→#2 (inverter boost)</span></div>
+            <div class="kv-row"><span class="kv-key">Copilot rule:</span><span class="kv-val">Inverter feature boosted +0.08 per active adjustment</span></div>` },
+  { n:'Result Assembly', latency:'16ms', status:'ok',
+    detail:`<div class="kv-row"><span class="kv-key">Final results:</span><span class="kv-val">8 products · sorted by merged score</span></div>
+            <div class="kv-row"><span class="kv-key">Cross-sell:</span><span class="kv-val">3 items appended (washing stand, detergent, dryer)</span></div>
+            <div class="kv-row"><span class="kv-key">Total latency:</span><span class="kv-val">187ms</span></div>` },
+];
+
+let traceRunning = false;
+function runTrace() {
+  if(traceRunning) return;
+  traceRunning = true;
+  document.getElementById('trace-empty').style.display='none';
+  document.getElementById('trace-results').style.display='block';
+  const container = document.getElementById('trace-stages');
+  container.innerHTML = '';
+  traceStages.forEach((s,i)=>{
+    setTimeout(()=>{
+      const div = document.createElement('div');
+      div.className = 'trace-stage';
+      div.innerHTML = `
+        <div class="trace-stage-header" onclick="this.nextElementSibling.classList.toggle('open')">
+          <div class="trace-stage-num">${i+1}</div>
+          <span class="trace-stage-name">${s.n}</span>
+          <span class="trace-latency">${s.latency}</span>
+          <div class="trace-status trace-status-${s.status}"></div>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" style="margin-left:6px;"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="trace-stage-body ${i===3?'open':''}">${s.detail}</div>`;
+      container.appendChild(div);
+      if(i===traceStages.length-1) traceRunning=false;
+    }, i*280);
+  });
+}
+
+function switchTraceTab(tab) {
+  ['design','runtime'].forEach(t=>{
+    document.getElementById('dtab-'+t).classList.toggle('active',t===tab);
+    document.getElementById('dtab-'+t+'-panel').style.display=t===tab?'block':'none';
+  });
+}
+
+function toggleRTRow(row) {
+  const exp = row.nextElementSibling;
+  if(!exp) return;
+  const open = exp.style.display==='block';
+  exp.style.display = open?'none':'block';
+  if(!open && !exp.innerHTML.trim()) {
+    exp.innerHTML = `<div class="kv-row"><span class="kv-key">Status:</span><span class="kv-val" style="color:var(--t);">No issues found · All pipeline stages healthy</span></div>`;
+  }
+}
+
+function filterRT(btn, range) {
+  document.querySelectorAll('#view-debug .btn-sm').forEach(b=>b.className=b.className.replace(' active',''));
+  btn.className += ' active';
+}
+
+/* ════════════════════════════════════════════════
+   API & EMBED
+════════════════════════════════════════════════ */
+function switchLang(lang, btn) {
+  document.querySelectorAll('.lang-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  ['js','react','rest'].forEach(l=>{
+    const el=document.getElementById('embed-'+l);
+    if(el) el.style.display=l===lang?'block':'none';
+  });
+}
+
+function copyCode(id) {
+  const el=document.getElementById(id);
+  if(!el) return;
+  navigator.clipboard.writeText(el.textContent).then(()=>{
+    const btn=el.parentElement.querySelector('.copy-btn');
+    if(btn){ btn.textContent='Copied!'; setTimeout(()=>btn.textContent='Copy',2000); }
+  });
+}
+
+/* ════════════════════════════════════════════════
+   SETTINGS
+════════════════════════════════════════════════ */
+function switchSettingsTab(tab) {
+  ['workspace','changelog','notifications'].forEach(t=>{
+    document.getElementById('stab-'+t).classList.toggle('active',t===tab);
+    document.getElementById('stab-'+t+'-panel').style.display=t===tab?'block':'none';
+  });
+}
+
+function undoChange(btn) {
+  const row = btn.closest('.changelog-row');
+  const pill = row.querySelector('.pill');
+  if(pill && !pill.className.includes('pill-r')){
+    pill.className='pill pill-r'; pill.textContent='Reverted';
+    btn.textContent='Undone'; btn.disabled=true;
+  }
+}
+
+/* ════════════════════════════════════════════════
+   ONBOARDING CEREMONY
+════════════════════════════════════════════════ */
+function showLiveResults(val) {
+  // Results are always shown in the ceremony screen
+}
+
+/* ════════════════════════════════════════════════
+   INLINE COPILOT ROUTING HELPER
+════════════════════════════════════════════════ */
+// Used by buttons that need to navigate then fill
+window.prefillCopilot = prefillCopilot;
+window.switchView = switchView;
+window.sendCopilot = sendCopilot;
+</script>
+</body>
+</html>

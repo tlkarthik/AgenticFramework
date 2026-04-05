@@ -1,0 +1,310 @@
+{
+  "Appliances Accessories": {
+    "cross_sell": [
+      {
+        "category": "Washers & Dryers",
+        "intent": "enhance appliance functionality"
+      },
+      {
+        "category": "Refrigerators",
+        "intent": "maintenance and enhancement"
+      }
+    ],
+    "upsell_signal": "higher quality materials + extended warranty",
+    "rationale": "Shoppers often seek to maximize the utility and lifespan of their existing appliances."
+  },
+  "Monitors": {
+    "cross_sell": [
+      {
+        "category": "Computing Accessories",
+        "intent": "enhance computing experience"
+      },
+      {
+        "category": "Speakers",
+        "intent": "improve audio for multimedia"
+      }
+    ],
+    "upsell_signal": "larger screen size + higher resolution",
+    "rationale": "Consumers desire a more immersive and visually appealing experience."
+  },
+  "Washers & Dryers": {
+    "cross_sell": [
+      {
+        "category": "Laundry Appliance Sets",
+        "intent": "complete laundry solution"
+      },
+      {
+        "category": "Appliances Accessories",
+        "intent": "optimize laundry performance"
+      }
+    ],
+    "upsell_signal": "larger capacity + energy efficiency",
+    "rationale": "Shoppers value time-saving and cost-effective solutions for household chores."
+  },
+  "TVs": {
+    "cross_sell": [
+      {
+        "category": "Soundbars",
+        "intent": "enhance audio experience"
+      },
+      {
+        "category": "TV & Home Theater Accessories",
+        "intent": "optimize TV setup"
+      }
+    ],
+    "upsell_signal": "larger screen size + advanced smart features",
+    "rationale": "Viewers seek a more immersive and connected entertainment experience."
+  },
+  "Refrigerators": {
+    "cross_sell": [
+      {
+        "category": "Kitchen Appliance Packages",
+        "intent": "cohesive kitchen design"
+      },
+      {
+        "category": "Air Purifiers",
+        "intent": "improve kitchen air quality"
+      }
+    ],
+    "upsell_signal": "larger capacity + better energy efficiency",
+    "rationale": "Consumers prioritize storage space and energy savings for long-term use."
+  },
+  "Laptops": {
+    "cross_sell": [
+      {
+        "category": "Wireless Headphones",
+        "intent": "enhance mobile productivity"
+      },
+      {
+        "category": "Computing Accessories",
+        "intent": "expand laptop functionality"
+      }
+    ],
+    "upsell_signal": "faster processor + more RAM",
+    "rationale": "Users seek improved performance for multitasking and demanding applications."
+  },
+  "Ranges & Wall Ovens": {
+    "cross_sell": [
+      {
+        "category": "Cooktops & Hoods",
+        "intent": "complete cooking setup"
+      },
+      {
+        "category": "Kitchen Appliance Packages",
+        "intent": "harmonize kitchen aesthetics"
+      }
+    ],
+    "upsell_signal": "larger capacity + advanced cooking technology",
+    "rationale": "Home cooks desire efficiency and versatility in meal preparation."
+  },
+  "Air Conditioners": {
+    "cross_sell": [
+      {
+        "category": "Air Purifiers",
+        "intent": "improve indoor air quality"
+      },
+      {
+        "category": "Appliances Accessories",
+        "intent": "enhance cooling efficiency"
+      }
+    ],
+    "upsell_signal": "higher cooling capacity + smart features",
+    "rationale": "Consumers want effective climate control with modern conveniences."
+  },
+  "Dishwashers": {
+    "cross_sell": [
+      {
+        "category": "Kitchen Appliance Packages",
+        "intent": "streamline kitchen design"
+      },
+      {
+        "category": "Appliances Accessories",
+        "intent": "optimize cleaning performance"
+      }
+    ],
+    "upsell_signal": "larger capacity + quieter operation",
+    "rationale": "Shoppers value efficiency and noise reduction in household appliances."
+  },
+  "TV & Home Theater Accessories": {
+    "cross_sell": [
+      {
+        "category": "Soundbars",
+        "intent": "enhance audio setup"
+      },
+      {
+        "category": "Projectors",
+        "intent": "expand viewing options"
+      }
+    ],
+    "upsell_signal": "greater compatibility + advanced features",
+    "rationale": "Consumers seek to maximize their entertainment system's potential."
+  },
+  "Kitchen Appliance Packages": {
+    "cross_sell": [
+      {
+        "category": "Refrigerators",
+        "intent": "complete kitchen setup"
+      },
+      {
+        "category": "Ranges & Wall Ovens",
+        "intent": "harmonize cooking appliances"
+      }
+    ],
+    "upsell_signal": "higher total capacity + premium finishes",
+    "rationale": "Buyers appreciate a cohesive and high-end kitchen aesthetic."
+  },
+  "Microwaves": {
+    "cross_sell": [
+      {
+        "category": "Cooktops & Hoods",
+        "intent": "complement cooking appliances"
+      },
+      {
+        "category": "Appliances Accessories",
+        "intent": "enhance microwave functionality"
+      }
+    ],
+    "upsell_signal": "larger capacity + special features",
+    "rationale": "Consumers look for convenience and versatility in quick meal preparation."
+  },
+  "Cooktops & Hoods": {
+    "cross_sell": [
+      {
+        "category": "Ranges & Wall Ovens",
+        "intent": "complete cooking solution"
+      },
+      {
+        "category": "Kitchen Appliance Packages",
+        "intent": "integrate kitchen design"
+      }
+    ],
+    "upsell_signal": "larger size + advanced ventilation technology",
+    "rationale": "Home chefs desire efficient and effective cooking environments."
+  },
+  "Speakers": {
+    "cross_sell": [
+      {
+        "category": "Wireless Headphones",
+        "intent": "personal audio experience"
+      },
+      {
+        "category": "Soundbars",
+        "intent": "enhance home audio setup"
+      }
+    ],
+    "upsell_signal": "larger woofer size + longer battery life",
+    "rationale": "Music enthusiasts seek powerful sound and portability."
+  },
+  "Soundbars": {
+    "cross_sell": [
+      {
+        "category": "TVs",
+        "intent": "enhance TV audio"
+      },
+      {
+        "category": "Speakers",
+        "intent": "expand audio system"
+      }
+    ],
+    "upsell_signal": "more channels + Dolby Atmos support",
+    "rationale": "Viewers want a cinematic audio experience at home."
+  },
+  "Burners & Drives": {
+    "cross_sell": [
+      {
+        "category": "Computing Accessories",
+        "intent": "enhance data storage options"
+      },
+      {
+        "category": "Laptops",
+        "intent": "expand laptop capabilities"
+      }
+    ],
+    "upsell_signal": "faster writing speed + more supported disc types",
+    "rationale": "Users need efficient and versatile data management solutions."
+  },
+  "Computing Accessories": {
+    "cross_sell": [
+      {
+        "category": "Laptops",
+        "intent": "enhance computing experience"
+      },
+      {
+        "category": "Monitors",
+        "intent": "expand display options"
+      }
+    ],
+    "upsell_signal": "greater compatibility + higher power output",
+    "rationale": "Consumers seek to optimize their computing setup for productivity."
+  },
+  "Laundry Appliance Sets": {
+    "cross_sell": [
+      {
+        "category": "Washers & Dryers",
+        "intent": "complete laundry solution"
+      },
+      {
+        "category": "Appliances Accessories",
+        "intent": "enhance laundry efficiency"
+      }
+    ],
+    "upsell_signal": "larger capacities + additional features",
+    "rationale": "Shoppers value comprehensive solutions for household tasks."
+  },
+  "Projectors": {
+    "cross_sell": [
+      {
+        "category": "TV & Home Theater Accessories",
+        "intent": "optimize projection setup"
+      },
+      {
+        "category": "Speakers",
+        "intent": "enhance audio for presentations"
+      }
+    ],
+    "upsell_signal": "higher resolution + advanced smart features",
+    "rationale": "Users desire high-quality visuals and connectivity for presentations and entertainment."
+  },
+  "Vacuums": {
+    "cross_sell": [
+      {
+        "category": "Appliances Accessories",
+        "intent": "enhance cleaning efficiency"
+      },
+      {
+        "category": "Air Purifiers",
+        "intent": "improve indoor air quality"
+      }
+    ],
+    "upsell_signal": "better filtration system + advanced surface detection",
+    "rationale": "Consumers prioritize effective cleaning and air quality in their homes."
+  },
+  "Wireless Headphones": {
+    "cross_sell": [
+      {
+        "category": "Laptops",
+        "intent": "enhance mobile audio experience"
+      },
+      {
+        "category": "Speakers",
+        "intent": "expand audio options"
+      }
+    ],
+    "upsell_signal": "longer battery life + adaptive noise cancellation",
+    "rationale": "Listeners seek uninterrupted and immersive audio experiences."
+  },
+  "Air Purifiers": {
+    "cross_sell": [
+      {
+        "category": "Air Conditioners",
+        "intent": "improve overall air quality"
+      },
+      {
+        "category": "Vacuums",
+        "intent": "complement home cleaning"
+      }
+    ],
+    "upsell_signal": "larger coverage area + advanced filter types",
+    "rationale": "Health-conscious consumers prioritize clean air for well-being."
+  }
+}
