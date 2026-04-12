@@ -602,7 +602,7 @@ async def assist(body: AssistRequest, retailer: str = Depends(get_retailer)):
 )
 def serve_ui():
     """Serve the product search UI."""
-    ui_path = Path(__file__).parent / "ui.html"
+    ui_path = Path(__file__).parent.parent / "frontend" / "ui.html"
     return FileResponse(ui_path, media_type="text/html")
 
 

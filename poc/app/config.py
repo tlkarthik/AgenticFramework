@@ -3,8 +3,8 @@ import os
 from pathlib import Path
 from dotenv import load_dotenv
 
-# Load .env from repo root
-_env_path = Path(__file__).parent.parent / ".env"
+# Load .env from repo root (Nexora/.env)
+_env_path = Path(__file__).parent.parent.parent / ".env"
 load_dotenv(_env_path)
 
 # --- OpenAI ---
@@ -34,4 +34,4 @@ TFIDF_PATH = Path(__file__).parent / "tfidf_vectorizer.pkl"
 CLIENT_ID = "lg_electronics"
 
 # --- Data ---
-LG_CSV_PATH = Path(__file__).parent.parent / "data" / "LG_SampleData.csv"
+LG_CSV_PATH = Path(__file__).parent.parent / "data" / "LG_SampleData.csv"  # poc/data/

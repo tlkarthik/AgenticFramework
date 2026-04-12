@@ -249,9 +249,10 @@ def setup_collection(qdrant: QdrantClient, reset: bool, use_hybrid: bool) -> Non
             )
             console.print("  Mode: [bold]hybrid[/] (dense + sparse)")
         else:
+            # Always use named "dense" vector so search.py's using="dense" works in all modes
             qdrant.create_collection(
                 collection_name=config.COLLECTION_NAME,
-                vectors_config=VectorParams(size=config.VECTOR_DIM, distance=Distance.COSINE),
+                vectors_config={"dense": VectorParams(size=config.VECTOR_DIM, distance=Distance.COSINE)},
             )
             console.print("  Mode: [bold]dense-only[/]")
     else:
@@ -342,7 +343,7 @@ def main(reset: bool = False) -> None:
                 ]
             else:
                 points = [
-                    PointStruct(id=pid, vector=vec, payload=pay)
+                    PointStruct(id=pid, vector={"dense": vec}, payload=pay)
                     for pid, vec, pay in zip(batch_ids, vectors, batch_pays)
                 ]
 
