@@ -1,0 +1,49 @@
+{
+  "name": "dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:headed": "playwright test --headed",
+    "test:auth": "playwright test tests/auth.spec.ts",
+    "test:dashboard": "playwright test tests/dashboard-home.spec.ts",
+    "test:analytics": "playwright test tests/analytics.spec.ts",
+    "test:onboarding": "playwright test tests/onboarding.spec.ts",
+    "test:security": "playwright test tests/security.spec.ts",
+    "test:network": "playwright test tests/network.spec.ts",
+    "test:stress": "playwright test tests/stress.spec.ts",
+    "test:accessibility": "playwright test tests/accessibility.spec.ts",
+    "test:chrome": "playwright test --project=chromium-desktop",
+    "test:firefox": "playwright test --project=firefox-desktop",
+    "test:safari": "playwright test --project=webkit-desktop",
+    "test:mobile": "playwright test --project=mobile-chrome --project=mobile-safari",
+    "test:all": "playwright test --project=chromium-desktop --project=firefox-desktop --project=webkit-desktop",
+    "test:debug": "playwright test --debug",
+    "test:report": "playwright show-report test-results/html-report",
+    "test:install": "playwright install"
+  },
+  "dependencies": {
+    "date-fns": "^4.4.0",
+    "next": "16.2.9",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "recharts": "^3.8.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.3",
+    "@playwright/test": "^1.60.0",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.9",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

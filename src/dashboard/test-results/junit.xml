@@ -1,0 +1,60 @@
+<testsuites id="" name="" tests="1" failures="1" skipped="0" errors="0" time="10.233939000000014">
+<testsuite name="auth.spec.ts" timestamp="2026-06-13T20:22:52.576Z" hostname="chromium-desktop" tests="1" failures="1" skipped="0" time="7.34" errors="0">
+<testcase name="Authentication - EXTREME TESTING › AUTH-001: Demo mode login should work" classname="auth.spec.ts" time="7.34">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|auth-Authentication---EXTR-9a44d-Demo-mode-login-should-work-chromium-desktop\test-failed-1.png]]
+
+[[ATTACHMENT|auth-Authentication---EXTR-9a44d-Demo-mode-login-should-work-chromium-desktop\video.webm]]
+
+[[ATTACHMENT|auth-Authentication---EXTR-9a44d-Demo-mode-login-should-work-chromium-desktop\error-context.md]]
+
+[[ATTACHMENT|auth-Authentication---EXTR-9a44d-Demo-mode-login-should-work-chromium-desktop\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [chromium-desktop] › auth.spec.ts:7:7 › Authentication - EXTREME TESTING › AUTH-001: Demo mode login should work 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: /enter demo mode/i })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByRole('button', { name: /enter demo mode/i })
+
+
+      10 |     // Check if demo mode button exists
+      11 |     const demoButton = page.getByRole('button', { name: /enter demo mode/i });
+    > 12 |     await expect(demoButton).toBeVisible();
+         |                              ^
+      13 |
+      14 |     // Click and verify redirect
+      15 |     await demoButton.click();
+        at E:\Nexrora\Nexora\src\dashboard\tests\auth.spec.ts:12:30
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\auth-Authentication---EXTR-9a44d-Demo-mode-login-should-work-chromium-desktop\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\auth-Authentication---EXTR-9a44d-Demo-mode-login-should-work-chromium-desktop\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\test-results\auth-Authentication---EXTR-9a44d-Demo-mode-login-should-work-chromium-desktop\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\test-results\auth-Authentication---EXTR-9a44d-Demo-mode-login-should-work-chromium-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\test-results\auth-Authentication---EXTR-9a44d-Demo-mode-login-should-work-chromium-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+</testsuite>
+</testsuites>
